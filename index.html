@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tool Hub">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Tool Hub</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f2ee;--card:#fff;--ink:#17181b;--mut:#6b6a66;--line:#e2dfd8;--acc:#9a6f00;--acc-bg:#d9a521;--acc-ink:#1a1406;
+  --ok:#25744a;--warn:#9a5300;--bad:#b3261e;--chip:#efece6;--shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#111214;--card:#1b1c1f;--ink:#ecebe8;--mut:#9a9891;--line:#2c2d31;--acc:#e6b640;--acc-bg:#e0b03a;
+  --acc-ink:#1a1406;--ok:#5cc28a;--warn:#eaa54c;--bad:#ff7a6e;--chip:#26272b;--shadow:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{width:34px;height:34px;border-radius:9px;flex:none;background:url(icon-180.png) center/cover}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:17px;letter-spacing:.2px}
+.brand small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px}
+.ib:active{transform:scale(.96)}
+.ib.spin span{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+main{max-width:640px;margin:0 auto;padding:12px 14px 28px}
+.status{margin:0 0 10px;padding:9px 12px;border-radius:10px;font-size:13.5px;background:var(--chip)}
+.status.err{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.status.off{background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--warn)}
+.branch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
+.branch label{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.sel{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;-webkit-appearance:none;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.meta{margin-top:8px;font-size:13px;color:var(--mut)}
+.meta b{color:var(--ink);font-weight:600}
+.h{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:18px 2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.row{display:flex;align-items:flex-start;gap:10px}
+.row>div{flex:1;min-width:0}
+.card h3{margin:0;font-size:16.5px}
+.card code{display:block;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ver{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px;background:var(--chip)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--mut)}
+.chip.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--card))}
+.chip.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.acts{display:flex;gap:8px;margin-top:11px}
+.btn{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.btn.pri{background:var(--acc-bg);border-color:transparent;color:var(--acc-ink)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5}
+.arch{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.arow{display:flex;width:100%;align-items:center;gap:10px;padding:9px 4px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+.arow:last-child{border-bottom:0}
+.arow b{font-variant-numeric:tabular-nums;min-width:64px}
+.arow span{flex:1;color:var(--mut);font-size:13px}
+.arow i{font-style:normal;font-size:12px;color:var(--ok)}
+.arow::after{content:'›';color:var(--mut);font-size:18px}
+.more{display:block;width:100%;margin-top:6px;padding:8px;border:0;background:none;color:var(--acc);font-weight:600}
+.recent .arow b{min-width:0}
+details.tips{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:14px}
+details.tips summary{font-weight:600;cursor:pointer}
+details.tips li{margin:6px 0;color:var(--mut);font-size:14px}
+details.tips li b{color:var(--ink)}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+.empty{color:var(--mut);font-size:14px;padding:4px 2px}
+/* settings sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+@media (min-width:700px){.scrim{align-items:center}.sheet{border-radius:18px}}
+.sheet h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center}
+.sheet h2 span{flex:1}
+.sheet h3{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:20px 0 8px}
+.fld{display:block;margin:12px 0}
+.fld span{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.fld input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.hint{font-size:13px;color:var(--mut);margin:6px 0}
+.hint ol{padding-left:20px;margin:6px 0}
+.hint li{margin:3px 0}
+.hint a{color:var(--acc);font-weight:600}
+.stack{display:grid;gap:8px}
+.btn.danger{color:var(--bad)}
+.x{border:0;background:var(--chip);width:32px;height:32px;border-radius:50%;font-size:16px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+// Tool Hub — a private phone viewer for the HTML tools in one GitHub repository.
+// Reads the repo through the GitHub API with a fine-grained, read-only token that is kept on this phone
+// only (localStorage) and sent only to api.github.com. Nothing about the repo is written into this page:
+// the tool list comes from the repo's README table (| Name | [`path`](…) | vX.Y.Z … |), versions too.
+// Opening a tool downloads that exact file (by its git blob id) into the 'hub-files' cache; sw.js serves
+// it as ./v/<blob sha>/<file> so the tool runs as a normal full-screen page, offline as well.
+const HUB_VER = '1.0.0';
+const KEEP = 16;                       // downloaded copies kept on the phone (oldest opened go first)
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const enc = p => p.split('/').map(encodeURIComponent).join('/');
+const kb = n => n == null ? '' : n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const ago = t => {
+  if (!t) return '';
+  const s = (Date.now() - new Date(t).getTime()) / 1000;
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 86400) return Math.round(s / 3600) + ' h ago';
+  if (s < 86400 * 30) return Math.round(s / 86400) + ' d ago';
+  return new Date(t).toLocaleDateString();
+};
+const verNum = v => (String(v).match(/\d+/g) || []).map(Number);
+const verCmp = (a, b) => { const x = verNum(a), y = verNum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+
+let cfg = ls.get('hub-cfg', { repo: '', token: '' });
+let IDX = ls.get('hub-cache', {});      // blob sha → {key, app, ver, ref, path, name, size, at, arch}
+const S = {
+  branch: ls.get('hub-branch', ''), def: 'main', branches: [], prs: {}, apps: [], head: null, cmp: null,
+  open: {}, busy: '', err: '', offline: false, loadedAt: 0, sheet: false, first: false,
+};
+const API = () => (cfg.api || 'https://api.github.com').replace(/\/$/, '');
+const R = () => '/repos/' + cfg.repo;
+
+// ---------- GitHub ----------
+async function gh(path, { raw = false } = {}) {
+  let r;
+  try {
+    r = await fetch(API() + path, { cache: 'no-store', headers: {
+      Authorization: 'Bearer ' + cfg.token,
+      Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' } });
+  } catch (e) { const x = new Error('No connection to GitHub.'); x.net = true; throw x; }
+  if (!r.ok) {
+    let m = ''; try { m = (await r.json()).message || ''; } catch (e) {}
+    const x = new Error(
+      r.status === 401 ? 'GitHub did not accept the token (expired, revoked or mistyped). Open ⚙ to paste a new one.' :
+      r.status === 404 ? 'Not found. Check the repository name, and that the token is allowed to read that repository.' :
+      (r.status === 403 || r.status === 429) && /rate limit/i.test(m) ? 'GitHub rate limit reached. Try again in a few minutes.' :
+      `GitHub answered ${r.status}${m ? ': ' + m : ''}`);
+    x.status = r.status; throw x;
+  }
+  return raw ? r : r.json();
+}
+
+// README table rows: | Name | [`dir/File.html`](…) | v1.2.3 · [change log](…) |
+function parseReadme(text) {
+  const out = [], re = /^\|\s*([^|\n]+?)\s*\|\s*\[`([^`]+\.html?)`\]\([^)]*\)\s*\|\s*([^|\n]*?)\s*\|\s*$/gim;
+  for (const m of text.matchAll(re)) {
+    const path = m[2], cut = path.lastIndexOf('/');
+    out.push({ name: m[1].trim(), path, dir: cut < 0 ? '' : path.slice(0, cut), file: path.slice(cut + 1),
+      ver: (m[3].match(/[vV]\d+\.\d+\.\d+/) || [''])[0] });
+  }
+  return out;
+}
+
+async function load() {
+  if (!cfg.repo || !cfg.token) { S.first = true; S.sheet = true; draw(); return; }
+  S.busy = 'Checking GitHub…'; S.err = ''; draw();
+  try {
+    const [info, branches, prs] = await Promise.all([
+      gh(R()), gh(R() + '/branches?per_page=100'),
+      gh(R() + '/pulls?state=open&per_page=50').catch(() => [])]);
+    S.def = info.default_branch || 'main';
+    S.branches = branches.map(b => ({ name: b.name, sha: b.commit && b.commit.sha }));
+    S.prs = {}; for (const p of prs) S.prs[p.head.ref] = { n: p.number, title: p.title };
+    if (!S.branches.some(b => b.name === S.branch)) S.branch = S.def;
+    await loadBranch();
+  } catch (e) { fail(e); }
+}
+
+async function loadBranch() {
+  const B = S.branch, q = '?ref=' + encodeURIComponent(B);
+  S.busy = 'Reading ' + B + '…'; S.err = ''; S.open = {}; draw();
+  try {
+    const [readme, commits] = await Promise.all([
+      gh(R() + '/contents/README.md' + q, { raw: true }).then(r => r.text()),
+      gh(R() + '/commits?per_page=1&sha=' + encodeURIComponent(B)).catch(() => [])]);
+    const apps = parseReadme(readme);
+    const dirs = {};
+    await Promise.all([...new Set(apps.map(a => a.dir))].map(async d => { dirs[d] = await gh(R() + '/contents/' + enc(d) + q); }));
+    for (const a of apps) {
+      const list = dirs[a.dir] || [], f = list.find(x => x.name === a.file);
+      if (f) { a.sha = f.sha; a.size = f.size; }
+      a.hasArch = list.some(x => x.name === 'archive' && x.type === 'dir');
+    }
+    let cmp = null;
+    if (B !== S.def) {
+      try {
+        const c = await gh(R() + '/compare/' + enc(S.def) + '...' + enc(B));
+        cmp = { ahead: c.ahead_by, behind: c.behind_by, files: (c.files || []).map(f => f.filename) };
+      } catch (e) {}
+    }
+    const c0 = commits[0];
+    Object.assign(S, { apps, cmp, busy: '', err: '', offline: false, loadedAt: Date.now(),
+      head: c0 ? { sha: c0.sha, msg: c0.commit.message.split('\n')[0], at: c0.commit.committer.date } : null });
+    ls.set('hub-branch', B);
+    ls.set('hub-last', { branch: B, def: S.def, branches: S.branches, prs: S.prs, apps, cmp, head: S.head, loadedAt: S.loadedAt });
+  } catch (e) { fail(e); return; }
+  draw();
+}
+
+function fail(e) {
+  S.busy = '';
+  if (e.net) {
+    const snap = ls.get('hub-last', null);
+    if (snap && !S.apps.length) Object.assign(S, snap);
+    S.offline = true; S.err = '';
+  } else S.err = e.message;
+  draw();
+}
+
+async function loadArch(a) {
+  const q = '?ref=' + encodeURIComponent(S.branch);
+  const list = await gh(R() + '/contents/' + enc(a.dir ? a.dir + '/archive' : 'archive') + q);
+  a.arch = list.filter(x => x.type === 'file' && /\.html?$/i.test(x.name)).map(x => {
+    const m = x.name.match(/^(\d{4}-\d{2}-\d{2})-.*?-([vV]\d+\.\d+\.\d+)\.html?$/);
+    return { name: x.name, path: x.path, sha: x.sha, size: x.size, d: m ? m[1] : '', ver: m ? m[2] : x.name.replace(/\.html?$/i, '') };
+  }).sort((x, y) => (y.d || '').localeCompare(x.d || '') || verCmp(y.ver, x.ver));
+}
+
+// ---------- opening a tool ----------
+function keyOf(sha, name) { const u = new URL('v/' + sha + '/' + encodeURIComponent(name), location.href); return u.origin + u.pathname; }
+
+async function swReady() {
+  if (!('serviceWorker' in navigator)) return false;
+  const sw = navigator.serviceWorker;
+  if (sw.controller) return true;
+  try { await Promise.race([sw.ready, new Promise((_, no) => setTimeout(no, 4000))]); } catch (e) { return false; }
+  if (!sw.controller) await new Promise(r => { sw.addEventListener('controllerchange', r, { once: true }); setTimeout(r, 2500); });
+  return !!sw.controller;
+}
+
+async function readAll(r, size, label) {
+  if (!r.body || !r.body.getReader) return new Uint8Array(await r.arrayBuffer());
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for (;;) {
+    const { done, value } = await rd.read(); if (done) break;
+    parts.push(value); n += value.length;
+    setBusy(label + ' ' + (size ? Math.min(99, Math.round(n / size * 100)) + '%' : kb(n)));
+  }
+  const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+// The small "◂ Hub" button put into each downloaded copy (only the phone copy, never the repo file).
+// It lives in a shadow root on <html>, so the tool's styles and redraws don't touch it. Tap = menu,
+// drag = move it up or down; the spot is remembered.
+function PILL(HUB, I) {
+  var K = 'hub-pill', host, menu, pos;
+  try { pos = JSON.parse(localStorage.getItem(K)); } catch (e) {}
+  pos = pos || { side: 'l', y: 0.7 };
+  function place() {
+    var w = host.shadowRoot.querySelector('.w');
+    w.style.top = Math.round(Math.min(Math.max(pos.y, 0.06), 0.94) * innerHeight) + 'px';
+    w.className = 'w ' + pos.side;
+  }
+  function info() {
+    var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    return I.app + ' ' + I.ver + ' · ' + I.ref + ' · ' + I.sha + '<br>' + innerWidth + ' × ' + innerHeight + ' · ' + (dark ? 'dark' : 'light') +
+      (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? ' · home-screen app' : '');
+  }
+  function mk() {
+    if (document.getElementById('phone-hub-pill')) return;
+    host = document.createElement('div'); host.id = 'phone-hub-pill';
+    host.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647';
+    var sh = host.attachShadow({ mode: 'open' });
+    sh.innerHTML = '<style>' +
+      '.w{position:fixed;transform:translateY(-50%);font:600 12.5px -apple-system,system-ui,sans-serif;color:#fff}' +
+      '.w.l{left:calc(6px + env(safe-area-inset-left))}.w.r{right:calc(6px + env(safe-area-inset-right));text-align:right}' +
+      '.p{border:0;border-radius:999px;padding:7px 11px;background:rgba(22,22,26,.72);color:#fff;font:inherit;touch-action:none;' +
+      '-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(0,0,0,.25);opacity:.88;-webkit-user-select:none;user-select:none}' +
+      '.m{position:absolute;bottom:calc(100% + 8px);min-width:230px;background:rgba(22,22,26,.94);border-radius:14px;padding:8px;' +
+      'box-shadow:0 8px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-align:left}' +
+      '.w.l .m{left:0}.w.r .m{right:0}.m[hidden]{display:none}' +
+      '.i{font-weight:500;color:#c9c7c2;font-size:12px;line-height:1.45;padding:4px 6px 8px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:4px}' +
+      '.m button{display:block;width:100%;text-align:left;border:0;background:none;color:#fff;font:inherit;font-size:14.5px;padding:9px 8px;border-radius:8px}' +
+      '.m button:active{background:rgba(255,255,255,.12)}' +
+      '</style><div class="w"><div class="m" hidden><div class="i"></div>' +
+      '<button data-a="hub">◂ Back to Tool Hub</button><button data-a="reload">↻ Reload this copy</button>' +
+      '<button data-a="side">⇄ Move button to other side</button><button data-a="hide">✕ Hide button until reload</button></div>' +
+      '<button class="p" aria-label="Tool Hub menu">◂ Hub</button></div>';
+    menu = sh.querySelector('.m');
+    var p = sh.querySelector('.p'), y0 = 0, t0 = 0, drag = false;
+    p.addEventListener('pointerdown', function (e) { y0 = e.clientY; t0 = pos.y; drag = false; p.setPointerCapture(e.pointerId); });
+    p.addEventListener('pointermove', function (e) {
+      if (!p.hasPointerCapture(e.pointerId)) return;
+      if (!drag && Math.abs(e.clientY - y0) > 6) { drag = true; menu.hidden = true; }
+      if (drag) { pos.y = t0 + (e.clientY - y0) / innerHeight; place(); }
+    });
+    p.addEventListener('pointerup', function () {
+      if (drag) { try { localStorage.setItem(K, JSON.stringify(pos)); } catch (e) {} return; }
+      menu.hidden = !menu.hidden; if (!menu.hidden) sh.querySelector('.i').innerHTML = info();
+    });
+    menu.addEventListener('click', function (e) {
+      var a = e.target.getAttribute('data-a'); if (!a) return;
+      if (a === 'hub') location.href = HUB;
+      if (a === 'reload') location.reload();
+      if (a === 'side') { pos.side = pos.side === 'l' ? 'r' : 'l'; place(); menu.hidden = true; try { localStorage.setItem(K, JSON.stringify(pos)); } catch (e2) {} }
+      if (a === 'hide') { obs.disconnect(); host.remove(); }
+    });
+    addEventListener('click', function (e) { if (!menu.hidden && e.composedPath().indexOf(host) < 0) menu.hidden = true; }, true);
+    addEventListener('resize', place);
+    document.documentElement.appendChild(host); place();
+    var obs = new MutationObserver(function () { if (!host.isConnected) document.documentElement.appendChild(host); });
+    obs.observe(document.documentElement, { childList: true });
+  }
+  if (document.body) mk(); else addEventListener('DOMContentLoaded', mk);
+}
+
+function inject(html, it) {
+  const hub = new URL('./', location.href).href;
+  const info = { app: it.app, ver: it.ver, ref: it.ref, sha: it.sha.slice(0, 7) };
+  const j = o => JSON.stringify(o).replace(/</g, '\\u003c');
+  const s = '<script>/* Tool Hub button (phone copy only) */(' + PILL.toString() + ')(' + j(hub) + ',' + j(info) + ');<\/script>';
+  const i = html.toLowerCase().lastIndexOf('</body>');
+  return i < 0 ? html + s : html.slice(0, i) + s + html.slice(i);
+}
+
+async function openFile(it) {
+  if (S.busy) return;
+  const key = keyOf(it.sha, it.name), hasCache = 'caches' in window;
+  try {
+    let html = null, c = hasCache ? await caches.open('hub-files') : null;
+    const hit = c ? await c.match(key) : null;
+    if (!hit) {
+      S.busy = 'Downloading ' + it.app + ' ' + it.ver + '…'; S.err = ''; draw();
+      const r = await gh(R() + '/git/blobs/' + it.sha, { raw: true });
+      html = inject(new TextDecoder('utf-8').decode(await readAll(r, it.size, 'Downloading ' + it.app + ' ' + it.ver)), it);
+      if (c) await c.put(key, new Response(new Blob([html], { type: 'text/html; charset=utf-8' }), { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    }
+    IDX[it.sha] = { key, app: it.app, ver: it.ver, ref: it.ref, path: it.path, name: it.name, size: it.size, arch: !!it.arch, at: Date.now() };
+    await prune(c); ls.set('hub-cache', IDX);
+    S.busy = 'Opening ' + it.app + '…'; draw();
+    if (hasCache && await swReady()) { location.href = key; return; }
+    // No service worker (old browser / not https): open the copy as its own blob page (a fresh page, so the
+    // tool's script never meets the hub's). ◂ Hub comes back here; reload there does not work.
+    if (!html) html = await hit.text();
+    location.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  } catch (e) { S.busy = ''; S.err = e.net ? 'No connection, and this version is not on the phone yet.' : e.message; draw(); }
+}
+
+async function prune(c) {
+  const old = Object.entries(IDX).sort((a, b) => b[1].at - a[1].at).slice(KEEP);
+  for (const [sha, v] of old) { delete IDX[sha]; if (c) await c.delete(v.key); }
+}
+
+// ---------- drawing ----------
+function setBusy(t) { S.busy = t; const el = $('#busy'); if (el) el.textContent = t; else draw(); }
+
+function branchOpts() {
+  const list = S.branches.length ? S.branches : [{ name: S.branch || S.def }];
+  const opt = b => { const pr = S.prs[b.name];
+    return `<option value="${esc(b.name)}"${b.name === S.branch ? ' selected' : ''}>${pr ? 'PR #' + pr.n + ' · ' : ''}${esc(b.name)}${b.name === S.def ? ' (live)' : ''}</option>`; };
+  const grp = (label, l) => l.length ? `<optgroup label="${label}">${l.sort((a, b) => a.name.localeCompare(b.name)).map(opt).join('')}</optgroup>` : '';
+  return grp('Live', list.filter(b => b.name === S.def)) +
+    grp('Open pull requests', list.filter(b => b.name !== S.def && S.prs[b.name])) +
+    grp('Other branches', list.filter(b => b.name !== S.def && !S.prs[b.name]));
+}
+
+function appCard(a, i) {
+  const changed = S.cmp && S.cmp.files.includes(a.path), onPhone = a.sha && IDX[a.sha];
+  const open = S.open[i];
+  let arch = '';
+  if (open) {
+    if (!a.arch) arch = '<div class="arch"><div class="empty">Loading older versions…</div></div>';
+    else {
+      const n = open === 'all' ? a.arch.length : Math.min(6, a.arch.length);
+      arch = '<div class="arch">' + (a.arch.length ? a.arch.slice(0, n).map((x, j) =>
+        `<button class="arow" data-act="openarch" data-i="${i}" data-j="${j}"><b>${esc(x.ver)}</b><span>${esc(x.d)} · ${kb(x.size)}</span>${IDX[x.sha] ? '<i>on phone</i>' : ''}</button>`).join('')
+        : '<div class="empty">No archived versions.</div>') +
+        (n < a.arch.length ? `<button class="more" data-act="archall" data-i="${i}">Show all ${a.arch.length}</button>` : '') + '</div>';
+    }
+  }
+  return `<article class="card">
+    <div class="row"><div><h3>${esc(a.name)}</h3><code>${esc(a.path)}</code></div><span class="ver">${esc(a.ver || '—')}</span></div>
+    <div class="chips">${changed ? '<span class="chip warn">Changed on this branch</span>' : ''}${onPhone ? '<span class="chip ok">On phone · works offline</span>' : ''}${a.size ? `<span class="chip">${kb(a.size)}</span>` : ''}${!a.sha ? '<span class="chip warn">File not found on this branch</span>' : ''}</div>
+    <div class="acts"><button class="btn pri" data-act="open" data-i="${i}"${a.sha ? '' : ' disabled'}>Open</button>${a.hasArch ? `<button class="btn" data-act="arch" data-i="${i}">${open ? 'Hide versions' : 'Older versions'}</button>` : ''}</div>
+    ${arch}</article>`;
+}
+
+function recentList() {
+  const rows = Object.entries(IDX).sort((a, b) => b[1].at - a[1].at).slice(0, 8);
+  if (!rows.length) return '';
+  return `<div class="h">Opened on this phone</div><div class="card recent">${rows.map(([sha, v]) =>
+    `<button class="arow" data-act="recent" data-sha="${esc(sha)}"><b>${esc(v.app)} ${esc(v.ver)}</b><span>${esc(v.arch ? 'archive' : v.ref)} · ${ago(v.at)}</span></button>`).join('')}</div>`;
+}
+
+function sheetHTML() {
+  const last4 = cfg.token ? cfg.token.slice(-4) : '';
+  const copies = Object.keys(IDX).length;
+  return `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-label="Settings">
+    <h2><span>${S.first ? 'Set up Tool Hub' : 'Settings'}</span>${S.first ? '' : '<button class="x" data-act="close" aria-label="Close">✕</button>'}</h2>
+    ${S.first ? '<p class="hint">Tool Hub reads your private repository on GitHub so you can open every tool, on any branch or older version, full screen on this phone.</p>' : ''}
+    <label class="fld"><span>Repository</span><input id="sRepo" value="${esc(cfg.repo)}" placeholder="owner/repository" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+    <label class="fld"><span>GitHub token</span><input id="sTok" type="password" placeholder="${cfg.token ? 'Saved (ends …' + esc(last4) + ') · leave blank to keep' : 'github_pat_…'}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+    <div class="hint">Make a token that can only <b>read this one repository</b>:
+      <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+      <li>Repository access: <b>Only select repositories</b> → this repository.</li>
+      <li>Permissions: <b>Contents → Read-only</b> (and <b>Pull requests → Read-only</b> to see PR numbers).</li>
+      <li>Generate, copy, paste here.</li></ol>
+      The token is kept on this phone only and sent only to api.github.com.</div>
+    <div class="stack" style="margin-top:14px"><button class="btn pri" data-act="save">Save and connect</button></div>
+    ${S.first ? '' : `<h3>On this phone</h3>
+    <p class="hint">${copies} downloaded ${copies === 1 ? 'copy' : 'copies'} (newest ${KEEP} kept). Tools opened here keep their own saved data, separate from your computer and SharePoint.</p>
+    <div class="stack">
+      <button class="btn" data-act="clearcopies">Delete downloaded copies</button>
+      <button class="btn" data-act="cleardata">Reset the tools' saved data (first-run test)</button>
+      <button class="btn danger" data-act="forget">Forget token and repository</button>
+    </div>`}
+    <p class="hint" style="text-align:center;margin-top:16px">Tool Hub v${HUB_VER}</p>
+  </div></div>`;
+}
+
+function draw() {
+  const B = S.branch || S.def, pr = S.prs[B];
+  let status = '';
+  if (S.busy) status = `<div class="status" id="busy">${esc(S.busy)}</div>`;
+  else if (S.err) status = `<div class="status err">${esc(S.err)}</div>`;
+  else if (S.offline) status = `<div class="status off">Offline · showing the list from ${ago(S.loadedAt)}. Copies marked “On phone” still open.</div>`;
+  let meta = '';
+  if (S.head) meta += `<div class="meta">Latest: <b>${esc(S.head.msg)}</b> · ${ago(S.head.at)}</div>`;
+  if (pr) meta += `<div class="meta">PR #${pr.n}: <b>${esc(pr.title)}</b></div>`;
+  if (S.cmp) meta += `<div class="meta">${S.cmp.ahead} commit${S.cmp.ahead === 1 ? '' : 's'} ahead of ${esc(S.def)}${S.cmp.behind ? ', ' + S.cmp.behind + ' behind' : ''} · not live on SharePoint</div>`;
+  else if (S.head && B === S.def) meta += `<div class="meta">This is what's on <b>${esc(S.def)}</b>, the copy that goes to SharePoint.</div>`;
+  $('#app').innerHTML = `
+  <header class="top"><span class="logo" aria-hidden="true"></span>
+    <div class="brand"><b>Tool Hub</b><small>${esc(cfg.repo || 'not connected')}${S.loadedAt ? ' · checked ' + ago(S.loadedAt) : ''}</small></div>
+    <button class="ib${S.busy ? ' spin' : ''}" data-act="refresh" aria-label="Check for updates"><span>↻</span></button>
+    <button class="ib" data-act="settings" aria-label="Settings">⚙</button></header>
+  <main>${status}
+    ${cfg.repo && cfg.token ? `<section class="branch"><label for="br">Branch</label><select id="br" class="sel">${branchOpts()}</select>${meta}</section>
+    <div class="h">Tools</div>
+    ${S.apps.length ? S.apps.map(appCard).join('') : (S.busy ? '' : '<div class="empty">No tools found. Tool Hub reads the table in the repository\'s README.md.</div>')}
+    ${recentList()}
+    <details class="tips"><summary>Testing tips</summary><ul>
+      <li><b>Dark / light:</b> Control Center → hold Brightness → Dark Mode. Tools that follow the phone switch at once.</li>
+      <li><b>Landscape and iPad width:</b> turn the phone; the ◂ Hub menu shows the current width × height.</li>
+      <li><b>Home-screen mode:</b> Share → Add to Home Screen, then open Tool Hub from its icon — tools open full screen with the notch and home bar, like an installed app.</li>
+      <li><b>Branches:</b> pick a PR branch above to try a change before it is merged.</li>
+      <li><b>First run:</b> ⚙ → Reset the tools' saved data makes every tool open as if new.</li>
+    </ul></details>` : ''}
+    <footer>Tool Hub v${HUB_VER}</footer>
+  </main>${S.sheet ? sheetHTML() : ''}`;
+}
+
+// ---------- actions ----------
+document.addEventListener('change', e => {
+  if (e.target.id === 'br') { S.branch = e.target.value; S.cmp = null; S.head = null; S.apps = []; loadBranch(); }
+});
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act, i = +el.dataset.i;
+  if (act === 'scrim' && e.target !== el) return;
+  if (act === 'refresh') { if (!S.busy) load(); }
+  if (act === 'settings') { S.sheet = true; draw(); }
+  if ((act === 'close' || act === 'scrim') && !S.first) { S.sheet = false; draw(); }
+  if (act === 'open') { const a = S.apps[i]; openFile({ sha: a.sha, name: a.file, path: a.path, size: a.size, app: a.name, ver: a.ver, ref: S.branch }); }
+  if (act === 'openarch') { const a = S.apps[i], x = a.arch[+el.dataset.j]; openFile({ sha: x.sha, name: x.name, path: x.path, size: x.size, app: a.name, ver: x.ver, ref: 'archive ' + x.d, arch: true }); }
+  if (act === 'recent') { const v = IDX[el.dataset.sha]; if (v) openFile({ sha: el.dataset.sha, name: v.name, path: v.path, size: v.size, app: v.app, ver: v.ver, ref: v.ref, arch: v.arch }); }
+  if (act === 'arch' || act === 'archall') {
+    const a = S.apps[i];
+    S.open[i] = act === 'archall' ? 'all' : S.open[i] ? 0 : 1; draw();
+    if (S.open[i] && !a.arch) { try { await loadArch(a); } catch (er) { S.err = er.message; S.open[i] = 0; } draw(); }
+  }
+  if (act === 'save') {
+    const repo = $('#sRepo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$|\/+$/g, ''), tok = $('#sTok').value.trim();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { alert('Repository should look like owner/repository.'); return; }
+    if (!tok && !cfg.token) { alert('Paste the GitHub token.'); return; }
+    if (repo !== cfg.repo) { S.branch = ''; S.apps = []; ls.del('hub-last'); ls.del('hub-branch'); }
+    cfg = { ...cfg, repo, token: tok || cfg.token }; ls.set('hub-cfg', cfg);
+    S.sheet = false; S.first = false; load();
+  }
+  if (act === 'clearcopies') {
+    if (!confirm('Delete every downloaded copy from this phone? They download again the next time you open them.')) return;
+    try { await caches.delete('hub-files'); } catch (er) {}
+    IDX = {}; ls.set('hub-cache', IDX); draw();
+  }
+  if (act === 'cleardata') {
+    if (!confirm('Reset what the tools saved on this phone (their browser copies, log-ins, settings)? Your token and downloaded copies stay.')) return;
+    try { Object.keys(localStorage).filter(k => !k.startsWith('hub-')).forEach(k => localStorage.removeItem(k)); } catch (er) {}
+    try { sessionStorage.clear(); } catch (er) {}
+    try { if (indexedDB.databases) for (const d of await indexedDB.databases()) if (d.name) indexedDB.deleteDatabase(d.name); } catch (er) {}
+    alert('Done. The tools will open as if for the first time.');
+  }
+  if (act === 'forget') {
+    if (!confirm('Forget the token and repository on this phone?')) return;
+    cfg = { repo: '', token: '' }; ls.del('hub-cfg'); ls.del('hub-last'); ls.del('hub-branch');
+    Object.assign(S, { branches: [], prs: {}, apps: [], head: null, cmp: null, loadedAt: 0, first: true, sheet: true, err: '' }); draw();
+  }
+});
+
+addEventListener('pageshow', e => { if (e.persisted && S.busy.startsWith('Opening')) { S.busy = ''; draw(); } if (e.persisted && Date.now() - S.loadedAt > 60000) load(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+draw(); load();
+</script>
+</body>
+</html>
