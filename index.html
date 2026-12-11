@@ -107,7 +107,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
 // the tool list comes from the repo's README table (| Name | [`path`](…) | vX.Y.Z … |), versions too.
 // Opening a tool downloads that exact file (by its git blob id) into the 'hub-files' cache; sw.js serves
 // it as ./v/<blob sha>/<file> so the tool runs as a normal full-screen page, offline as well.
-const HUB_VER = '1.0.0';
+const HUB_VER = '1.0.1';
 const KEEP = 16;                       // downloaded copies kept on the phone (oldest opened go first)
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -411,10 +411,10 @@ function sheetHTML() {
     <label class="fld"><span>Repository</span><input id="sRepo" value="${esc(cfg.repo)}" placeholder="owner/repository" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
     <label class="fld"><span>GitHub token</span><input id="sTok" type="password" placeholder="${cfg.token ? 'Saved (ends …' + esc(last4) + ') · leave blank to keep' : 'github_pat_…'}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
     <div class="hint">Make a token that can only <b>read this one repository</b>:
-      <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
-      <li>Repository access: <b>Only select repositories</b> → this repository.</li>
-      <li>Permissions: <b>Contents → Read-only</b> (and <b>Pull requests → Read-only</b> to see PR numbers).</li>
-      <li>Generate, copy, paste here.</li></ol>
+      <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Tool%20Hub&amp;description=Phone%20viewer%2C%20read%20only&amp;expires_in=366&amp;contents=read&amp;pull_requests=read" target="_blank" rel="noopener">GitHub's token form, filled in for Tool Hub</a> (sign in if asked). It sets the name, a one-year expiry and read-only <b>Contents</b> and <b>Pull requests</b>.</li>
+      <li>Under <b>Repository access</b>, pick <b>Only select repositories</b>, then choose this repository in the <b>Select repositories</b> list.</li>
+      <li>Check that <b>Permissions</b> lists Contents and Pull requests as <b>Read-only</b>. If not, use <b>Add permissions</b> to add them, set to Read-only.</li>
+      <li>Tap <b>Generate token</b>, copy it, and paste it here.</li></ol>
       The token is kept on this phone only and sent only to api.github.com.</div>
     <div class="stack" style="margin-top:14px"><button class="btn pri" data-act="save">Save and connect</button></div>
     ${S.first ? '' : `<h3>On this phone</h3>
