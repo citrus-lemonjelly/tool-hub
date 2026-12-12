@@ -3,7 +3,7 @@
 // - Serves the tool copies the hub downloaded: ./v/<blob sha>/<file name> comes out of the 'hub-files' cache,
 //   so a tool opens as a real top-level page (its own viewport, safe areas, reload works, offline too).
 // Everything else (GitHub, CDNs the tools load) goes straight to the network.
-const SHELL = 'hub-shell-v3', FILES = 'hub-files';
+const SHELL = 'hub-shell-v4', FILES = 'hub-files';
 const SHELL_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

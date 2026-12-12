@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tool Hub">
 <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
@@ -26,26 +26,25 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 /* header */
-.top{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 8px) 14px 10px;
-  background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;padding:calc(max(env(safe-area-inset-top), 6px) + 10px) 14px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
 .r1{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
-.logo{width:32px;height:32px;border-radius:8px;flex:none;background:url(icon-180.png) center/cover}
+.logo{width:36px;height:36px;border-radius:8px;flex:none;background:url(icon-180.png) center/cover}
 .brand{flex:1;min-width:0}
 .brand b{display:block;font-size:17px;letter-spacing:.2px;line-height:1.2}
 .brand small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:17px;flex:none}
+.ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:19px;flex:none}
 .ib:active{transform:scale(.95)}
 .ib.spin span{display:inline-block;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.r2{display:flex;gap:8px;margin:9px auto 0;max-width:640px}
-.bchip{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.r2{display:flex;gap:8px;margin:12px auto 0;max-width:640px}
+.bchip{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
 .bchip .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
 .bchip .dot.br{background:var(--warn)}
 .bchip .bl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bchip .cr{color:var(--mut);font-size:12px}
 .bchip select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:2px;flex:none}
-.seg button{border:0;background:none;width:38px;border-radius:8px;color:var(--mut);font-size:15px}
+.seg{display:flex;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:2px;flex:none}
+.seg button{border:0;background:none;width:44px;min-height:38px;border-radius:9px;color:var(--mut);font-size:17px}
 .seg button.on{background:var(--chip);color:var(--ink)}
 main{max-width:640px;margin:0 auto;padding:10px 14px 28px}
 .meta{font-size:12.5px;color:var(--mut);margin:0 2px 10px;line-height:1.45}
@@ -144,7 +143,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
 // changed branch, nothing more when no branch moved); new versions download ahead (`prefetch`); Updated
 // labels (`SEEN` = what was last opened per branch + file); re-check on coming back; #open=<path>&ref=<branch>
 // links; List / Grid views. Opening a tool serves the downloaded copy through sw.js as ./v/<blob sha>/<file>.
-const HUB_VER = '1.1.0';
+const HUB_VER = '1.1.1';
 const KEEP = 24;                       // copies kept on the phone besides the current ones (least recent go first)
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
