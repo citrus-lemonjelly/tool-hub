@@ -15,86 +15,121 @@
 <link rel="icon" href="icon-180.png">
 <title>Tool Hub</title>
 <style>
-:root{color-scheme:light dark;--bg:#f4f2ee;--card:#fff;--ink:#17181b;--mut:#6b6a66;--line:#e2dfd8;--acc:#9a6f00;--acc-bg:#d9a521;--acc-ink:#1a1406;
-  --ok:#25744a;--warn:#9a5300;--bad:#b3261e;--chip:#efece6;--shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04)}
-@media (prefers-color-scheme:dark){:root{--bg:#111214;--card:#1b1c1f;--ink:#ecebe8;--mut:#9a9891;--line:#2c2d31;--acc:#e6b640;--acc-bg:#e0b03a;
-  --acc-ink:#1a1406;--ok:#5cc28a;--warn:#eaa54c;--bad:#ff7a6e;--chip:#26272b;--shadow:none}}
+:root{color-scheme:light dark;--bg:#f4f2ee;--card:#fff;--ink:#17181b;--mut:#6b6a66;--line:#e4e1da;--acc:#8a6400;--acc-bg:#d9a521;--acc-ink:#1a1406;
+  --ok:#25744a;--warn:#9a5300;--bad:#b3261e;--chip:#efece6}
+@media (prefers-color-scheme:dark){:root{--bg:#111214;--card:#1a1b1e;--ink:#ecebe8;--mut:#9a9891;--line:#2a2b2f;--acc:#e6b640;--acc-bg:#e0b03a;
+  --acc-ink:#1a1406;--ok:#5cc28a;--warn:#eaa54c;--bad:#ff7a6e;--chip:#26272b}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;
-  background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{width:34px;height:34px;border-radius:9px;flex:none;background:url(icon-180.png) center/cover}
+/* header */
+.top{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 8px) 14px 10px;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.r1{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+.logo{width:32px;height:32px;border-radius:8px;flex:none;background:url(icon-180.png) center/cover}
 .brand{flex:1;min-width:0}
-.brand b{display:block;font-size:17px;letter-spacing:.2px}
+.brand b{display:block;font-size:17px;letter-spacing:.2px;line-height:1.2}
 .brand small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px}
-.ib:active{transform:scale(.96)}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:17px;flex:none}
+.ib:active{transform:scale(.95)}
 .ib.spin span{display:inline-block;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-main{max-width:640px;margin:0 auto;padding:12px 14px 28px}
-.status{margin:0 0 10px;padding:9px 12px;border-radius:10px;font-size:13.5px;background:var(--chip)}
+.r2{display:flex;gap:8px;margin:9px auto 0;max-width:640px}
+.bchip{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.bchip .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.bchip .dot.br{background:var(--warn)}
+.bchip .bl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bchip .cr{color:var(--mut);font-size:12px}
+.bchip select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:2px;flex:none}
+.seg button{border:0;background:none;width:38px;border-radius:8px;color:var(--mut);font-size:15px}
+.seg button.on{background:var(--chip);color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:10px 14px 28px}
+.meta{font-size:12.5px;color:var(--mut);margin:0 2px 10px;line-height:1.45}
+.meta b{color:var(--ink);font-weight:600}
+.meta .up{color:var(--acc);font-weight:600}
+.status{margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:13.5px;background:var(--chip)}
 .status.err{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
 .status.off{background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--warn)}
-.branch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
-.branch label{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
-.sel{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;-webkit-appearance:none;appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);
-  background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
-.meta{margin-top:8px;font-size:13px;color:var(--mut)}
-.meta b{color:var(--ink);font-weight:600}
-.h{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:18px 2px 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
-.row{display:flex;align-items:flex-start;gap:10px}
-.row>div{flex:1;min-width:0}
-.card h3{margin:0;font-size:16.5px}
-.card code{display:block;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.ver{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px;background:var(--chip)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
-.chip{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--mut)}
-.chip.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--card))}
-.chip.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card))}
-.acts{display:flex;gap:8px;margin-top:11px}
-.btn{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
-.btn.pri{background:var(--acc-bg);border-color:transparent;color:var(--acc-ink)}
-.btn:active{transform:scale(.98)}
-.btn[disabled]{opacity:.5}
-.arch{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
-.arow{display:flex;width:100%;align-items:center;gap:10px;padding:9px 4px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+/* shared bits */
+.av{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none;letter-spacing:.3px}
+.n{display:block;font-weight:650;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{display:block;color:var(--mut);font-size:12.5px;margin-top:1px;font-variant-numeric:tabular-nums}
+.sub b{color:var(--ink);font-weight:600}
+.sub .ok{color:var(--ok)}
+.sub .dl{color:var(--acc);font-weight:600}
+.flags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.flag{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.flag.up{background:color-mix(in srgb,var(--acc-bg) 24%,var(--card));color:var(--acc)}
+.flag.ch{background:color-mix(in srgb,var(--warn) 15%,var(--card));color:var(--warn)}
+.flag.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+/* list view */
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.lo{flex:1;display:flex;align-items:center;gap:12px;padding:10px 12px;background:none;border:0;text-align:left;min-width:0}
+.lo:active,.to:active,.arow:active{background:var(--chip)}
+.lt{flex:1;min-width:0}
+.lv{width:46px;border:0;border-left:1px solid var(--line);background:none;color:var(--mut);font-size:19px;flex:none}
+/* home view: app icons like the iPhone home screen; tap = open, hold = versions */
+.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 6px;padding:8px 0 4px}
+@media (min-width:500px){.home{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
+.ic{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;min-width:0;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.ic[disabled]{opacity:.4}
+.ic .av{width:62px;height:62px;border-radius:15px;font-size:21px;box-shadow:0 2px 6px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.18);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%,rgba(0,0,0,.12)) !important;transition:transform .12s}
+.ic:active .av,.ic.hold .av{transform:scale(.9)}
+.ic .nm{font-size:12px;font-weight:500;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.ic .vr{font-size:10.5px;color:var(--mut);margin-top:-5px;font-variant-numeric:tabular-nums}
+.ic .vr.dl{color:var(--acc);font-weight:600}
+.ic .bd{position:absolute;top:-5px;left:calc(50% + 21px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;font-size:11px;font-weight:700;
+  display:grid;place-items:center;border:2px solid var(--bg);line-height:1}
+.ic .bd.up{background:var(--acc-bg);color:var(--acc-ink)}
+.ic .bd.ch{background:var(--warn);color:#fff}
+.ic .bd.bad{background:var(--bad);color:#fff}
+.ic .of{position:absolute;top:47px;left:calc(50% + 22px);width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:18px 0 0;font-size:11.5px;color:var(--mut)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* recent + rows in sheets */
+.arow{display:flex;width:100%;align-items:center;gap:10px;padding:11px 6px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
 .arow:last-child{border-bottom:0}
-.arow b{font-variant-numeric:tabular-nums;min-width:64px}
+.arow b{font-variant-numeric:tabular-nums;min-width:70px}
 .arow span{flex:1;color:var(--mut);font-size:13px}
 .arow i{font-style:normal;font-size:12px;color:var(--ok)}
 .arow::after{content:'›';color:var(--mut);font-size:18px}
-.more{display:block;width:100%;margin-top:6px;padding:8px;border:0;background:none;color:var(--acc);font-weight:600}
-.recent .arow b{min-width:0}
-details.tips{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:14px}
-details.tips summary{font-weight:600;cursor:pointer}
-details.tips li{margin:6px 0;color:var(--mut);font-size:14px}
-details.tips li b{color:var(--ink)}
+details.rec{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 12px}
+details.rec summary{padding:8px 0;font-size:13.5px;color:var(--mut);cursor:pointer}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
-.empty{color:var(--mut);font-size:14px;padding:4px 2px}
-/* settings sheet */
+.empty{color:var(--mut);font-size:14px;padding:12px}
+/* sheets */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;
-  padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet{width:100%;max-width:640px;max-height:88vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;
+  padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
 @media (min-width:700px){.scrim{align-items:center}.sheet{border-radius:18px}}
-.sheet h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center}
-.sheet h2 span{flex:1}
-.sheet h3{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:20px 0 8px}
+.sheet h2{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}
+.sheet h2 span{flex:1;min-width:0}
+.sheet h2 span.av{flex:none}
+.sheet h3{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:18px 0 6px}
 .fld{display:block;margin:12px 0}
 .fld span{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
 .fld input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.tog{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:14.5px}
+.tog input{width:20px;height:20px;accent-color:var(--acc-bg)}
 .hint{font-size:13px;color:var(--mut);margin:6px 0}
-.hint ol{padding-left:20px;margin:6px 0}
-.hint li{margin:3px 0}
+.hint ol,.hint ul{padding-left:20px;margin:6px 0}
+.hint li{margin:4px 0}
 .hint a{color:var(--acc);font-weight:600}
+.hint b{color:var(--ink)}
 .stack{display:grid;gap:8px}
+.btn{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.btn.pri{background:var(--acc-bg);border-color:transparent;color:var(--acc-ink)}
 .btn.danger{color:var(--bad)}
-.x{border:0;background:var(--chip);width:32px;height:32px;border-radius:50%;font-size:16px}
+.btn:active{transform:scale(.98)}
+.x{border:0;background:var(--chip);width:32px;height:32px;border-radius:50%;font-size:15px;flex:none}
 </style>
 </head>
 <body>
@@ -102,13 +137,15 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
 <script>
 'use strict';
 // Tool Hub — a private phone viewer for the HTML tools in one GitHub repository.
-// Reads the repo through the GitHub API with a fine-grained, read-only token that is kept on this phone
-// only (localStorage) and sent only to api.github.com. Nothing about the repo is written into this page:
-// the tool list comes from the repo's README table (| Name | [`path`](…) | vX.Y.Z … |), versions too.
-// Opening a tool downloads that exact file (by its git blob id) into the 'hub-files' cache; sw.js serves
-// it as ./v/<blob sha>/<file> so the tool runs as a normal full-screen page, offline as well.
-const HUB_VER = '1.0.1';
-const KEEP = 16;                       // downloaded copies kept on the phone (oldest opened go first)
+// Reads the repo through the GitHub API with a fine-grained, read-only token kept on this phone only
+// (localStorage) and sent only to api.github.com. Nothing about the repo is written into this page: the
+// tool list and versions come from the repo's README table (| Name | [`path`](…) | vX.Y.Z … |).
+// v1.1.0: the last list shows at once and is checked in the background (`SNAP`, one tree request per
+// changed branch, nothing more when no branch moved); new versions download ahead (`prefetch`); Updated
+// labels (`SEEN` = what was last opened per branch + file); re-check on coming back; #open=<path>&ref=<branch>
+// links; List / Grid views. Opening a tool serves the downloaded copy through sw.js as ./v/<blob sha>/<file>.
+const HUB_VER = '1.1.0';
+const KEEP = 24;                       // copies kept on the phone besides the current ones (least recent go first)
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = {
@@ -121,8 +158,8 @@ const kb = n => n == null ? '' : n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB'
 const ago = t => {
   if (!t) return '';
   const s = (Date.now() - new Date(t).getTime()) / 1000;
-  if (s < 60) return 'just now';
-  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 45) return 'just now';
+  if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago';
   if (s < 86400) return Math.round(s / 3600) + ' h ago';
   if (s < 86400 * 30) return Math.round(s / 86400) + ' d ago';
   return new Date(t).toLocaleDateString();
@@ -131,13 +168,27 @@ const verNum = v => (String(v).match(/\d+/g) || []).map(Number);
 const verCmp = (a, b) => { const x = verNum(a), y = verNum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 
 let cfg = ls.get('hub-cfg', { repo: '', token: '' });
-let IDX = ls.get('hub-cache', {});      // blob sha → {key, app, ver, ref, path, name, size, at, arch}
-const S = {
-  branch: ls.get('hub-branch', ''), def: 'main', branches: [], prs: {}, apps: [], head: null, cmp: null,
-  open: {}, busy: '', err: '', offline: false, loadedAt: 0, sheet: false, first: false,
-};
+let IDX = ls.get('hub-cache', {});      // blob sha → {key, app, ver, ref, path, name, size, arch, got, opened}
+let SEEN = ls.get('hub-seen', {});      // 'branch|path' → {sha, ver} last opened there
+let SNAP = ls.get('hub-snap', null);    // {repo, def, branches, prs, at, views:{branch:{v, commit, head, apps, at}}}
+const UI = { view: ls.get('hub-view', 'home'), auto: ls.get('hub-auto', true) };
+const S = { branch: ls.get('hub-branch', ''), checking: false, again: false, busy: '', err: '', offline: false,
+  sheet: '', vers: -1, first: false, pending: null, dl: {}, later: false, form: null };
+const DL = {};                          // blob sha → download promise (an Open waits on a running prefetch)
 const API = () => (cfg.api || 'https://api.github.com').replace(/\/$/, '');
 const R = () => '/repos/' + cfg.repo;
+
+function migrate() {
+  if (!SNAP || SNAP.repo !== cfg.repo) SNAP = { repo: cfg.repo, def: '', branches: [], prs: {}, at: 0, views: {} };
+  for (const [sha, v] of Object.entries(IDX)) {
+    if (v.got == null) { v.got = v.at || 0; v.opened = v.at || 0; delete v.at; }
+    if (!Object.keys(SEEN).length || !v.arch) {
+      const k = v.ref + '|' + v.path, s = SEEN[k];
+      if (!v.arch && v.opened && (!s || (s.at || 0) < v.opened)) SEEN[k] = { sha, ver: v.ver, at: v.opened };
+    }
+  }
+  ls.del('hub-last');
+}
 
 // ---------- GitHub ----------
 async function gh(path, { raw = false } = {}) {
@@ -170,73 +221,169 @@ function parseReadme(text) {
   return out;
 }
 
-async function load() {
-  if (!cfg.repo || !cfg.token) { S.first = true; S.sheet = true; draw(); return; }
-  S.busy = 'Checking GitHub…'; S.err = ''; draw();
-  try {
-    const [info, branches, prs] = await Promise.all([
-      gh(R()), gh(R() + '/branches?per_page=100'),
-      gh(R() + '/pulls?state=open&per_page=50').catch(() => [])]);
-    S.def = info.default_branch || 'main';
-    S.branches = branches.map(b => ({ name: b.name, sha: b.commit && b.commit.sha }));
-    S.prs = {}; for (const p of prs) S.prs[p.head.ref] = { n: p.number, title: p.title };
-    if (!S.branches.some(b => b.name === S.branch)) S.branch = S.def;
-    await loadBranch();
-  } catch (e) { fail(e); }
+async function readmeRows(sha) {
+  const memo = ls.get('hub-readme', {});
+  if (memo[sha]) return memo[sha];
+  const rows = parseReadme(await (await gh(R() + '/git/blobs/' + sha, { raw: true })).text());
+  const keep = Object.keys(memo).slice(-5); const next = {}; for (const k of keep) next[k] = memo[k];
+  next[sha] = rows; ls.set('hub-readme', next);
+  return rows;
 }
 
-async function loadBranch() {
-  const B = S.branch, q = '?ref=' + encodeURIComponent(B);
-  S.busy = 'Reading ' + B + '…'; S.err = ''; S.open = {}; draw();
+// One branch's list from its file tree (one request; skipped when the branch has not moved).
+async function loadView(b, h) {
+  const head = { sha: h.sha, msg: h.commit.message.split('\n')[0], at: h.commit.committer.date };
+  const old = SNAP.views[b];
+  if (old && old.v === 2 && old.commit === h.sha) { old.head = head; old.at = Date.now(); return; }
+  const tree = await gh(R() + '/git/trees/' + h.commit.tree.sha + '?recursive=1');
+  const files = {}; for (const t of tree.tree) if (t.type === 'blob') files[t.path] = t;
+  if (!files['README.md']) throw new Error('No README.md on ' + b + ', so no tool list.');
+  const rows = await readmeRows(files['README.md'].sha);
+  const apps = rows.map(a => {
+    const f = files[a.path], pre = (a.dir ? a.dir + '/' : '') + 'archive/';
+    const arch = Object.keys(files).filter(p => p.startsWith(pre) && !p.slice(pre.length).includes('/') && /\.html?$/i.test(p)).map(p => {
+      const name = p.slice(pre.length), m = name.match(/^(\d{4}-\d{2}-\d{2})-.*?-([vV]\d+\.\d+\.\d+)\.html?$/);
+      return { name, path: p, sha: files[p].sha, size: files[p].size, d: m ? m[1] : '', ver: m ? m[2] : name.replace(/\.html?$/i, '') };
+    }).sort((x, y) => (y.d || '').localeCompare(x.d || '') || verCmp(y.ver, x.ver));
+    return { ...a, sha: f && f.sha, size: f && f.size, arch };
+  });
+  SNAP.views[b] = { v: 2, commit: h.sha, head, apps, at: Date.now() };
+}
+
+function saveSnap() {
+  const keep = new Set([SNAP.def, S.branch]);
+  Object.entries(SNAP.views).sort((a, b) => b[1].at - a[1].at).slice(0, 4).forEach(([k]) => keep.add(k));
+  for (const k of Object.keys(SNAP.views)) if (!keep.has(k) || !SNAP.branches.some(b => b.name === k)) delete SNAP.views[k];
+  ls.set('hub-snap', SNAP);
+}
+
+async function refresh() {
+  if (!cfg.repo || !cfg.token) { S.first = true; S.sheet = 'settings'; draw(); return; }
+  if (S.checking) { S.again = true; return; }
+  S.checking = true; S.again = false; S.err = ''; draw();
   try {
-    const [readme, commits] = await Promise.all([
-      gh(R() + '/contents/README.md' + q, { raw: true }).then(r => r.text()),
-      gh(R() + '/commits?per_page=1&sha=' + encodeURIComponent(B)).catch(() => [])]);
-    const apps = parseReadme(readme);
-    const dirs = {};
-    await Promise.all([...new Set(apps.map(a => a.dir))].map(async d => { dirs[d] = await gh(R() + '/contents/' + enc(d) + q); }));
-    for (const a of apps) {
-      const list = dirs[a.dir] || [], f = list.find(x => x.name === a.file);
-      if (f) { a.sha = f.sha; a.size = f.size; }
-      a.hasArch = list.some(x => x.name === 'archive' && x.type === 'dir');
+    const r = R(), def0 = SNAP.def, B0 = S.branch || def0;
+    const head = b => gh(r + '/commits?per_page=1&sha=' + encodeURIComponent(b)).then(a => a[0] || null)
+      .catch(e => { if ([404, 409, 422].includes(e.status)) return null; throw e; });
+    let [info, branches, prs, hB, hD] = await Promise.all([
+      gh(r), gh(r + '/branches?per_page=100'), gh(r + '/pulls?state=open&per_page=50').catch(() => null),
+      B0 ? head(B0) : null, def0 && B0 && B0 !== def0 ? head(def0) : null]);
+    const def = info.default_branch || 'main';
+    SNAP.def = def;
+    SNAP.branches = branches.map(b => ({ name: b.name, sha: b.commit && b.commit.sha }));
+    if (prs) { SNAP.prs = {}; for (const p of prs) SNAP.prs[p.head.ref] = { n: p.number, title: p.title }; }
+    let B = B0;
+    if (!B || !SNAP.branches.some(b => b.name === B)) {
+      if (B && S.pending && S.pending.ref === B) S.pending.gone = B;
+      B = def; hB = null;
     }
-    let cmp = null;
-    if (B !== S.def) {
-      try {
-        const c = await gh(R() + '/compare/' + enc(S.def) + '...' + enc(B));
-        cmp = { ahead: c.ahead_by, behind: c.behind_by, files: (c.files || []).map(f => f.filename) };
-      } catch (e) {}
-    }
-    const c0 = commits[0];
-    Object.assign(S, { apps, cmp, busy: '', err: '', offline: false, loadedAt: Date.now(),
-      head: c0 ? { sha: c0.sha, msg: c0.commit.message.split('\n')[0], at: c0.commit.committer.date } : null });
+    if (S.branch !== B) { S.branch = B; }
     ls.set('hub-branch', B);
-    ls.set('hub-last', { branch: B, def: S.def, branches: S.branches, prs: S.prs, apps, cmp, head: S.head, loadedAt: S.loadedAt });
-  } catch (e) { fail(e); return; }
+    if (!hB) hB = await head(B);
+    if (B === def) hD = hB; else if (!hD) hD = await head(def);
+    const todo = [[def, hD]]; if (B !== def) todo.push([B, hB]);
+    await Promise.all(todo.filter(x => x[1]).map(([b, h]) => loadView(b, h)));
+    SNAP.at = Date.now(); S.offline = false; saveSnap();
+  } catch (e) {
+    if (e.net) S.offline = true; else S.err = e.message;
+  }
+  S.checking = false;
   draw();
+  if (S.again) return refresh();
+  afterRefresh();
 }
 
-function fail(e) {
-  S.busy = '';
-  if (e.net) {
-    const snap = ls.get('hub-last', null);
-    if (snap && !S.apps.length) Object.assign(S, snap);
-    S.offline = true; S.err = '';
-  } else S.err = e.message;
-  draw();
+function afterRefresh() {
+  if (S.pending) {
+    const p = S.pending; S.pending = null;
+    const v = SNAP.views[S.branch];
+    if (v) {
+      const i = v.apps.findIndex(a => a.path === p.path);
+      if (i >= 0) { openApp(i); return; }
+      for (const a of v.apps) { const x = a.arch.find(z => z.path === p.path); if (x) { openFile(archItem(a, x)); return; } }
+      S.err = 'That link’s file is not on ' + S.branch + '.'; draw();
+    }
+  }
+  prefetch();
 }
 
-async function loadArch(a) {
-  const q = '?ref=' + encodeURIComponent(S.branch);
-  const list = await gh(R() + '/contents/' + enc(a.dir ? a.dir + '/archive' : 'archive') + q);
-  a.arch = list.filter(x => x.type === 'file' && /\.html?$/i.test(x.name)).map(x => {
-    const m = x.name.match(/^(\d{4}-\d{2}-\d{2})-.*?-([vV]\d+\.\d+\.\d+)\.html?$/);
-    return { name: x.name, path: x.path, sha: x.sha, size: x.size, d: m ? m[1] : '', ver: m ? m[2] : x.name.replace(/\.html?$/i, '') };
-  }).sort((x, y) => (y.d || '').localeCompare(x.d || '') || verCmp(y.ver, x.ver));
-}
-
-// ---------- opening a tool ----------
+// ---------- the phone's copies ----------
+const curView = () => SNAP.views[S.branch] || null;
+const defView = () => SNAP.views[SNAP.def] || null;
+const itemOf = (a, ref) => ({ sha: a.sha, name: a.file, path: a.path, size: a.size, app: a.name, ver: a.ver, ref });
+const archItem = (a, x) => ({ sha: x.sha, name: x.name, path: x.path, size: x.size, app: a.name, ver: x.ver, ref: 'archive ' + x.d, arch: true });
 function keyOf(sha, name) { const u = new URL('v/' + sha + '/' + encodeURIComponent(name), location.href); return u.origin + u.pathname; }
+
+function changedOf(a) {          // vs the live branch: 'ch' changed, 'new' only on this branch, '' same
+  if (S.branch === SNAP.def) return '';
+  const d = defView(); if (!d) return '';
+  const m = d.apps.find(x => x.path === a.path);
+  return !m ? 'new' : m.sha !== a.sha ? 'ch' : '';
+}
+function updatedOf(a) {          // the last copy opened on this branch, when the file has changed since
+  const s = SEEN[S.branch + '|' + a.path];
+  return s && a.sha && s.sha !== a.sha ? s : null;
+}
+
+async function readAll(r, size, tick) {
+  if (!r.body || !r.body.getReader) return new Uint8Array(await r.arrayBuffer());
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; tick(n); }
+  const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+const dlText = sha => { const d = S.dl[sha]; return !d ? '' : 'downloading ' + (d.size ? Math.min(99, Math.round(d.n / d.size * 100)) + '%' : kb(d.n)); };
+function paintDl(sha) { document.querySelectorAll('[data-dl="' + sha + '"]').forEach(e => { e.textContent = dlText(sha); }); }
+
+async function download(it) {
+  S.dl[it.sha] = { n: 0, size: it.size }; draw();
+  const r = await gh(R() + '/git/blobs/' + it.sha, { raw: true });
+  const buf = await readAll(r, it.size, n => { S.dl[it.sha].n = n; paintDl(it.sha); });
+  return inject(new TextDecoder('utf-8').decode(buf), it);
+}
+
+function getCopy(it) {
+  if (DL[it.sha]) return DL[it.sha];
+  return DL[it.sha] = (async () => {
+    const key = keyOf(it.sha, it.name), c = await caches.open('hub-files');
+    if (!(await c.match(key))) {
+      const html = await download(it);
+      await c.put(key, new Response(new Blob([html], { type: 'text/html; charset=utf-8' }), { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    }
+    const o = IDX[it.sha] || {};
+    IDX[it.sha] = { key, app: it.app, ver: it.ver, ref: o.ref || it.ref, path: it.path, name: it.name, size: it.size, arch: !!it.arch, got: o.got || Date.now(), opened: o.opened || 0 };
+    ls.set('hub-cache', IDX);
+    return key;
+  })().finally(() => { delete DL[it.sha]; delete S.dl[it.sha]; draw(); });
+}
+
+let PF = false;
+async function prefetch() {             // the live versions, and what this branch changed, ready before you tap
+  if (PF || !UI.auto || S.offline || !('caches' in window)) return;
+  PF = true;
+  try {
+    const want = [], d = defView(), v = curView();
+    if (d) for (const a of d.apps) if (a.sha && !IDX[a.sha]) want.push(itemOf(a, SNAP.def));
+    if (v && S.branch !== SNAP.def) for (const a of v.apps) if (a.sha && !IDX[a.sha] && changedOf(a)) want.push(itemOf(a, S.branch));
+    for (const it of want) {
+      if (!UI.auto) break;
+      try { await getCopy(it); } catch (e) { if (e.net || e.status === 401) break; }
+    }
+    await prune();
+  } finally { PF = false; }
+}
+
+async function prune() {
+  const keep = new Set();
+  for (const v of [defView(), curView()]) if (v) for (const a of v.apps) if (a.sha) keep.add(a.sha);
+  const rest = Object.entries(IDX).filter(([sha]) => !keep.has(sha))
+    .sort((a, b) => Math.max(b[1].opened, b[1].got) - Math.max(a[1].opened, a[1].got)).slice(KEEP);
+  if (!rest.length) return;
+  let c = null; try { c = await caches.open('hub-files'); } catch (e) {}
+  for (const [sha, v] of rest) { delete IDX[sha]; if (c) await c.delete(v.key); }
+  ls.set('hub-cache', IDX);
+}
 
 async function swReady() {
   if (!('serviceWorker' in navigator)) return false;
@@ -247,16 +394,23 @@ async function swReady() {
   return !!sw.controller;
 }
 
-async function readAll(r, size, label) {
-  if (!r.body || !r.body.getReader) return new Uint8Array(await r.arrayBuffer());
-  const rd = r.body.getReader(), parts = []; let n = 0;
-  for (;;) {
-    const { done, value } = await rd.read(); if (done) break;
-    parts.push(value); n += value.length;
-    setBusy(label + ' ' + (size ? Math.min(99, Math.round(n / size * 100)) + '%' : kb(n)));
-  }
-  const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
-  return out;
+function openApp(i) { const a = curView().apps[i]; if (a && a.sha) openFile(itemOf(a, S.branch)); }
+
+async function openFile(it) {
+  if (S.busy) return;
+  S.busy = 'Opening ' + it.app + ' ' + it.ver + '…'; S.err = ''; S.sheet = ''; draw();
+  try {
+    const sw = 'caches' in window && await swReady();
+    let key = null, html = null;
+    if (sw) key = await getCopy(it);
+    else html = await download(it);
+    const o = IDX[it.sha];
+    if (o) { o.opened = Date.now(); ls.set('hub-cache', IDX); }
+    if (!it.arch) { SEEN[it.ref + '|' + it.path] = { sha: it.sha, ver: it.ver, at: Date.now() }; ls.set('hub-seen', SEEN); }
+    if (sw) { location.href = key; return; }
+    // No service worker (old browser / not https): the copy opens as a one-off page (no reload, no offline).
+    location.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  } catch (e) { S.busy = ''; delete S.dl[it.sha]; S.err = e.net ? 'No connection, and this version is not on the phone yet.' : e.message; draw(); }
 }
 
 // The small "◂ Hub" button put into each downloaded copy (only the phone copy, never the repo file).
@@ -333,163 +487,228 @@ function inject(html, it) {
   return i < 0 ? html + s : html.slice(0, i) + s + html.slice(i);
 }
 
-async function openFile(it) {
-  if (S.busy) return;
-  const key = keyOf(it.sha, it.name), hasCache = 'caches' in window;
-  try {
-    let html = null, c = hasCache ? await caches.open('hub-files') : null;
-    const hit = c ? await c.match(key) : null;
-    if (!hit) {
-      S.busy = 'Downloading ' + it.app + ' ' + it.ver + '…'; S.err = ''; draw();
-      const r = await gh(R() + '/git/blobs/' + it.sha, { raw: true });
-      html = inject(new TextDecoder('utf-8').decode(await readAll(r, it.size, 'Downloading ' + it.app + ' ' + it.ver)), it);
-      if (c) await c.put(key, new Response(new Blob([html], { type: 'text/html; charset=utf-8' }), { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
-    }
-    IDX[it.sha] = { key, app: it.app, ver: it.ver, ref: it.ref, path: it.path, name: it.name, size: it.size, arch: !!it.arch, at: Date.now() };
-    await prune(c); ls.set('hub-cache', IDX);
-    S.busy = 'Opening ' + it.app + '…'; draw();
-    if (hasCache && await swReady()) { location.href = key; return; }
-    // No service worker (old browser / not https): open the copy as its own blob page (a fresh page, so the
-    // tool's script never meets the hub's). ◂ Hub comes back here; reload there does not work.
-    if (!html) html = await hit.text();
-    location.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  } catch (e) { S.busy = ''; S.err = e.net ? 'No connection, and this version is not on the phone yet.' : e.message; draw(); }
-}
-
-async function prune(c) {
-  const old = Object.entries(IDX).sort((a, b) => b[1].at - a[1].at).slice(KEEP);
-  for (const [sha, v] of old) { delete IDX[sha]; if (c) await c.delete(v.key); }
-}
-
 // ---------- drawing ----------
-function setBusy(t) { S.busy = t; const el = $('#busy'); if (el) el.textContent = t; else draw(); }
-
-function branchOpts() {
-  const list = S.branches.length ? S.branches : [{ name: S.branch || S.def }];
-  const opt = b => { const pr = S.prs[b.name];
-    return `<option value="${esc(b.name)}"${b.name === S.branch ? ' selected' : ''}>${pr ? 'PR #' + pr.n + ' · ' : ''}${esc(b.name)}${b.name === S.def ? ' (live)' : ''}</option>`; };
-  const grp = (label, l) => l.length ? `<optgroup label="${label}">${l.sort((a, b) => a.name.localeCompare(b.name)).map(opt).join('')}</optgroup>` : '';
-  return grp('Live', list.filter(b => b.name === S.def)) +
-    grp('Open pull requests', list.filter(b => b.name !== S.def && S.prs[b.name])) +
-    grp('Other branches', list.filter(b => b.name !== S.def && !S.prs[b.name]));
+const PAL = ['#b07d1e', '#3a78a0', '#7656a6', '#2b8a66', '#b04e36', '#56687a', '#a0426a', '#5f8228', '#9a5d1c', '#2f7f88'];
+function avatar(name) {
+  const caps = name.replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter(Boolean);
+  let t = caps.length > 1 ? caps[0][0] + caps[1][0] : (caps[0] || '?').slice(0, 2);
+  if (/^[A-Z]{3,}/.test(name)) t = name.slice(0, 2); else if (caps.length === 1) t = t[0].toUpperCase() + (t[1] || '').toLowerCase();
+  if (/^[A-Z]&[A-Z]/.test(name)) t = name[0] + name[2];
+  let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return `<span class="av" style="background:${PAL[h % PAL.length]}" aria-hidden="true">${esc(t)}</span>`;
 }
 
-function appCard(a, i) {
-  const changed = S.cmp && S.cmp.files.includes(a.path), onPhone = a.sha && IDX[a.sha];
-  const open = S.open[i];
-  let arch = '';
-  if (open) {
-    if (!a.arch) arch = '<div class="arch"><div class="empty">Loading older versions…</div></div>';
-    else {
-      const n = open === 'all' ? a.arch.length : Math.min(6, a.arch.length);
-      arch = '<div class="arch">' + (a.arch.length ? a.arch.slice(0, n).map((x, j) =>
-        `<button class="arow" data-act="openarch" data-i="${i}" data-j="${j}"><b>${esc(x.ver)}</b><span>${esc(x.d)} · ${kb(x.size)}</span>${IDX[x.sha] ? '<i>on phone</i>' : ''}</button>`).join('')
-        : '<div class="empty">No archived versions.</div>') +
-        (n < a.arch.length ? `<button class="more" data-act="archall" data-i="${i}">Show all ${a.arch.length}</button>` : '') + '</div>';
-    }
-  }
-  return `<article class="card">
-    <div class="row"><div><h3>${esc(a.name)}</h3><code>${esc(a.path)}</code></div><span class="ver">${esc(a.ver || '—')}</span></div>
-    <div class="chips">${changed ? '<span class="chip warn">Changed on this branch</span>' : ''}${onPhone ? '<span class="chip ok">On phone · works offline</span>' : ''}${a.size ? `<span class="chip">${kb(a.size)}</span>` : ''}${!a.sha ? '<span class="chip warn">File not found on this branch</span>' : ''}</div>
-    <div class="acts"><button class="btn pri" data-act="open" data-i="${i}"${a.sha ? '' : ' disabled'}>Open</button>${a.hasArch ? `<button class="btn" data-act="arch" data-i="${i}">${open ? 'Hide versions' : 'Older versions'}</button>` : ''}</div>
-    ${arch}</article>`;
+function subLine(a) {
+  const bits = [`<b>${esc(a.ver || '—')}</b>`];
+  if (S.dl[a.sha]) bits.push(`<span class="dl" data-dl="${esc(a.sha)}">${dlText(a.sha)}</span>`);
+  else if (a.sha && IDX[a.sha]) bits.push('<span class="ok">✓ on phone</span>');
+  else if (a.size) bits.push(kb(a.size));
+  return bits.join(' · ');
+}
+function flagLine(a) {
+  const f = [], u = updatedOf(a), c = changedOf(a);
+  if (!a.sha) f.push('<span class="flag bad">Missing on this branch</span>');
+  if (u) f.push(`<span class="flag up">${u.ver && u.ver !== a.ver ? 'Updated · was ' + esc(u.ver) : 'Changed since you opened it'}</span>`);
+  if (c === 'ch') f.push('<span class="flag ch">Changed on this branch</span>');
+  if (c === 'new') f.push('<span class="flag ch">New on this branch</span>');
+  return f.length ? `<span class="flags">${f.join('')}</span>` : '';
 }
 
-function recentList() {
-  const rows = Object.entries(IDX).sort((a, b) => b[1].at - a[1].at).slice(0, 8);
+function listHTML(apps) {
+  return `<div class="list">${apps.map((a, i) => `<div class="li">
+    <button class="lo" data-act="open" data-i="${i}"${a.sha ? '' : ' disabled'}>${avatar(a.name)}
+      <span class="lt"><span class="n">${esc(a.name)}</span><span class="sub">${subLine(a)}</span>${flagLine(a)}</span></button>
+    <button class="lv" data-act="vers" data-i="${i}" aria-label="${esc(a.name)} versions">⋯</button></div>`).join('')}</div>`;
+}
+function homeHTML(apps) {
+  const seen = { up: 0, ch: 0, of: 0 };
+  const icons = apps.map((a, i) => {
+    const u = updatedOf(a), c = changedOf(a), on = a.sha && IDX[a.sha];
+    let bd = '';
+    if (!a.sha) bd = '<span class="bd bad" title="Missing on this branch">!</span>';
+    else if (u) { seen.up++; bd = `<span class="bd up" title="${esc(u.ver && u.ver !== a.ver ? 'Updated · was ' + u.ver : 'Changed since you opened it')}">↑</span>`; }
+    else if (c) { seen.ch++; bd = `<span class="bd ch" title="${c === 'new' ? 'New on this branch' : 'Changed on this branch'}">${c === 'new' ? 'N' : '•'}</span>`; }
+    if (on) seen.of++;
+    const vr = S.dl[a.sha] ? `<span class="vr dl" data-dl="${esc(a.sha)}">${dlText(a.sha)}</span>` : `<span class="vr">${esc(a.ver || '—')}</span>`;
+    return `<button class="ic" data-act="open" data-hold="${i}" data-i="${i}"${a.sha ? '' : ' disabled'} aria-label="${esc(a.name + ' ' + (a.ver || ''))}">
+      ${avatar(a.name)}${bd}${on ? '<span class="of" title="On the phone · opens offline"></span>' : ''}<span class="nm">${esc(a.name)}</span>${vr}</button>`;
+  }).join('');
+  const lg = [];
+  if (seen.of) lg.push('<span><i style="background:var(--ok)"></i>on phone</span>');
+  if (seen.up) lg.push('<span><i style="background:var(--acc-bg)"></i>updated</span>');
+  if (seen.ch) lg.push('<span><i style="background:var(--warn)"></i>changed on branch</span>');
+  lg.push('<span>Hold an icon for older versions</span>');
+  return `<div class="home">${icons}</div><div class="legend">${lg.join('')}</div>`;
+}
+
+function recentHTML() {
+  const rows = Object.entries(IDX).filter(([, v]) => v.opened).sort((a, b) => b[1].opened - a[1].opened).slice(0, 6);
   if (!rows.length) return '';
-  return `<div class="h">Opened on this phone</div><div class="card recent">${rows.map(([sha, v]) =>
-    `<button class="arow" data-act="recent" data-sha="${esc(sha)}"><b>${esc(v.app)} ${esc(v.ver)}</b><span>${esc(v.arch ? 'archive' : v.ref)} · ${ago(v.at)}</span></button>`).join('')}</div>`;
+  return `<details class="rec"><summary>Recently opened · open offline</summary>${rows.map(([sha, v]) =>
+    `<button class="arow" data-act="recent" data-sha="${esc(sha)}"><b>${esc(v.app)} ${esc(v.ver)}</b><span>${esc(v.arch ? 'archive' : v.ref)} · ${ago(v.opened)}</span></button>`).join('')}</details>`;
 }
 
-function sheetHTML() {
+function branchLabel(b) { const pr = SNAP.prs[b]; return b === SNAP.def ? b + ' · live' : pr ? 'PR #' + pr.n + ' · ' + b : b; }
+function branchOpts() {
+  const list = SNAP.branches.length ? SNAP.branches : [{ name: S.branch || SNAP.def || 'main' }];
+  const opt = b => `<option value="${esc(b.name)}"${b.name === S.branch ? ' selected' : ''}>${esc(branchLabel(b.name))}</option>`;
+  const grp = (label, l) => l.length ? `<optgroup label="${label}">${l.sort((a, b) => a.name.localeCompare(b.name)).map(opt).join('')}</optgroup>` : '';
+  return grp('Live', list.filter(b => b.name === SNAP.def)) +
+    grp('Open pull requests', list.filter(b => b.name !== SNAP.def && SNAP.prs[b.name])) +
+    grp('Other branches', list.filter(b => b.name !== SNAP.def && !SNAP.prs[b.name]));
+}
+
+function metaHTML(v) {
+  if (!v) return '';
+  const B = S.branch, pr = SNAP.prs[B], out = [];
+  const nUp = v.apps.filter(updatedOf).length;
+  if (B === SNAP.def) out.push(`Live on SharePoint · <b>${esc(v.head.msg)}</b> · ${ago(v.head.at)}`);
+  else {
+    const ch = v.apps.filter(changedOf).map(a => a.name);
+    out.push(`${pr ? `PR #${pr.n}: <b>${esc(pr.title)}</b>` : `<b>${esc(v.head.msg)}</b>`} · ${ago(v.head.at)}`);
+    out.push(ch.length ? 'Changes ' + esc(ch.join(', ')) + ' · not live yet' : 'No tool changed vs ' + esc(SNAP.def));
+  }
+  if (nUp) out.push(`<span class="up">${nUp} updated since you last opened ${nUp === 1 ? 'it' : 'them'}</span>`);
+  return `<div class="meta">${out.join('<br>')}</div>`;
+}
+
+function versSheet() {
+  const v = curView(), a = v && v.apps[S.vers]; if (!a) return '';
+  const cur = `<button class="arow" data-act="open" data-i="${S.vers}"><b>${esc(a.ver)}</b><span>current on ${esc(S.branch)}</span>${IDX[a.sha] ? '<i>on phone</i>' : ''}</button>`;
+  return `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-label="${esc(a.name)} versions">
+    <h2>${avatar(a.name)}<span>${esc(a.name)}</span><button class="x" data-act="close" aria-label="Close">✕</button></h2>
+    <div class="sub" style="margin-bottom:6px">${esc(a.path)}</div>
+    ${cur}<h3>Older versions · ${a.arch.length}</h3>
+    ${a.arch.length ? a.arch.map((x, j) => `<button class="arow" data-act="openarch" data-j="${j}"><b>${esc(x.ver)}</b><span>${esc(x.d)} · ${kb(x.size)}</span>${IDX[x.sha] ? '<i>on phone</i>' : ''}</button>`).join('')
+      : '<div class="empty">No archived versions.</div>'}
+  </div></div>`;
+}
+
+function settingsSheet() {
   const last4 = cfg.token ? cfg.token.slice(-4) : '';
-  const copies = Object.keys(IDX).length;
+  const copies = Object.values(IDX), size = copies.reduce((t, v) => t + (v.size || 0), 0);
+  const f = S.form || { repo: cfg.repo, tok: '' };
   return `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-label="Settings">
     <h2><span>${S.first ? 'Set up Tool Hub' : 'Settings'}</span>${S.first ? '' : '<button class="x" data-act="close" aria-label="Close">✕</button>'}</h2>
     ${S.first ? '<p class="hint">Tool Hub reads your private repository on GitHub so you can open every tool, on any branch or older version, full screen on this phone.</p>' : ''}
-    <label class="fld"><span>Repository</span><input id="sRepo" value="${esc(cfg.repo)}" placeholder="owner/repository" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
-    <label class="fld"><span>GitHub token</span><input id="sTok" type="password" placeholder="${cfg.token ? 'Saved (ends …' + esc(last4) + ') · leave blank to keep' : 'github_pat_…'}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+    <label class="fld"><span>Repository</span><input id="sRepo" value="${esc(f.repo)}" placeholder="owner/repository" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+    <label class="fld"><span>GitHub token</span><input id="sTok" type="password" value="${esc(f.tok)}" placeholder="${cfg.token ? 'Saved (ends …' + esc(last4) + ') · leave blank to keep' : 'github_pat_…'}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
     <div class="hint">Make a token that can only <b>read this one repository</b>:
       <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Tool%20Hub&amp;description=Phone%20viewer%2C%20read%20only&amp;expires_in=366&amp;contents=read&amp;pull_requests=read" target="_blank" rel="noopener">GitHub's token form, filled in for Tool Hub</a> (sign in if asked). It sets the name, a one-year expiry and read-only <b>Contents</b> and <b>Pull requests</b>.</li>
       <li>Under <b>Repository access</b>, pick <b>Only select repositories</b>, then choose this repository in the <b>Select repositories</b> list.</li>
       <li>Check that <b>Permissions</b> lists Contents and Pull requests as <b>Read-only</b>. If not, use <b>Add permissions</b> to add them, set to Read-only.</li>
       <li>Tap <b>Generate token</b>, copy it, and paste it here.</li></ol>
       The token is kept on this phone only and sent only to api.github.com.</div>
-    <div class="stack" style="margin-top:14px"><button class="btn pri" data-act="save">Save and connect</button></div>
+    <div class="stack" style="margin-top:12px"><button class="btn pri" data-act="save">Save and connect</button></div>
     ${S.first ? '' : `<h3>On this phone</h3>
-    <p class="hint">${copies} downloaded ${copies === 1 ? 'copy' : 'copies'} (newest ${KEEP} kept). Tools opened here keep their own saved data, separate from your computer and SharePoint.</p>
+    <label class="tog"><input type="checkbox" id="sAuto"${UI.auto ? ' checked' : ''}> Download new versions automatically</label>
+    <p class="hint">The live versions, and the tools a branch changes, download in the background so Open is instant and works offline.
+      ${copies.length} ${copies.length === 1 ? 'copy' : 'copies'} on the phone (${kb(size) || '0 KB'}). Tools opened here keep their own saved data, separate from your computer and SharePoint.</p>
     <div class="stack">
       <button class="btn" data-act="clearcopies">Delete downloaded copies</button>
       <button class="btn" data-act="cleardata">Reset the tools' saved data (first-run test)</button>
       <button class="btn danger" data-act="forget">Forget token and repository</button>
-    </div>`}
+    </div>
+    <h3>Testing tips</h3>
+    <ul class="hint">
+      <li><b>Dark / light:</b> Control Center → hold Brightness → Dark Mode. Tools that follow the phone switch at once.</li>
+      <li><b>Landscape:</b> turn the phone; the ◂ Hub menu shows the width × height.</li>
+      <li><b>Links:</b> a link like <code>…/tool-hub/#open=dir/File.html&amp;ref=branch</code> opens that file straight away (in Safari; the home-screen copy needs its own sign-in).</li>
+      <li><b>First run:</b> Reset the tools' saved data makes every tool open as if new.</li>
+    </ul>`}
     <p class="hint" style="text-align:center;margin-top:16px">Tool Hub v${HUB_VER}</p>
   </div></div>`;
 }
 
 function draw() {
-  const B = S.branch || S.def, pr = S.prs[B];
+  const ae = document.activeElement;
+  if (ae && ae.matches && ae.matches('#br, .sheet input')) { S.later = true; return; }   // never redraw under a picker or a field
+  if (HOLD) { S.later = true; return; }                  // nor under a finger on an icon
+  if (S.sheet === 'settings' && $('#sRepo')) S.form = { repo: $('#sRepo').value, tok: $('#sTok').value };
+  S.later = false;
+  const v = curView(), on = cfg.repo && cfg.token, B = S.branch || SNAP.def;
   let status = '';
   if (S.busy) status = `<div class="status" id="busy">${esc(S.busy)}</div>`;
   else if (S.err) status = `<div class="status err">${esc(S.err)}</div>`;
-  else if (S.offline) status = `<div class="status off">Offline · showing the list from ${ago(S.loadedAt)}. Copies marked “On phone” still open.</div>`;
-  let meta = '';
-  if (S.head) meta += `<div class="meta">Latest: <b>${esc(S.head.msg)}</b> · ${ago(S.head.at)}</div>`;
-  if (pr) meta += `<div class="meta">PR #${pr.n}: <b>${esc(pr.title)}</b></div>`;
-  if (S.cmp) meta += `<div class="meta">${S.cmp.ahead} commit${S.cmp.ahead === 1 ? '' : 's'} ahead of ${esc(S.def)}${S.cmp.behind ? ', ' + S.cmp.behind + ' behind' : ''} · not live on SharePoint</div>`;
-  else if (S.head && B === S.def) meta += `<div class="meta">This is what's on <b>${esc(S.def)}</b>, the copy that goes to SharePoint.</div>`;
+  else if (S.offline) status = `<div class="status off">Offline · showing the list from ${ago(SNAP.at)}. Copies marked ✓ on phone still open.</div>`;
+  const checked = S.checking ? 'checking…' : SNAP.at ? 'checked ' + ago(SNAP.at) : '';
   $('#app').innerHTML = `
-  <header class="top"><span class="logo" aria-hidden="true"></span>
-    <div class="brand"><b>Tool Hub</b><small>${esc(cfg.repo || 'not connected')}${S.loadedAt ? ' · checked ' + ago(S.loadedAt) : ''}</small></div>
-    <button class="ib${S.busy ? ' spin' : ''}" data-act="refresh" aria-label="Check for updates"><span>↻</span></button>
-    <button class="ib" data-act="settings" aria-label="Settings">⚙</button></header>
+  <header class="top"><div class="r1"><span class="logo" aria-hidden="true"></span>
+    <div class="brand"><b>Tool Hub</b><small>${esc(cfg.repo || 'not connected')}${checked ? ' · ' + checked : ''}</small></div>
+    <button class="ib${S.checking ? ' spin' : ''}" data-act="refresh" aria-label="Check for updates"><span>↻</span></button>
+    <button class="ib" data-act="settings" aria-label="Settings">⚙</button></div>
+    ${on ? `<div class="r2"><label class="bchip"><span class="dot${B === SNAP.def ? '' : ' br'}"></span><span class="bl">${esc(B ? branchLabel(B) : 'Loading…')}</span><span class="cr">▾</span>
+      <select id="br" aria-label="Branch">${branchOpts()}</select></label>
+      <div class="seg" role="group" aria-label="View"><button data-act="view" data-v="home" class="${UI.view !== 'list' ? 'on' : ''}" aria-label="Icons">▦</button><button data-act="view" data-v="list" class="${UI.view === 'list' ? 'on' : ''}" aria-label="List">☰</button></div></div>` : ''}
+  </header>
   <main>${status}
-    ${cfg.repo && cfg.token ? `<section class="branch"><label for="br">Branch</label><select id="br" class="sel">${branchOpts()}</select>${meta}</section>
-    <div class="h">Tools</div>
-    ${S.apps.length ? S.apps.map(appCard).join('') : (S.busy ? '' : '<div class="empty">No tools found. Tool Hub reads the table in the repository\'s README.md.</div>')}
-    ${recentList()}
-    <details class="tips"><summary>Testing tips</summary><ul>
-      <li><b>Dark / light:</b> Control Center → hold Brightness → Dark Mode. Tools that follow the phone switch at once.</li>
-      <li><b>Landscape and iPad width:</b> turn the phone; the ◂ Hub menu shows the current width × height.</li>
-      <li><b>Home-screen mode:</b> Share → Add to Home Screen, then open Tool Hub from its icon — tools open full screen with the notch and home bar, like an installed app.</li>
-      <li><b>Branches:</b> pick a PR branch above to try a change before it is merged.</li>
-      <li><b>First run:</b> ⚙ → Reset the tools' saved data makes every tool open as if new.</li>
-    </ul></details>` : ''}
+    ${on ? `${metaHTML(v)}
+    ${v ? (v.apps.length ? (UI.view === 'list' ? listHTML(v.apps) : homeHTML(v.apps)) : '<div class="empty">No tools found. Tool Hub reads the table in the repository\'s README.md.</div>')
+        : (S.checking ? '<div class="empty">Reading the repository…</div>' : '')}
+    ${recentHTML()}` : ''}
     <footer>Tool Hub v${HUB_VER}</footer>
-  </main>${S.sheet ? sheetHTML() : ''}`;
+  </main>${S.sheet === 'settings' ? settingsSheet() : S.sheet === 'vers' ? versSheet() : ''}`;
 }
+document.addEventListener('focusout', () => setTimeout(() => { if (S.later) draw(); }, 0));
 
 // ---------- actions ----------
 document.addEventListener('change', e => {
-  if (e.target.id === 'br') { S.branch = e.target.value; S.cmp = null; S.head = null; S.apps = []; loadBranch(); }
+  if (e.target.id === 'br') {
+    S.branch = e.target.value; ls.set('hub-branch', S.branch); S.err = '';
+    e.target.blur(); draw(); refresh();
+  }
+  if (e.target.id === 'sAuto') { UI.auto = e.target.checked; ls.set('hub-auto', UI.auto); if (UI.auto) prefetch(); }
+});
+
+// Hold an icon (or right-click it) = its versions, like holding an app on the iPhone home screen.
+let HOLD = null, HELD = 0;
+const showVers = i => { HELD = Date.now(); S.vers = i; S.sheet = 'vers'; HOLD = null; draw(); };
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('[data-hold]'); if (!el || el.disabled) return;
+  el.classList.add('hold');
+  HOLD = { el, x: e.clientX, y: e.clientY, t: setTimeout(() => { el.classList.remove('hold'); SWALLOW = true; showVers(+el.dataset.hold); }, 480) };
+});
+// The finger still down when the sheet opens: its lift makes one click, which must not open or close anything.
+let SWALLOW = false;
+document.addEventListener('pointerup', () => { if (SWALLOW) setTimeout(() => { SWALLOW = false; }, 400); }, true);
+document.addEventListener('click', e => { if (SWALLOW) { SWALLOW = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+function unhold() {
+  if (!HOLD) return;
+  clearTimeout(HOLD.t); HOLD.el.classList.remove('hold'); HOLD = null;
+  if (S.later) setTimeout(draw, 350);         // a redraw held back during the press, after the tap has landed
+}
+document.addEventListener('pointermove', e => { if (HOLD && Math.hypot(e.clientX - HOLD.x, e.clientY - HOLD.y) > 10) unhold(); });
+document.addEventListener('pointerup', unhold);
+document.addEventListener('pointercancel', unhold);
+document.addEventListener('contextmenu', e => {
+  const el = e.target.closest('[data-hold]'); if (!el) return;
+  e.preventDefault(); if (Date.now() - HELD < 800) return;
+  if (HOLD) clearTimeout(HOLD.t);
+  showVers(+el.dataset.hold);
 });
 
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, i = +el.dataset.i;
   if (act === 'scrim' && e.target !== el) return;
-  if (act === 'refresh') { if (!S.busy) load(); }
-  if (act === 'settings') { S.sheet = true; draw(); }
-  if ((act === 'close' || act === 'scrim') && !S.first) { S.sheet = false; draw(); }
-  if (act === 'open') { const a = S.apps[i]; openFile({ sha: a.sha, name: a.file, path: a.path, size: a.size, app: a.name, ver: a.ver, ref: S.branch }); }
-  if (act === 'openarch') { const a = S.apps[i], x = a.arch[+el.dataset.j]; openFile({ sha: x.sha, name: x.name, path: x.path, size: x.size, app: a.name, ver: x.ver, ref: 'archive ' + x.d, arch: true }); }
+  if (act === 'refresh') refresh();
+  if (act === 'settings') { S.form = null; S.sheet = 'settings'; draw(); }
+  if ((act === 'close' || act === 'scrim') && !S.first) { S.sheet = ''; draw(); }
+  if (act === 'view') { UI.view = el.dataset.v; ls.set('hub-view', UI.view); draw(); }
+  if (act === 'open') openApp(i);
+  if (act === 'vers') { S.vers = i; S.sheet = 'vers'; draw(); }
+  if (act === 'openarch') { const a = curView().apps[S.vers]; openFile(archItem(a, a.arch[+el.dataset.j])); }
   if (act === 'recent') { const v = IDX[el.dataset.sha]; if (v) openFile({ sha: el.dataset.sha, name: v.name, path: v.path, size: v.size, app: v.app, ver: v.ver, ref: v.ref, arch: v.arch }); }
-  if (act === 'arch' || act === 'archall') {
-    const a = S.apps[i];
-    S.open[i] = act === 'archall' ? 'all' : S.open[i] ? 0 : 1; draw();
-    if (S.open[i] && !a.arch) { try { await loadArch(a); } catch (er) { S.err = er.message; S.open[i] = 0; } draw(); }
-  }
   if (act === 'save') {
     const repo = $('#sRepo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$|\/+$/g, ''), tok = $('#sTok').value.trim();
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { alert('Repository should look like owner/repository.'); return; }
     if (!tok && !cfg.token) { alert('Paste the GitHub token.'); return; }
-    if (repo !== cfg.repo) { S.branch = ''; S.apps = []; ls.del('hub-last'); ls.del('hub-branch'); }
-    cfg = { ...cfg, repo, token: tok || cfg.token }; ls.set('hub-cfg', cfg);
-    S.sheet = false; S.first = false; load();
+    if (repo !== cfg.repo) { if (!(S.pending && S.pending.ref)) S.branch = ''; ls.del('hub-branch'); }
+    cfg = { ...cfg, repo, token: tok || cfg.token }; ls.set('hub-cfg', cfg); migrate();
+    S.sheet = ''; S.first = false; S.form = null; document.activeElement.blur(); refresh();
   }
   if (act === 'clearcopies') {
-    if (!confirm('Delete every downloaded copy from this phone? They download again the next time you open them.')) return;
+    if (!confirm('Delete every downloaded copy from this phone? They download again when needed.')) return;
     try { await caches.delete('hub-files'); } catch (er) {}
     IDX = {}; ls.set('hub-cache', IDX); draw();
   }
@@ -502,14 +721,29 @@ document.addEventListener('click', async e => {
   }
   if (act === 'forget') {
     if (!confirm('Forget the token and repository on this phone?')) return;
-    cfg = { repo: '', token: '' }; ls.del('hub-cfg'); ls.del('hub-last'); ls.del('hub-branch');
-    Object.assign(S, { branches: [], prs: {}, apps: [], head: null, cmp: null, loadedAt: 0, first: true, sheet: true, err: '' }); draw();
+    cfg = { repo: '', token: '' }; ['hub-cfg', 'hub-snap', 'hub-branch', 'hub-readme', 'hub-seen'].forEach(ls.del);
+    SEEN = {}; SNAP = null; migrate(); Object.assign(S, { branch: '', first: true, sheet: 'settings', err: '', form: null }); draw();
   }
 });
 
-addEventListener('pageshow', e => { if (e.persisted && S.busy.startsWith('Opening')) { S.busy = ''; draw(); } if (e.persisted && Date.now() - S.loadedAt > 60000) load(); });
+// #open=<path>&ref=<branch> — opens that file straight away (links in Claude's replies).
+function readLink() {
+  const h = new URLSearchParams(location.hash.slice(1)), p = h.get('open');
+  if (!p) return false;
+  S.pending = { path: p, ref: h.get('ref') || '' };
+  if (S.pending.ref) S.branch = S.pending.ref;
+  history.replaceState(null, '', location.pathname + location.search);
+  return true;
+}
+addEventListener('hashchange', () => { if (readLink()) { draw(); refresh(); } });
+const stale = () => Date.now() - (SNAP.at || 0) > 30000;
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && stale()) refresh(); });
+addEventListener('pageshow', e => { if (e.persisted) { S.busy = ''; draw(); if (stale()) refresh(); } });
+
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-draw(); load();
+migrate(); readLink();
+if (!S.branch) S.branch = SNAP.def || '';
+draw(); refresh();
 </script>
 </body>
 </html>
