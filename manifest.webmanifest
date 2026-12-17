@@ -1,14 +1,16 @@
 {
-  "name": "Tool Hub",
-  "short_name": "Tool Hub",
-  "description": "Private phone viewer for the HTML tools in one GitHub repository.",
+  "name": "ANVIL",
+  "short_name": "ANVIL",
+  "description": "A private command centre for the apps in one GitHub repository.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111214",
-  "theme_color": "#111214",
+  "background_color": "#0d0a08",
+  "theme_color": "#0d0a08",
   "icons": [
     { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
