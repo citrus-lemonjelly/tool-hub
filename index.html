@@ -15,7 +15,7 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cinzel:wght@600;800&display=swap">
 <title>ANVIL</title>
 <style>
-/* a forge at night, always dark: soot, iron, gold edges and one hot piece of metal. Menu on the left on a computer or a wide iPad, tabs at the bottom on a phone */
+/* dark iron, gold edges and one hot piece of metal, always dark. Menu on the left on a computer or a wide iPad, tabs at the bottom on a phone */
 :root{color-scheme:dark;--bg:#0d0a08;--sf:#191410;--sf2:#231b15;--ln:#3b3027;--ink:#f6efe5;--mut:#b8aa99;--gold:#f0bd55;--gold2:#8f6a25;--ember:#ff8440;--steel:#a9c8dc;--ok:#6fce8b;--bad:#ff7466;--blue:#6fb1ff;--vio:#c59bff;
  --d:'Cinzel',Georgia,'Times New Roman',serif;--f:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--tabs:0px;--warn:var(--ember);--acc:var(--gold)}
 *{box-sizing:border-box;min-width:0}html{background:var(--bg);-webkit-text-size-adjust:100%}
@@ -26,40 +26,44 @@ h1,h2,h3,p,ul{margin:0}h1:focus{outline:0}h1,h2{font-family:var(--d);color:var(-
 .shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh;min-height:100dvh}
 
 /* the menu */
-.rail{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;border-right:1px solid var(--ln);background:linear-gradient(180deg,#1a120c,#0f0b08 40%,#160d07);padding:calc(14px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom)) env(safe-area-inset-left);overflow:hidden}
-.rail .brand{display:grid;justify-items:center;gap:2px;margin-bottom:18px}.rail .brand b{font:800 27px/1 var(--d);letter-spacing:.14em;color:var(--gold)}
-.anv{width:148px;height:111px;overflow:visible;--t:5s;display:block}.needs .anv{--t:3s}.working .anv{--t:1.15s}
-.anv .hm{transform-origin:152px 30px;animation:strike var(--t) infinite}.anv .hot{animation:heat var(--t) infinite}
-@keyframes strike{0%{transform:rotate(0);animation-timing-function:ease-out}8%{transform:rotate(8deg)}17%{transform:rotate(4deg);animation-timing-function:ease-in-out}72%{transform:rotate(40deg)}86%{transform:rotate(42deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}100%{transform:rotate(0)}}
-@keyframes heat{0%{fill:#fff3cf}30%{fill:#ff9d45}100%{fill:#e0601f}}
+.rail{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;border-right:1px solid var(--ln);background:linear-gradient(180deg,#19120c,#0f0b08 38%,#0d0a08);padding:calc(14px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom)) env(safe-area-inset-left);overflow:hidden auto}
+.rail .brand{display:grid;justify-items:center;margin:16px 0 18px}.rail .brand b{font:800 28px/1 var(--d);letter-spacing:.2em;margin:6px -.2em 0 0;background:linear-gradient(180deg,#ffe6ad,#e7ac45 55%,#b0762a);-webkit-background-clip:text;background-clip:text;color:transparent}.rail .seam{width:168px;margin-top:13px}
+.shell{--t:5s}.shell.needs{--t:3s}.shell.working{--t:1.15s}.anv{width:172px;height:129px;overflow:visible;display:block}
+.anv .hm{transform-origin:152px 30px;animation:strike var(--t) infinite}.anv .hot{animation:heat var(--t) infinite}.anv .gl{animation:pulse var(--t) infinite}
+@keyframes strike{0%{transform:rotate(0);animation-timing-function:ease-out}8%{transform:rotate(8deg)}17%{transform:rotate(4deg);animation-timing-function:ease-in-out}72%{transform:rotate(38deg)}86%{transform:rotate(41deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}100%{transform:rotate(0)}}
+@keyframes heat{0%{fill:#fff3cf}30%{fill:#ff9d45}100%{fill:#e0601f}}@keyframes pulse{0%{opacity:1}35%{opacity:.5}100%{opacity:.36}}
+/* one big strike: a merge, or his Go */
+.smash .anv .hm{animation:smash .95s}.smash .seam::after{animation:flash .95s}@keyframes smash{0%{transform:rotate(12deg);animation-timing-function:ease-out}62%{transform:rotate(58deg)}74%{transform:rotate(60deg);animation-timing-function:cubic-bezier(.8,0,1,.5)}100%{transform:rotate(0)}}@keyframes flash{70%{opacity:.4}100%{opacity:1}}
+/* the glowing line under the name and along the foot of the header; it heats up with each strike */
+.seam{height:2px;position:relative;background:linear-gradient(90deg,transparent,#8f6a25 22%,#f0bd55 50%,#8f6a25 78%,transparent)}.seam::after{content:'';position:absolute;inset:-5px 0;background:radial-gradient(closest-side,#ffb45a,#ff7a2a55 40%,transparent);animation:pulse var(--t) infinite}
 #nav{display:grid;gap:4px}#nav a{display:flex;align-items:center;gap:14px;min-height:50px;padding:0 18px;font-weight:600;color:var(--mut);border:1px solid transparent;border-left-width:3px}#nav a:hover{color:var(--ink);background:#ffffff08}
 #nav a[aria-current]{color:var(--gold);border-color:var(--gold2);border-left-color:var(--gold);border-right:0;background:linear-gradient(90deg,#4a2f0c,#1c130b)}
 #nav svg,#tabs svg{width:24px;height:24px;flex:none}#nav b,#tabs b{background:var(--gold);color:#1b1303;border-radius:10px;font-size:12.5px;line-height:19px;padding:0 7px;margin-left:auto}
-.fire{margin:auto 0 0;position:relative;flex:0 1 250px;min-height:0}.fire svg{position:absolute;inset:0;width:100%;height:100%}.fl{transform-origin:50% 100%;animation:lick 1.9s ease-in-out infinite alternate}.fl.b{animation-duration:1.3s}@keyframes lick{from{transform:scaleY(.86)}to{transform:scaleY(1.1) scaleX(.94)}}.lit{animation:lit 2.7s ease-in-out infinite alternate}@keyframes lit{from{opacity:.55}to{opacity:1}}
+.cogb{margin:auto 14px 0;display:flex;align-items:center;gap:13px;min-height:48px;padding:0 8px;border:0;border-top:1px solid var(--ln);background:none;color:var(--mut);font-weight:600;text-align:left}.cogb:hover{color:var(--gold)}.cogb svg,.me svg{width:23px;height:23px;flex:none;transition:transform .6s}.cogb:hover svg{transform:rotate(60deg)}.cogb small{margin-left:auto;font-weight:500;font-size:12.5px}
 
 /* the head of the page */
 .page{padding:0 calc(22px + env(safe-area-inset-right)) calc(34px + var(--tabs)) 22px;max-width:1500px;width:100%;margin:0 auto}
-.top{position:relative;display:flex;align-items:center;gap:14px;margin:0 -22px 16px;padding:calc(20px + env(safe-area-inset-top)) 22px 20px;min-height:128px;overflow:hidden;border-bottom:1px solid var(--gold2)}
-.top>.sc{position:absolute;inset:0;width:100%;height:100%;z-index:0}.top>*{position:relative}.top .mini{display:none}
+.top{position:relative;display:flex;align-items:center;gap:14px;margin:0 -22px 16px;padding:calc(20px + env(safe-area-inset-top)) 22px 20px;min-height:112px}
+.top>.sc{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#150f0b,#100b08)}.sc canvas{display:block}.top>.seam{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#f0bd55,#a97a2c 30%,#5b431c 62%,#2a2016)}.top>.seam::after{inset:-6px 55% -6px 0;background:radial-gradient(closest-side at 22% 50%,#ffb45a,#ff7a2a55 40%,transparent)}.top>*{position:relative}.top .mini{display:none}
 #hello{flex:1}#hello h1{font-size:33px;line-height:1.12;font-weight:800;text-shadow:0 2px 12px #000}#hello p{margin-top:5px;max-width:62ch;text-shadow:0 1px 6px #000,0 0 2px #000}#hello .bk{display:inline-flex;align-items:center;min-height:30px;color:var(--mut);font-weight:600;margin-bottom:2px}
-#acts{display:flex;align-items:center;gap:8px;flex:none}.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--ln);background:#120d0aeb;font-size:14px;font-weight:600}.pill i{width:9px;height:9px;border-radius:50%;background:var(--ok)}.pill.off i{background:var(--ember)}.pill.spin i{animation:lit .5s infinite alternate}
-.me{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold2);background:#120d0aeb;font-weight:700;font-size:15px}
+#acts{display:flex;align-items:center;gap:8px;flex:none}.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--ln);background:#120d0aeb;font-size:14px;font-weight:600}.pill i{width:9px;height:9px;border-radius:50%;background:var(--ok)}.pill.off i{background:var(--ember)}.pill.spin i{animation:lit .5s infinite alternate}@keyframes lit{from{opacity:.35}to{opacity:1}}
+.me{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold2);background:#120d0aeb;display:grid;place-items:center;padding:0}
 .cast{border:1px solid var(--gold2);background:#0c0a08;border-radius:5px;height:38px;position:relative;overflow:hidden;margin-bottom:16px}.cast b{position:absolute;inset:0;padding:0 12px;line-height:36px;text-align:center;font-weight:600;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cast span{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#c2691f,#7a360b);transition:width 1.2s;overflow:hidden}.cast span::after{content:'';position:absolute;inset:0;width:220px;background:linear-gradient(100deg,transparent 30%,#ffe2ad66 50%,transparent 70%);animation:shine 2.6s linear infinite}@keyframes shine{from{transform:translateX(-220px)}to{transform:translateX(1500px)}}
 .status{padding:10px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);margin-bottom:16px;overflow-wrap:anywhere}.status.err{border-color:var(--bad)}.status.off{border-color:var(--ember)}.status .b{margin-top:8px}.status:empty{display:none}
 
 /* panels */
 .g{display:grid;gap:18px;align-items:start}.col{display:grid;gap:18px;align-content:start}
-.p{border:1px solid var(--gold2);border-radius:9px;background:linear-gradient(180deg,#1e1711,#130f0c);box-shadow:inset 0 1px 0 #ffd98a1f,0 0 22px #00000066;overflow:hidden}
-.p>header{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:50px;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,#3a260d80,transparent 70%)}.p>header h2{font-size:17px;font-weight:600}.p>header i{font-style:normal;color:var(--mut);font-size:14px}.p>header>a{margin-left:auto;color:var(--gold);font-weight:600;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center}
+.p{container-type:inline-size;border:1px solid var(--gold2);border-radius:9px;background:linear-gradient(180deg,#1e1711,#130f0c);box-shadow:inset 0 1px 0 #ffd98a1f,0 0 22px #00000066;overflow:hidden}
+.p>header{position:relative;display:flex;align-items:center;gap:10px;padding:0 16px;min-height:50px;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,#3a260d80,transparent 70%)}.p>header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--gold),#8f6a2555 34%,transparent 70%)}.p>header h2{font-size:17px;font-weight:600}.p>header i{font-style:normal;color:var(--mut);font-size:14px}.p>header>a{margin-left:auto;color:var(--gold);font-weight:600;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center}
 .p>.bd{padding:14px 16px}.sec{display:grid;gap:10px}.sec>h2{font-size:17px;font-weight:600}.sec>h2 i{font:500 14px var(--f);color:var(--mut);margin-left:6px}.none{color:var(--mut)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.tile{display:grid;grid-template-columns:46px 1fr;gap:0 14px;align-items:center;padding:14px 16px;border-radius:9px;border:1px solid color-mix(in srgb,var(--k) 48%,#1a1410);background:linear-gradient(135deg,color-mix(in srgb,var(--k) 17%,#15100c),#120e0b 65%);min-height:88px}.tile:hover{border-color:var(--k)}
-.tile svg{width:44px;height:44px;color:var(--k);grid-row:1/3}.tile b{font-size:29px;line-height:1;font-variant-numeric:tabular-nums;align-self:end}.tile span{color:var(--mut);font-size:14.5px;line-height:1.25;align-self:start;margin-top:4px}.tile em{font-style:normal;color:var(--ink);font-weight:600}
+.tile{position:relative;overflow:hidden;display:grid;grid-template-columns:40px 1fr;gap:0 14px;align-items:center;padding:14px 16px;border-radius:9px;border:1px solid color-mix(in srgb,var(--k) 48%,#1a1410);background:linear-gradient(135deg,color-mix(in srgb,var(--k) 17%,#15100c),#120e0b 65%);min-height:88px}.tile:hover{border-color:var(--k)}.tile::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--k),transparent 75%)}
+.tile svg{width:38px;height:38px;color:var(--k);grid-row:1/3}.tile b{font-size:29px;line-height:1;font-variant-numeric:tabular-nums;align-self:end}.tile span{color:var(--mut);font-size:14.5px;line-height:1.25;align-self:start;margin-top:4px}.tile em{font-style:normal;color:var(--ink);font-weight:600}
 
 /* a thing to decide */
 .q{display:grid;grid-template-columns:28px 1fr;gap:0 12px;padding:14px 16px 14px 12px;border-top:1px solid var(--ln)}.bd.flush{padding:0}.bd.flush>:first-child{border-top:0}
-.mk{font:800 28px/1 var(--d);color:var(--k,var(--gold));text-align:center}.mk.bob{animation:bob 2.4s ease-in-out infinite;text-shadow:0 0 14px #edbe5b80}@keyframes bob{50%{transform:translateY(-4px)}}
+.mk{font:800 28px/1 var(--d);color:var(--k,var(--gold));text-align:center}
 .q h3{font-size:16.5px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}.q h3 a:hover,.row .m>a:hover{text-decoration:underline;text-underline-offset:3px}.q p{margin-top:3px;color:var(--mut);overflow-wrap:anywhere;max-width:74ch}.q .facts{color:var(--k);font-size:14px;font-weight:600;margin-top:2px}
 .do{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}.row .do{margin:0}
 .b{min-height:44px;padding:0 16px;border-radius:7px;border:1px solid var(--ln);background:#15100d;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.b:hover{border-color:var(--steel)}.b.g1{background:linear-gradient(180deg,#f3cc72,#bd8726);border-color:#f3d58c;color:#1b1303}.b.g1:hover{filter:brightness(1.08)}.b.t{border-color:transparent;background:none;color:var(--mut)}.b.t:hover{color:var(--ink)}.b:disabled{opacity:.45;cursor:default}.b.red{color:var(--bad)}
@@ -77,7 +81,7 @@ details.p>summary{cursor:pointer;padding:0 16px;font-weight:600;min-height:50px;
 /* apps */
 .party{display:grid;grid-template-columns:repeat(auto-fill,minmax(282px,1fr));gap:14px}
 .ap{border:1px solid color-mix(in srgb,hsl(var(--h) 60% 55%) 45%,#1a1410);border-radius:9px;background:linear-gradient(150deg,hsl(var(--h) 45% 14%/.8),#130f0c 58%);display:flex;flex-direction:column;overflow:hidden}.ap>a{display:grid;grid-template-columns:56px 1fr;gap:2px 14px;padding:14px 14px 10px;flex:1;align-content:start}.ap:hover{border-color:hsl(var(--h) 60% 55%)}
-.por{width:56px;height:62px;display:grid;place-items:center;position:relative;clip-path:polygon(0 0,100% 0,100% 68%,50% 100%,0 68%);background:hsl(var(--h) 45% 52%);align-self:start;color:#fff6e6;flex:none}.por::before{content:'';position:absolute;inset:2px;clip-path:inherit;background:linear-gradient(180deg,hsl(var(--h) 46% 31%),hsl(var(--h) 48% 13%))}.por svg{width:29px;height:29px;position:relative;margin-top:-10px}.por.s{width:38px;height:42px}.por.s svg{width:20px;height:20px;margin-top:-7px}.por.l{width:88px;height:98px}.por.l svg{width:46px;height:46px}
+.por{width:56px;height:62px;display:grid;place-items:center;position:relative;clip-path:polygon(0 0,100% 0,100% 68%,50% 100%,0 68%);background:linear-gradient(165deg,hsl(var(--h) 55% 72%),hsl(var(--h) 45% 38%) 55%,hsl(var(--h) 45% 26%));align-self:start;color:#fff6e6;flex:none}.por::before{content:'';position:absolute;inset:2px;clip-path:inherit;background:linear-gradient(165deg,hsl(var(--h) 46% 40%),hsl(var(--h) 48% 20%) 46%,hsl(var(--h) 50% 11%))}.por svg{width:29px;height:29px;position:relative;margin-top:-10px}.por.s{width:38px;height:42px}.por.s svg{width:20px;height:20px;margin-top:-7px}.por.l{width:88px;height:98px}.por.l svg{width:46px;height:46px}
 .ap b.n{font-size:17px;line-height:1.25}.cls{font:600 14px var(--d);color:var(--gold)}.l{color:var(--mut);font-size:14px}.hl{font-size:14px;font-weight:600;display:flex;align-items:baseline;gap:8px;color:var(--k)}.hl::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--k);flex:none}.ap .vd{grid-column:1/-1;margin-top:8px;color:var(--mut);font-size:15px}.ap .hl{grid-column:1/-1;margin-top:8px}
 .ap .do{margin:0;padding:8px 14px 12px;gap:8px}.ap .do .b:first-child{flex:1}.flag{font-size:13px;font-weight:600;color:var(--gold)}.flag.ch{color:var(--ember)}.flag.bad{color:var(--bad)}.flags{grid-column:1/-1;display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:6px}
 .st2{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}.mini2{display:grid;grid-template-columns:38px 1fr;gap:0 10px;padding:10px;border-radius:8px;border:1px solid color-mix(in srgb,hsl(var(--h) 60% 55%) 40%,#1a1410);background:linear-gradient(150deg,hsl(var(--h) 45% 14%/.8),#130f0c 60%)}.mini2:hover{border-color:hsl(var(--h) 60% 55%)}.mini2 b{font-size:15px;line-height:1.2}.mini2 .l{font-size:13.5px}.mini2 .hl{grid-column:1/-1;font-size:13.5px;margin-top:7px;line-height:1.25}
@@ -103,19 +107,31 @@ details.p>summary{cursor:pointer;padding:0 16px;font-weight:600;min-height:50px;
 
 /* boxes over the page */
 .scrim{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet{width:100%;max-width:640px;max-height:88dvh;overflow:auto;background:#1b1511;border:1px solid var(--gold2);border-radius:16px 16px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom))}@media(min-width:700px){.scrim{align-items:center}.sheet{border-radius:12px}}
-.sheet h2{font-size:20px;display:flex;align-items:center;gap:12px;margin-bottom:8px}.sheet h2 span:not(.por){flex:1}.sheet h3{font-size:16px;margin:20px 0 6px;color:var(--gold)}.x{border:0;background:#2a211a;width:44px;height:44px;border-radius:50%;flex:none}.fld{display:block;margin:12px 0}.fld span{display:block;font-weight:600;margin-bottom:5px}.hint{color:var(--mut);font-size:15px;margin:6px 0}.hint ol,.hint ul{padding-left:20px;margin:6px 0}.hint li{margin:5px 0}.hint a{color:var(--gold);font-weight:600;text-decoration:underline}.hint b{color:var(--ink)}.stack{display:grid;gap:8px}.tog{display:flex;align-items:center;gap:12px;min-height:44px}.tog input{width:22px;height:22px;accent-color:var(--gold)}
+.sheet h2{font-size:20px;display:flex;align-items:center;gap:12px;margin-bottom:8px}.sheet h2 span:not(.por){flex:1}.sheet h3{font-size:16px;margin:20px 0 6px;color:var(--gold)}.x{border:0;background:#2a211a;width:44px;height:44px;border-radius:50%;flex:none}.fld{display:block;margin:12px 0}.fld span{display:block;font-weight:600;margin-bottom:5px}.hint{color:var(--mut);font-size:15px;margin:6px 0}.hint ol,.hint ul{padding-left:20px;margin:6px 0}.hint li{margin:5px 0}.hint a:not(.b){color:var(--gold);font-weight:600;text-decoration:underline}.hint a.b{color:var(--ink)}.hint b{color:var(--ink)}.stack{display:grid;gap:8px}.tog{display:flex;align-items:center;gap:12px;min-height:44px}.tog input{width:22px;height:22px;accent-color:var(--gold)}
 .arow{display:flex;width:100%;align-items:center;gap:10px;min-height:48px;padding:6px 16px;background:none;border:0;border-top:1px solid var(--ln);text-align:left}.sheet .arow{padding:6px 4px}.arow b{min-width:76px;font-variant-numeric:tabular-nums}.arow span{flex:1;color:var(--mut);font-size:14.5px}.arow i{font-style:normal;font-size:13.5px;color:var(--ok)}
-.toast{position:fixed;z-index:25;left:50%;bottom:calc(24px + var(--tabs) + env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(180deg,#33260f,#17110a);border:1px solid var(--gold);border-radius:9px;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 0 40px #edbe5b44;animation:rise .4s ease-out;width:max-content;max-width:calc(100% - 28px)}.toast.bad{border-color:var(--bad);background:#24110d;box-shadow:none}@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}
+.toast{position:fixed;z-index:25;left:50%;bottom:calc(24px + var(--tabs) + env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(180deg,#33260f,#17110a);border:1px solid var(--gold);border-radius:9px;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 0 40px #edbe5b44;animation:rise .4s ease-out;width:max-content;max-width:calc(100% - 28px)}.toast .anv{width:72px;height:54px;flex:none;margin:8px 4px 0 0}.toast.bad{border-color:var(--bad);background:#24110d;box-shadow:none}@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}
+.sheet h3{border-top:1px solid var(--ln);padding-top:14px}.opt{padding:5px 0;display:flex;align-items:center;gap:8px 12px;min-height:48px;flex-wrap:wrap}.opt>span{flex:1 1 150px}.sheet .seg button{padding:0 14px}.hint .b{margin:8px 0}
 .foot{color:var(--mut);font-size:13.5px;margin-top:26px;text-align:center}
 #tabs{display:none}
 @media(min-width:1180px){.g.h1{grid-template-columns:minmax(0,1fr) 372px}.g.h3{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.g.h2{grid-template-columns:minmax(0,1fr) 340px}}
 @media(max-width:1330px){.pj{grid-template-columns:40px minmax(0,1.5fr) 112px minmax(80px,1fr) 58px}.pj .due{grid-column:2/-1;text-align:left}.pj .due:empty{display:none}}
 @media(max-width:899px){
  :root{--tabs:calc(62px + env(safe-area-inset-bottom))}.shell{display:block}.rail{display:none}.page{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
- .top{margin:0 calc(-16px - env(safe-area-inset-right)) 14px calc(-16px - env(safe-area-inset-left));padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));min-height:88px;gap:10px 12px}.top>.sc{opacity:.35}.top .mini{display:block}.top .mini .anv{width:76px;height:57px}#hello h1{font-size:23px}#hello p{font-size:15px;margin-top:3px}#hello .dup{display:none}.pill span{display:none}.pill{width:44px;padding:0;justify-content:center}
+ .top{margin:0 calc(-16px - env(safe-area-inset-right)) 14px calc(-16px - env(safe-area-inset-left));padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));min-height:88px;gap:10px 12px}.top .mini{display:block}.top .mini .anv{width:80px;height:60px}#hello h1{font-size:23px}#hello p{font-size:15px;margin-top:3px}#hello .dup{display:none}.pill span{display:none}.pill{width:44px;padding:0;justify-content:center}
  #tabs{display:flex;position:fixed;z-index:10;inset:auto 0 0;border-top:1px solid var(--gold2);background:#140e0a;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:61px;font-size:13px;font-weight:600;color:var(--mut);border-top:3px solid transparent;position:relative}#tabs a[aria-current]{color:var(--gold);border-color:var(--ember)}#tabs b{position:absolute;top:3px;left:calc(50% + 7px)}}
 @media(max-width:699px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{grid-template-columns:34px 1fr;gap:0 10px;padding:11px 12px;min-height:78px}.tile svg{width:32px;height:32px}.tile b{font-size:24px}.tile span{font-size:14px}
  .pj{grid-template-columns:40px 1fr auto;gap:6px 12px}.pj>.tag{grid-column:3;grid-row:1}.pj>.bar{grid-column:2}.pj>.ct{grid-column:3;grid-row:2;text-align:right}.pj .due{grid-column:2/-1}.stats,.duo{grid-template-columns:1fr}.path em{display:none}.row{flex-wrap:wrap}.row .m{flex:1 1 58%}.sheet1{gap:8px 14px}.sheet1 .do{grid-column:1/-1}.por.l{width:66px;height:74px}.por.l svg{width:34px;height:34px}.home{grid-template-columns:repeat(4,1fr)}.r2{flex-wrap:wrap}.bchip{flex:1 1 100%}.seg{flex:1}.seg button{flex:1}.st2{grid-template-columns:1fr 1fr}}
+/* Compact, the normal size: the buttons beside what they decide. Where a finger does the tapping they keep their height */
+@media(min-width:900px){.compact .top{min-height:80px;margin-bottom:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}.compact #hello h1{font-size:25px}.compact #hello p{margin-top:1px}.compact .rail .brand{margin:12px 0 14px}.compact .rail .anv{width:148px;height:111px}.compact #nav a{min-height:44px}
+ .compact .tiles{gap:0;border:1px solid var(--gold2);border-radius:9px;overflow:hidden;margin-bottom:14px}.compact .tile{min-height:54px;padding:6px 16px;border:0;border-right:1px solid var(--ln);border-radius:0;grid-template-columns:26px auto 1fr}.compact .tile:last-child{border-right:0}.compact .tile:hover{filter:brightness(1.2)}.compact .tile svg{width:24px;height:24px;grid-row:1}.compact .tile b{font-size:23px;align-self:center}.compact .tile span{margin:0;align-self:center}
+ .compact .q{padding:9px 14px 9px 10px}
+ .compact .p>header{min-height:42px}.compact .pj{padding-top:6px;padding-bottom:6px}.compact .hx{width:32px;height:36px;font-size:15px}.compact .path li+li::before{top:17px}.compact .g,.compact .col{gap:14px}.compact .ring{width:64px;height:64px}.compact .ring .anv{width:56px;height:42px}.compact .hi{margin-bottom:8px}.compact textarea{min-height:60px}.compact .tl li{padding-bottom:9px}}
+@container (min-width:640px){.compact .q>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center}.compact .q>div:last-child>*{grid-column:1}.compact .q>div:last-child>.do{grid-column:2;grid-row:1/span 3;margin:0;max-width:400px}}
+@container (min-width:460px) and (max-width:639.98px){.compact .q>div:last-child:not(:has(input)){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}.compact .q>div:last-child:not(:has(input))>*{grid-column:1}.compact .q>div:last-child:not(:has(input))>.do{grid-column:2;grid-row:1/span 3;margin:0}}
+@media(min-width:900px) and (pointer:fine){.compact .b,.compact .chips button,.compact input:not([type=checkbox]),.compact select{min-height:40px}.compact .b{padding:0 13px;font-size:14.5px}.compact .chips button{font-size:14px}.compact .q input{padding:6px 12px}}
+@media(max-width:899px){.compact .tile{min-height:54px;padding:6px 10px;grid-template-columns:24px auto 1fr;gap:0 8px}.compact .tile svg{width:22px;height:22px;grid-row:1}.compact .tile b{font-size:22px;grid-row:1;align-self:center}.compact .tile span{margin:0;font-size:13.5px;line-height:1.2;grid-column:3;grid-row:1;align-self:center}.compact .tiles{gap:8px;margin-bottom:12px}.compact .q{padding-top:10px;padding-bottom:10px}.compact .p>header{min-height:44px}.compact .g,.compact .col{gap:12px}.opt .seg{flex:1 1 100%}.opt .seg button{flex:1;padding:0 6px}}
+/* the cog sits at the foot of the menu; a short window (a phone held sideways) has it at the top right, as a phone does */
+@media(min-width:900px) and (min-height:560px){#acts .me{display:none}}@media(min-width:900px) and (max-height:559px){.rail .cogb{display:none}.rail .brand,.compact .rail .brand{margin:0 0 8px}.rail .anv,.compact .rail .anv{width:96px;height:72px}.rail .brand b{font-size:21px}.rail .seam{margin-top:8px}#nav a,.compact #nav a{min-height:44px}}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}.calm .hm{transform:rotate(24deg)}.calm .hot{fill:#ff9d45}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hm{transform:rotate(24deg)}.hot{fill:#ff9d45}}
 </style>
@@ -123,16 +139,11 @@ details.p>summary{cursor:pointer;padding:0 16px;font-weight:600;min-height:50px;
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="shell" id="shell">
-<aside class="rail"><a class="brand" href="#home" aria-label="ANVIL, dashboard"><span id="anv1"></span><b>ANVIL</b></a><nav id="nav" aria-label="Pages"></nav>
-<div class="fire" aria-hidden="true"><svg viewBox="0 0 216 250" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="fg"><stop offset="0" stop-color="#ffb04a"/><stop offset=".45" stop-color="#d9591a" stop-opacity=".55"/><stop offset="1" stop-color="#d9591a" stop-opacity="0"/></radialGradient><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d221a"/><stop offset="1" stop-color="#120c08"/></linearGradient></defs>
-<path fill="url(#st)" d="M58 0h62l10 70h30l14 34v146H30V104l16-34z"/><g stroke="#0d0805" stroke-width="2" fill="none" opacity=".8"><path d="M52 34h72M46 70h118M30 104h144M30 136h26M148 136h26M30 170h18M156 170h18M30 204h18M156 204h18M86 0v34M106 34v36M70 70v34M134 70v34M44 136v34M160 170v34"/></g>
-<ellipse class="lit" cx="102" cy="186" rx="118" ry="82" fill="url(#fg)"/><path d="M54 250v-62a48 48 0 0 1 96 0v62z" fill="#080403" stroke="#6b4423" stroke-width="5"/><g transform="translate(102 0)"><path class="fl" style="transform-box:fill-box" fill="#c8430f" d="M-38 250c-6-34 8-40 8-66 12 10 12 22 14 28 2-26 12-30 12-52 16 18 16 34 18 48 4-8 4-14 10-22 4 22 20 34 14 64z"/><path class="fl b" style="transform-box:fill-box" fill="#ffa534" d="M-25 250c-4-22 8-28 9-44 8 8 8 14 10 20 2-16 6-20 8-34 10 14 8 24 12 34 2-4 4-8 6-12 2 14 12 20 8 36z"/><path class="fl" style="transform-box:fill-box" fill="#ffe9a6" d="M-13 250c-2-12 6-16 8-26 6 6 6 10 8 14l5-9c2 8 7 13 5 21z"/></g><path d="M44 250h116v-7H44z" fill="#2b1d12"/></svg></div></aside>
+<aside class="rail"><a class="brand" href="#home" aria-label="ANVIL, dashboard"><span id="anv1"></span><b>ANVIL</b><div class="seam" aria-hidden="true"></div></a><nav id="nav" aria-label="Pages"></nav>
+<button type="button" class="cogb" data-act="settings" id="cog"></button></aside>
 <div class="page">
-<header class="top"><svg class="sc" viewBox="0 0 1400 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0a08"/><stop offset=".5" stop-color="#1d0f16"/><stop offset=".8" stop-color="#4b1f1c"/><stop offset="1" stop-color="#2a1218"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#ff8a35" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a35" stop-opacity="0"/></radialGradient></defs><path fill="url(#sk)" d="M0 0h1400v130H0z"/><ellipse class="lit" cx="1010" cy="132" rx="330" ry="100" fill="url(#sg)"/>
-<path fill="#2c151a" d="M560 130l60-34 50 14 62-46 58 34 70-44 60 40 84-52 70 46 90-40 76 44 70-28 90 42v24z"/>
-<path fill="#120a0b" d="M700 130v-18h26V88l-5-3v-8h6v4h6v-4h8v4h6v-4h6v8l-5 3v24h34V70l-4-3V56h5l14-26 14 26h5v11l-4 3v28h30V84h10v-8h8v8h10v-8h8v8h10V54l-6-4V36h7L907 4l22 32h7v14l-6 4v30h10v-8h8v8h10v-8h8v8h10v14h26V62l-5-4V46h6l16-30 16 30h6v12l-5 4v50h30V90l-4-3v-9h20v9l-4 3v22h40l26-9 60 14 70-12 120 16v9z"/>
-<g class="lit" fill="#ffb454"><path d="M786 74h6v11h-6zM903 58h8v15h-8zM888 96a6 6 0 0 1 12 0v13h-12zM914 96a6 6 0 0 1 12 0v13h-12zM1022 68h7v12h-7zM735 94h5v9h-5zM1022 92h7v12h-7zM786 96h6v10h-6zM1087 95h5v9h-5z"/></g></svg>
-<a class="mini" href="#home" aria-label="ANVIL, dashboard"><span id="anv2"></span></a><div id="hello"></div><div id="acts"></div></header>
+<header class="top"><div class="sc" aria-hidden="true"><canvas id="emb"></canvas></div>
+<a class="mini" href="#home" aria-label="ANVIL, dashboard"><span id="anv2"></span></a><div id="hello"></div><div id="acts"></div><div class="seam" aria-hidden="true"></div></header>
 <div id="cast"></div><div id="status" role="status"></div>
 <main id="main"></main>
 </div></div>
@@ -144,9 +155,9 @@ details.p>summary{cursor:pointer;padding:0 16px;font-weight:600;min-height:50px;
 // api.github.com. Nothing about the repository or its owner is written into this page: the app list and versions come from the repository's
 // README table, the cards (class, crest, who uses it) from anvil/apps.json, tasks from its issues, projects from its milestones, reviews and
 // the report from its notebook (tasks.mjs says how each is read). Opening an app serves the downloaded copy through sw.js as ./v/<blob sha>/<file>.
-// Parts: GitHub and the app copies (grown from the Tool Hub, v1.1.1) · tasks and presses · drawing (V = one function a page) · actions · sparks.
+// Parts: GitHub and the app copies (grown from the Tool Hub, v1.1.1) · tasks and presses · drawing (V = one function a page) · actions · sparks and embers.
 import { sort, state, slug, changes, notebook, notePage, firstLine, cut } from './tasks.mjs';
-const HUB_VER = '2.0.0';
+const HUB_VER = '2.1.0';
 const KEEP = 24;                       // copies kept on the device besides the current ones (least recent go first)
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -176,7 +187,8 @@ let cfg = ls.get('hub-cfg', { repo: '', token: '' });
 let IDX = ls.get('hub-cache', {});      // blob sha → {key, app, ver, ref, path, name, size, arch, got, opened}
 let SEEN = ls.get('hub-seen', {});      // 'branch|path' → {sha, ver} last opened there
 let SNAP = ls.get('hub-snap', null);    // {repo, def, branches, prs, at, views:{branch:{v, commit, head, apps, at}}}
-const UI = { view: ls.get('hub-view', 'cards'), auto: ls.get('hub-auto', true), calm: ls.get('hub-calm', false) };
+const UI = { view: ls.get('hub-view', 'cards'), auto: ls.get('hub-auto', true), calm: ls.get('hub-calm', false), size: ls.get('hub-size', 'compact'), emb: ls.get('hub-emb', 'few'), hide: ls.get('hub-hide', []) };
+const shows = k => !arr(UI.hide).includes(k);     // a panel he left on the dashboard
 const DRAFT = ls.get('hub-draft', {}) || {};   // what he had typed and not sent
 const S = { branch: ls.get('hub-branch', ''), checking: false, again: false, busy: '', err: '', offline: false,
   sheet: '', vers: -1, first: false, pending: null, dl: {}, later: false, form: null,
@@ -529,7 +541,7 @@ async function loadTasks(soft) {
     TASKS = { repo, url: p.url, owner, at: Date.now(), total: p.issues.totalCount, issues: p.issues.nodes.map(flat), prs: p.pullRequests.nodes.map(x => ({ ...x, closingIssuesReferences: x.closingIssuesReferences.nodes })),
       merged: p.merged.nodes, closed: p.closed.nodes.map(flat), stages: p.milestones.nodes.map(m => ({ n: m.number, title: m.title, state: m.state.toLowerCase(), due: (m.dueOn || '').slice(0, 10), note: m.description || '', open: m.openN.totalCount, closed: m.closedN.totalCount })),
       book: bk ? { n: bk.number, pages: notebook(bk.comments.nodes.map(c => ({ id: c.fullDatabaseId, body: c.body, author: c.author })), owner) } : null };
-    ls.set('hub-tasks', TASKS); settle(); S.terr = ''; S.nokey = false; S.offline = false;
+    ls.set('hub-tasks', TASKS); settle(); cheer(); S.terr = ''; S.nokey = false; S.offline = false;
   } catch (e) { if (e.gone) { setTimeout(() => loadTasks(soft)); return; } if (e.net) S.offline = true; else if (e.key || (e.status === 403 && !e.rate)) S.nokey = true; else S.terr = e.message; }
   finally { S.tasking = false; draw(); }
 }
@@ -624,7 +636,8 @@ async function press(n, w) {                 // what goes out is what the box sh
     else { await say(n, text, on, w === 'go' && state(find(n), TASKS.owner).held ? () => unbuild(n) : null); if (w === 'hold') await unbuild(n).catch(() => {}); if (w === 'say' && (S.dr[n] || {}).t === raw) { delete S.dr[n]; keepDrafts(); } }
     changed(); })) return;
   if (w === 'no' && was) toast('Turned down: ' + esc(was.title), { act: ['undo', 'Undo'], fn: () => again(n, was) });
-  else toast(w === 'go' ? 'Go given. The agent builds it on its next round.' : w === 'hold' ? 'On hold.' : 'Sent.');
+  else toast(w === 'go' ? 'Go given. The agent builds it on its next round.' : w === 'hold' ? 'On hold.' : 'Sent.', { strike: w === 'go' });
+  if (w === 'go') smash();
 }
 async function doneWith(n) {                  // a conversation he is finished with
   const on = SHOWN || TASKS, dr = S.dr[n]; let was = null;
@@ -661,11 +674,23 @@ async function setDue(n, d) { if (await send('due' + n, async () => { await gh(R
 
 // ---------- drawing ----------
 const svg = (p, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w || 1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
-const I = { home: 'M4 11l8-7 8 7M6 9.500V20h5v-6h2v6h5V9.500', projects: 'M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5', apps: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', agent: 'M4 5h16v11H11l-5 4v-4H4z', alert: 'M12 3l10 18H2zM12 10v5M12 18v.5', list: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 1.500-2M4 12l1 1 1.500-2M4 18l1 1 1.500-2', clock: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 2', bulb: 'M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.5.6-.8 1.200-.8 3H9.300c0-1.800-.3-2.400-.8-3z', heart: 'M3 12h4l2-6 4 12 2-6h6', side: 'M5 21V4M5 5h13l-3 4 3 4H5' };
+const I = { home: 'M4 11l8-7 8 7M6 9.500V20h5v-6h2v6h5V9.500', projects: 'M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5', apps: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', agent: 'M4 5h16v11H11l-5 4v-4H4z', alert: 'M12 3l10 18H2zM12 10v5M12 18v.5', list: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 1.500-2M4 12l1 1 1.500-2M4 18l1 1 1.500-2', clock: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 2', bulb: 'M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.5.6-.8 1.200-.8 3H9.300c0-1.800-.3-2.400-.8-3z', heart: 'M3 12h4l2-6 4 12 2-6h6', side: 'M5 21V4M5 5h13l-3 4 3 4H5', cog: 'M10.1 5.3L10.5 2.4L13.5 2.4L13.9 5.3L15.4 5.9L17.7 4.2L19.8 6.3L18.1 8.6L18.7 10.1L21.6 10.5L21.6 13.5L18.7 13.9L18.1 15.4L19.8 17.7L17.7 19.8L15.4 18.1L13.9 18.7L13.5 21.6L10.5 21.6L10.1 18.7L8.6 18.1L6.3 19.8L4.2 17.7L5.9 15.4L5.3 13.9L2.4 13.5L2.4 10.5L5.3 10.1L5.9 8.6L4.2 6.3L6.3 4.2L8.6 5.9zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z' };
 const crest = (n, c) => `<span class="por ${c || ''}" style="--h:${+card(n).hue || 0}" aria-hidden="true">${svg(esc(card(n).crest))}</span>`;
-const anvil = k => `<svg class="anv" viewBox="0 0 160 120" aria-hidden="true"><defs><linearGradient id="iron${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a99a8b"/><stop offset=".18" stop-color="#6d6157"/><stop offset="1" stop-color="#2d2621"/></linearGradient><radialGradient id="glow${k}"><stop offset="0" stop-color="#ff9a3d" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="93" cy="46" rx="52" ry="24" fill="url(#glow${k})"/><path fill="url(#iron${k})" d="M10 51c16 1 32 0 46-4h78v13c-16 2-26 8-29 17-2 8 4 13 14 15v10H47V92c10-2 16-7 14-15C57 65 32 66 10 51z"/><path d="M12 51.500c16 .6 31-.5 45-3.700h76" fill="none" stroke="#ffcf8c" stroke-width="1.600" opacity=".7"/>
-<rect class="hot" x="74" y="40" width="38" height="7.500" rx="2" fill="#ff9d45"/><g class="hm"><path d="M100 26h54v7h-54z" fill="#7b5130"/><path d="M138 25h16v9h-16z" fill="#4b3020"/><path d="M83 14h20v26H83z" fill="url(#iron${k})"/><path d="M83 35.500h20V40H83z" fill="#c8b9a8"/></g></svg>`;
+// the anvil: flat art in layers (glow, iron, steel face, shading, hot bar, hammer); k keeps the colours of two drawings on one page apart
+const anvil = k => `<svg class="anv" viewBox="0 0 160 120" aria-hidden="true"><defs>
+<linearGradient id="iron${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d7f72"/><stop offset=".2" stop-color="#6a5e54"/><stop offset=".62" stop-color="#453b34"/><stop offset="1" stop-color="#2d2621"/></linearGradient>
+<linearGradient id="face${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d7065"/><stop offset=".4" stop-color="#b5a596"/><stop offset=".68" stop-color="#e0c7a8"/><stop offset="1" stop-color="#a19183"/></linearGradient>
+<linearGradient id="rim${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffcf8c" stop-opacity=".35"/><stop offset=".62" stop-color="#ffe3b3"/><stop offset="1" stop-color="#ffcf8c" stop-opacity=".55"/></linearGradient>
+<linearGradient id="bar${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#c2410c" stop-opacity=".45"/></linearGradient>
+<linearGradient id="head${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3a496"/><stop offset=".26" stop-color="#97897c"/><stop offset=".27" stop-color="#6f6359"/><stop offset="1" stop-color="#4a4039"/></linearGradient>
+<linearGradient id="wood${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a4a"/><stop offset=".35" stop-color="#875a35"/><stop offset="1" stop-color="#553520"/></linearGradient>
+<radialGradient id="glow${k}"><stop offset="0" stop-color="#ff9a3d" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient><clipPath id="cut${k}"><path d="M10 51c16 1 32 0 46-4h78v13c-16 2-26 8-29 17-2 8 4 13 14 15v10H47V92c10-2 16-7 14-15C57 65 32 66 10 51z"/></clipPath></defs>
+<ellipse class="gl" cx="93" cy="45" rx="54" ry="25" fill="url(#glow${k})"/>
+<path fill="url(#iron${k})" d="M10 51c16 1 32 0 46-4h78v13c-16 2-26 8-29 17-2 8 4 13 14 15v10H47V92c10-2 16-7 14-15C57 65 32 66 10 51z"/>
+<g clip-path="url(#cut${k})"><path d="M121 53h15v39H101c-7-3-11-9-9-16 3-10 13-15 29-23z" fill="#15100c" opacity=".36"/><path d="M10 51C32 66 57 65 61 77c2 8-4 13-14 15" fill="none" stroke="#e8d0b0" stroke-width="2.600" opacity=".3"/><path d="M134 60c-16 2-26 8-29 17-2 8 4 13 14 15" fill="none" stroke="#ff9a4a" stroke-width="1.600" opacity=".28"/><path d="M8 50c17 1.500 33 .4 48-3.500h80v6.300H57.500C42 57 24 57 8 50z" fill="url(#face${k})"/><path d="M57.500 52.800h77v2.200H56z" fill="#17110d" opacity=".45"/><path d="M44 92h80v2.300H44z" fill="#e8d2b4" opacity=".34"/><path d="M44 99.600h80v3H44z" fill="#100c09" opacity=".55"/><ellipse class="gl" cx="93" cy="49" rx="36" ry="21" fill="url(#glow${k})" opacity=".8"/></g>
+<path d="M11.500 51.200c16 .9 31.500-.2 44.800-3.700H133.500" fill="none" stroke="url(#rim${k})" stroke-width="1.300" stroke-linecap="round"/><path d="M133.400 48v11.600" stroke="#ffdfae" stroke-width="1" opacity=".5"/>
+<rect class="hot" x="74" y="40" width="38" height="7.500" rx="2" fill="#ff9d45"/><rect x="74" y="40" width="38" height="7.500" rx="2" fill="url(#bar${k})"/>
+<g class="hm"><path d="M100 26.600l40-1.100v8l-40-1.100z" fill="url(#wood${k})"/><path d="M138 24.800h14.500a2 2 0 0 1 2 2v5.400a2 2 0 0 1-2 2H138z" fill="#3a2518"/><path d="M141.500 25v9M145.500 25v9M149.500 25v9" stroke="#7d5434" stroke-width="1.100"/><path d="M86 12.500h14l3 3V35H83V15.500z" fill="url(#head${k})"/><path d="M86 12.500h14l3 3H83z" fill="#cdbfae"/><path d="M83 23.500h20v1.200H83zM83 31h20v1.200H83z" fill="#1b1410" opacity=".4"/><path d="M83 35h20v3.200L101.300 40H84.700L83 38.200z" fill="#d9c9b6"/><path class="kiss" d="M84 38.800h18L101.300 40H84.700z" fill="#ffb45a"/></g></svg>`;
 const ext = (u, t, c) => `<a href="${href(u)}" target="_blank" rel="noopener"${c ? ` class="${c}"` : ''}>${t}</a>`;
 const none = t => `<p class="none" style="padding:16px">${t}</p>`;
 const panel = (h, n, body, more, c, flush) => `<section class="p ${c || ''}"><header><h2>${h}</h2>${n || n === 0 ? `<i>${n}</i>` : ''}${more || ''}</header><div class="bd${flush ? ' flush' : ''}">${body}</div></section>`;
@@ -673,7 +698,7 @@ const bt = (n, w, l, c) => `<button type="button" class="b ${c || ''}" data-act=
 const live = d => { const w = d.note('live'); return w && w.state === 'working' && Date.now() - Date.parse(w.at) < 3 * 36e5 ? w : null; };   // silent for three hours = not shown as working
 const behind = d => d.tools.filter(t => t.late), needsN = d => d.needs.length + behind(d).length;
 
-const quest = (k, mark, head, body) => `<article class="q" style="--k:${k}"><div class="mk bob" aria-hidden="true">${mark}</div><div><h3>${head}</h3>${body}</div></article>`;
+const quest = (k, mark, head, body) => `<article class="q" style="--k:${k}"><div class="mk" aria-hidden="true">${mark}</div><div><h3>${head}</h3>${body}</div></article>`;
 function needCard(x) {
   const old = S.dr[x.n] && S.dr[x.n].t && S.dr[x.n].q !== x.note ? `<p>You had started an answer to the question before: “${esc(S.dr[x.n].t)}”</p>` : '', try1 = x.ref && SNAP.branches.some(b => b.name === x.ref) ? `<button type="button" class="b" data-act="try" data-ref="${esc(x.ref)}">Try it here</button>` : '', d = S.dr[x.n];
   return quest('var(--gold)', x.kind === 'review' || x.kind === 'draft' ? '?' : '!', ext(x.url, esc(x.title)), (x.note ? `<p>${esc(x.note)}</p>` : '') + '<div class="do">' + (
@@ -730,9 +755,9 @@ const V = {
     const open = d.building.length + d.next.length + d.roadmap.length + d.ideas.length, on = d.stages.filter(s => s.state === 'open'), over = on.filter(s => s.due && s.due < day(new Date()) && s.open).length, bad = d.tools.filter(t => t.health.bad).length, soft = d.tools.filter(t => t.health.soft).length, n = needsN(d);
     const tile = (h, k, ic, v, l) => `<a class="tile" href="${h}" style="--k:${k}">${svg(I[ic], 1.6)}<b>${d.has ? v : '–'}</b><span>${l}</span></a>`;
     return `<div class="tiles">${tile('#needs', n ? 'var(--gold)' : 'var(--ok)', 'alert', n, n === 1 ? 'needs your decision' : 'need your decision')}${tile('#projects', 'var(--blue)', 'list', open, `open ${open === 1 ? 'task' : 'tasks'}, ${d.building.length} being built`)}${on.some(s => s.due) ? tile('#projects', over ? 'var(--bad)' : 'var(--ok)', 'clock', over, over === 1 ? 'project overdue' : 'projects overdue') : tile('#ideas', 'var(--vio)', 'bulb', d.suggest.length, 'ideas from the agent')}${tile('#apps', bad ? 'var(--ember)' : 'var(--ok)', 'heart', bad, `${bad === 1 ? 'app needs' : 'apps need'} attention${soft ? `, ${soft} to watch` : ''}`)}</div>
-<div class="g h1"><div class="col"><div id="needs">${needsPanel(d)}</div>${panel('Projects', d.has ? on.length + ' open' : '', on.slice(0, 6).map(s => pjRow(s, d)).join('') || none('No projects yet.'), '<a href="#projects">All projects ›</a>', '', 1)}
-<div class="g h3">${panel('Recent activity', '', recent(d, 5))}${panel('App status', '', `<div class="st2">${d.tools.map(t => `<a class="mini2" href="#app-${slug(t.name)}" style="--h:${+card(t.name).hue || 0};--k:${t.health.k}">${crest(t.name, 's')}<div><b>${esc(t.name)}</b><div class="l">v${esc(t.v)}</div></div><div class="hl">${t.health.t}</div></a>`).join('')}</div>`, '<a href="#apps">All apps ›</a>')}</div></div>
-<div class="col">${agentPanel(d)}${d.suggest.length ? panel('Best ideas', d.suggest.length + ' waiting', best(d).slice(0, 2).map(x => ideaCard(x, 1)).join(''), '<a href="#ideas">All ›</a>', '', 1) : ''}</div></div>`;
+<div class="g h1"><div class="col"><div id="needs">${needsPanel(d)}</div>${!shows('projects') ? '' : panel('Projects', d.has ? on.length + ' open' : '', on.slice(0, 6).map(s => pjRow(s, d)).join('') || none('No projects yet.'), '<a href="#projects">All projects ›</a>', '', 1)}
+${shows('activity') || shows('status') ? `<div class="g${shows('activity') && shows('status') ? ' h3' : ''}">${shows('activity') ? panel('Recent activity', '', recent(d, 5)) : ''}${!shows('status') ? '' : panel('App status', '', `<div class="st2">${d.tools.map(t => `<a class="mini2" href="#app-${slug(t.name)}" style="--h:${+card(t.name).hue || 0};--k:${t.health.k}">${crest(t.name, 's')}<div><b>${esc(t.name)}</b><div class="l">v${esc(t.v)}</div></div><div class="hl">${t.health.t}</div></a>`).join('')}</div>`, '<a href="#apps">All apps ›</a>')}</div>` : ''}</div>
+<div class="col">${agentPanel(d)}${shows('ideas') && d.suggest.length ? panel('Best ideas', d.suggest.length + ' waiting', best(d).slice(0, 2).map(x => ideaCard(x, 1)).join(''), '<a href="#ideas">All ›</a>', '', 1) : ''}</div></div>`;
   },
   projects(d) {
     const w = works(d);
@@ -830,13 +855,19 @@ ${a.arch.length ? a.arch.map((x, j) => `<button class="arow" data-act="openarch"
 const KEYFORM = 'https://github.com/settings/personal-access-tokens/new?name=ANVIL&description=ANVIL%20on%20my%20devices&expires_in=366&contents=read&pull_requests=read&issues=write';
 function settingsSheet() {
   const last4 = cfg.token ? cfg.token.slice(-4) : '', copies = Object.values(IDX), size = copies.reduce((t, v) => t + (v.size || 0), 0), f = S.form || { repo: cfg.repo, tok: '' };
+  const lead = S.first || S.key;      // he came here for the key: it stands first
+  const pickOne = (k, l) => `<div class="seg" role="group">${l.map(([v, t]) => `<button type="button" data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${UI[k] === v}">${t}</button>`).join('')}</div>`;
+  const conn = `<label class="fld"><span>Repository</span><input id="sRepo" type="text" value="${esc(f.repo)}" placeholder="owner/repository" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label><p class="hint">Its two-part name from the top of its page on GitHub, with the slash.</p>
+<label class="fld"><span>GitHub key</span><input id="sTok" type="password" value="${esc(f.tok)}" placeholder="${cfg.token ? 'Saved, ends in ' + esc(last4) + '. Leave blank to keep it' : 'github_pat_…'}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+<button class="b g1" data-act="save" style="width:100%">Save and connect</button>`;
+  const keyHow = `<div class="hint"><b>${cfg.token ? 'To make a new key' : 'First, make the key'}</b><br><a class="b" href="${esc(KEYFORM)}" target="_blank" rel="noopener" style="width:100%">Make the key on GitHub</a><ol><li>The form opens filled in for ANVIL. Under <b>Repository access</b> pick <b>Only select repositories</b>, then this one repository.</li><li>Check <b>Permissions</b>: <b>Contents</b> and <b>Pull requests</b> are Read-only, <b>Issues</b> is Read and write.</li><li>Press <b>Generate token</b>, copy it and paste it ${lead ? 'below' : 'above'}. GitHub shows it only once.</li></ol>It can read the repository and change its tasks. It cannot change code or merge. It stays on this device and is sent only to GitHub.</div>`;
   return `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Settings"><h2><span>${S.first ? 'Set up ANVIL' : 'Settings'}</span>${S.first ? '' : '<button class="x" data-act="close" aria-label="Close">✕</button>'}</h2>
 ${S.first ? '<p class="hint">ANVIL reads your private repository on GitHub. This page holds nothing of yours until you give it a key.</p>' : ''}
-<label class="fld"><span>Repository</span><input id="sRepo" type="text" value="${esc(f.repo)}" placeholder="owner/repository" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
-<label class="fld"><span>GitHub key</span><input id="sTok" type="password" value="${esc(f.tok)}" placeholder="${cfg.token ? 'Saved, ends in ' + esc(last4) + '. Leave blank to keep it' : 'github_pat_…'}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
-<button class="b g1" data-act="save" style="width:100%">Save and connect</button>
-<div class="hint"><b>How to make the key</b><ol><li>Open <a href="${esc(KEYFORM)}" target="_blank" rel="noopener">GitHub’s key form, filled in for ANVIL</a>.</li><li>Under <b>Repository access</b> pick <b>Only select repositories</b>, then this one repository.</li><li>Check <b>Permissions</b>: <b>Contents</b> and <b>Pull requests</b> are Read-only, <b>Issues</b> is Read and write.</li><li>Tap <b>Generate token</b>, copy it and paste it above.</li></ol>It can read the repository and change its tasks. It cannot change code or merge. It stays on this device and is sent only to GitHub.</div>
-${S.first ? '' : `<h3>On this device</h3><label class="tog"><input type="checkbox" id="sMotion"${UI.calm ? '' : ' checked'}> Moving anvil, fire and sparks</label><label class="tog"><input type="checkbox" id="sAuto"${UI.auto ? ' checked' : ''}> Download new app versions by itself</label>
+${lead ? keyHow + conn : ''}${S.first ? '' : `<h3>Look</h3><div class="opt"><span>Size</span>${pickOne('size', [['compact', 'Compact'], ['comfortable', 'Comfortable']])}</div><div class="opt"><span>Embers in the header</span>${pickOne('emb', [['few', 'Few'], ['more', 'More'], ['off', 'Off']])}</div>
+<label class="tog"><input type="checkbox" id="sMotion"${UI.calm ? '' : ' checked'}> Moving anvil, embers and sparks</label>
+<h3>On the dashboard</h3>${[['projects', 'Projects'], ['activity', 'Recent activity'], ['status', 'App status'], ['ideas', 'Best ideas']].map(([k, t]) => `<label class="tog"><input type="checkbox" id="sh-${k}" data-show="${k}"${shows(k) ? ' checked' : ''}> ${t}</label>`).join('')}
+${lead ? '' : `<h3>Connection</h3>${conn}${keyHow}`}
+<h3>On this device</h3><label class="tog"><input type="checkbox" id="sAuto"${UI.auto ? ' checked' : ''}> Download new app versions by itself</label>
 <p class="hint">${many(copies.length, 'copy', 'copies')} on this device (${kb(size) || '0 KB'}). Apps opened here keep their own data, apart from your real files on SharePoint.</p>
 <div class="stack"><button class="b" data-act="clearcopies">Delete the downloaded copies</button><button class="b" data-act="cleardata">Reset the apps’ data on this device</button><button class="b red" data-act="forget">Forget the key and repository</button></div>`}<p class="hint" style="text-align:center;margin-top:16px">ANVIL v${HUB_VER}</p></div></div>`;
 }
@@ -853,6 +884,7 @@ function draw() {
   if (S.sheet === 'settings' && $('#sRepo')) S.form = { repo: $('#sRepo').value, tok: $('#sTok').value };
   S.later = false;
   SHOWN = TASKS; const d = D(), n = needsN(d), w = live(d), on = cfg.repo && cfg.token, me = CARDS.owner || '', vw = S.view, answers = d.talk.filter(x => !x.waiting).length;
+  HEAT = !d.has ? 1 : n ? Math.min(2.2, 1 + n * .15) : .55;      // more embers as decisions pile up, few when nothing waits
   $('#shell').className = 'shell ' + (w ? 'working' : n ? 'needs' : '');
   const nav = [['home', 'Dashboard', n], ['projects', 'Projects', 0], ['apps', 'Apps', 0], ['agent', 'Agent', answers]].map(([k, t, b]) => `<a href="#${k}" data-nav="${k}"${vw === k || (k === 'apps' && vw === 'app') || (k === 'projects' && ['project', 'ideas'].includes(vw)) ? ' aria-current="page"' : ''}>${svg(I[k])}${t}${b ? `<b>${b}</b>` : ''}</a>`).join('');
   NEEDS = d.needs; const keep = focusKey();
@@ -862,28 +894,30 @@ function draw() {
   const ttl = t => `<h1 id="ttl" tabindex="-1">${esc(t)}</h1>`;
   put('hello', vw === 'home' ? ttl('Welcome back' + (me ? ', ' + me : '') + '.') + `<p${d.has ? ' class="dup"' : ''}>${sub}</p>` : vw === 'app' ? '<a class="bk" href="#apps">‹ All apps</a>' + ttl(S.app) : vw === 'project' ? '<a class="bk" href="#projects">‹ All projects</a>' + ttl(pj ? pj.name : 'Project') : ttl(TITLES[vw]));
   const at = Math.min((TASKS && TASKS.at) || SNAP.at, SNAP.at || (TASKS && TASKS.at) || 0), busy = S.checking || S.tasking;
-  put('acts', on ? `<button type="button" class="pill${S.offline ? ' off' : ''}${busy ? ' spin' : ''}" data-act="refresh" aria-label="Check for news"><i></i><span>${S.offline ? 'Offline' : busy ? 'Checking…' : at ? 'Checked ' + ago(at) : 'Check'}</span></button><button type="button" class="me" data-act="settings" aria-label="Settings">${esc((me || 'A').slice(0, 1))}</button>` : '');
+  put('acts', on ? `<button type="button" class="pill${S.offline ? ' off' : ''}${busy ? ' spin' : ''}" data-act="refresh" aria-label="Check for news"><i></i><span>${S.offline ? 'Offline' : busy ? 'Checking…' : at ? 'Checked ' + ago(at) : 'Check'}</span></button><button type="button" class="me" data-act="settings" aria-label="Settings">${svg(I.cog, 1.6)}</button>` : '');
   const of = Math.max(1, +(w && w.of) || 5), st = Math.max(1, +(w && w.step) || 1);
   put('cast', w ? `<div class="cast" role="img" aria-label="Working on ${esc(w.title)}, step ${st} of ${of}"><span style="width:${Math.min(100, Math.round(100 * st / of))}%"></span><b>${esc(w.title)}${w.note ? ' · ' + esc(w.note) : ''}</b></div>` : '');
   put('status', S.busy ? `<div class="status" id="busy">${esc(S.busy)}</div>` : S.err || S.terr ? `<div class="status err">${esc(S.err || S.terr)}</div>` : S.offline ? `<div class="status off">Offline. ${at ? `This is the list from ${ago(at)}. ` : ''}Copies on this device still open.</div>` : TASKS && TASKS.total > TASKS.issues.length + 5 ? `<div class="status off">Showing the ${TASKS.issues.length} newest of ${TASKS.total} open tasks.</div>` : S.nokey ? '<div class="status off">Your apps open as before. To show tasks, ANVIL needs a key that can also read and change them.<br><button type="button" class="b g1" data-act="settings">Make the new key</button></div>' : '');
   const open = [...document.querySelectorAll('main details[open]')].map(x => x.id);
   if (put('main', on ? V[vw](d) + `<p class="foot">ANVIL v${HUB_VER}</p>` : '')) open.forEach(i => { const e = document.getElementById(i); if (e) e.open = true; });
-  if (put('sheets', S.sheet === 'settings' ? settingsSheet() : S.sheet === 'vers' ? versSheet() : '') && S.sheet && !keep.startsWith('#s')) { const e = $('.sheet .x') || $('.sheet input'); if (e && e.matches('.x')) e.focus({ preventScroll: true }); }
+  const box = $('.sheet'), top = box ? box.scrollTop : 0;
+  if (put('sheets', S.sheet === 'settings' ? settingsSheet() : S.sheet === 'vers' ? versSheet() : '') && S.sheet) { if (box && $('.sheet')) $('.sheet').scrollTop = top; if (!box) { const e = $('.sheet .x') || $('.sheet input'); if (e && e.matches('.x')) e.focus({ preventScroll: true }); } }
   refocus(keep);
 }
 // a redraw that swapped the button he is on puts the focus back on the same one
 function focusKey() { const e = document.activeElement; if (!e || e === document.body) return S.back || ''; const x = e.dataset || {}; return e.id ? '#' + CSS.escape(e.id) : x.act ? `[data-act="${x.act}"]` + ['n', 'w', 't', 'i', 'k', 'v'].filter(k => x[k] != null).map(k => `[data-${k}="${CSS.escape(x[k])}"]`).join('') : x.nav ? `[data-nav="${x.nav}"]` : ''; }
-function refocus(k) { const a = document.activeElement; S.back = ''; if (!k || (a && a !== document.body)) return; const e = [...document.querySelectorAll(k)].find(x => x.offsetParent && !x.disabled); if (e && !e.matches('input,textarea,select')) e.focus({ preventScroll: true }); else if (!e) S.back = k; }
+function refocus(k) { const a = document.activeElement; S.back = ''; if (!k || (a && a !== document.body)) return; const e = [...document.querySelectorAll(k)].find(x => x.offsetParent && !x.disabled); if (e && !e.matches('input:not([type=checkbox]),textarea,select')) e.focus({ preventScroll: true }); else if (!e) S.back = k; }
 const flush = () => setTimeout(() => { if (S.later) draw(); }, 60);
 document.addEventListener('focusout', flush);
 document.addEventListener('pointerdown', () => { DOWN = true; }, true);
 for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { DOWN = false; flush(); }, true);
 
 let TOFN = null;
-function toast(h, { bad, act, fn } = {}) {
+const far = () => !['anv1', 'anv2'].some(i => { const b = document.getElementById(i).getBoundingClientRect(); return b.width && b.bottom > 30 && b.top < innerHeight; });      // scrolled away from the anvil
+function toast(h, { bad, act, fn, strike } = {}) {
   document.querySelectorAll('.toast').forEach(x => x.remove()); TOFN = fn || null;
   const e = document.createElement('div'); e.className = 'toast' + (bad ? ' bad' : ''); e.setAttribute('role', bad ? 'alert' : 'status');
-  e.innerHTML = `<span>${h}</span>${act ? `<button type="button" class="b" data-act="${act[0]}">${act[1]}</button>` : ''}`; document.body.append(e); setTimeout(() => e.remove(), bad || act ? 9000 : 5000);
+  e.innerHTML = `${strike && far() ? anvil('t') : ''}<span>${h}</span>${act ? `<button type="button" class="b" data-act="${act[0]}">${act[1]}</button>` : ''}`; document.body.append(e); setTimeout(() => e.remove(), bad || act ? 9000 : 5000);
 }
 
 // ---------- one page at a time; the address says which ----------
@@ -908,6 +942,7 @@ document.addEventListener('change', e => {
   if (t.id === 'br') { S.branch = t.value; ls.set('hub-branch', S.branch); S.err = ''; t.blur(); draw(); refresh(); }
   if (t.id === 'sayTool') { S.tool = t.value; keepDrafts(); }
   if (t.id === 'sAuto') { UI.auto = t.checked; ls.set('hub-auto', UI.auto); if (UI.auto) prefetch(); }
+  if (t.dataset.show) { UI.hide = arr(UI.hide).filter(k => k !== t.dataset.show).concat(t.checked ? [] : t.dataset.show); ls.set('hub-hide', UI.hide); draw(); }
   if (t.id === 'sMotion') { UI.calm = !t.checked; ls.set('hub-calm', UI.calm); motion(); }
 });
 document.addEventListener('keydown', e => {
@@ -941,8 +976,9 @@ document.addEventListener('click', async e => {
   const x = el.dataset, act = x.act, i = +x.i, n = +x.n;
   if (act === 'scrim' && e.target !== el) return;
   if (act === 'refresh') { refresh(); loadTasks(); }
-  if (act === 'settings') { S.form = null; S.sheet = 'settings'; document.querySelectorAll('.toast').forEach(t => t.remove()); draw(); }
+  if (act === 'settings') { S.key = S.nokey || !el.matches('.cogb,.me'); S.form = null; S.sheet = 'settings'; document.querySelectorAll('.toast').forEach(t => t.remove()); draw(); }
   if ((act === 'close' || act === 'scrim') && !S.first) { S.sheet = ''; draw(); }
+  if (act === 'set' && ['size', 'emb'].includes(x.k)) { UI[x.k] = x.v; ls.set('hub-' + x.k, x.v); motion(); draw(); }
   if (act === 'view') { UI.view = x.v; ls.set('hub-view', UI.view); draw(); }
   if (act === 'press') press(n, x.w);
   if (act === 'doneq') doneWith(n);
@@ -961,7 +997,7 @@ document.addEventListener('click', async e => {
     const repo = $('#sRepo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$|\/+$/g, ''), tok = $('#sTok').value.trim();
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { alert('The repository should look like owner/repository.'); return; }
     if (!tok && !cfg.token) { alert('Paste the GitHub key.'); return; }
-    if (repo !== cfg.repo) { if (!(S.pending && S.pending.ref)) S.branch = ''; ls.del('hub-branch'); TASKS = null; CARDS = {}; LOGS = {}; ['hub-tasks', 'hub-cards', 'hub-logs'].forEach(ls.del); }
+    if (repo !== cfg.repo) { if (!(S.pending && S.pending.ref)) S.branch = ''; ls.del('hub-branch'); TASKS = null; CARDS = {}; LOGS = {}; ['hub-tasks', 'hub-cards', 'hub-logs', 'hub-merged'].forEach(ls.del); }
     cfg = { ...cfg, repo, token: tok || cfg.token }; ls.set('hub-cfg', cfg); migrate();
     S.sheet = ''; S.first = false; S.nokey = false; S.terr = ''; if (document.activeElement) document.activeElement.blur(); draw(); S.form = null; refresh(); loadTasks();
   }
@@ -979,30 +1015,61 @@ document.addEventListener('click', async e => {
   }
   if (act === 'forget') {
     if (!confirm('Forget the key and repository on this device?')) return;
-    cfg = { repo: '', token: '' }; Object.keys(LOST).forEach(k => delete LOST[k]); ['hub-cfg', 'hub-snap', 'hub-branch', 'hub-readme', 'hub-seen', 'hub-draft', 'hub-lost', 'hub-tasks', 'hub-cards', 'hub-logs'].forEach(ls.del);
+    cfg = { repo: '', token: '' }; Object.keys(LOST).forEach(k => delete LOST[k]); ['hub-cfg', 'hub-snap', 'hub-branch', 'hub-readme', 'hub-seen', 'hub-draft', 'hub-lost', 'hub-tasks', 'hub-cards', 'hub-logs', 'hub-merged'].forEach(ls.del);
     SEEN = {}; SNAP = null; TASKS = null; CARDS = {}; LOGS = {}; migrate(); Object.assign(S, { branch: '', first: true, sheet: 'settings', err: '', terr: '', nokey: false, form: null, say: '', tool: null, dr: {}, view: 'home' }); LAST.sheets = null; history.replaceState(null, '', '#home'); draw();
   }
 });
 
-// ---------- sparks: a burst each time the hammer lands, with a few that drift up from the fire ----------
+// ---------- sparks: a burst each time the hammer lands ----------
 const SLOW = matchMedia('(prefers-reduced-motion:reduce)'); let RAF = 0, SP = [];
-const SKY = $('#sky'), INK = SKY.getContext('2d');
+const SKY = $('#sky'), INK = SKY.getContext('2d'), quiet = () => UI.calm || SLOW.matches;
 function sky() { cancelAnimationFrame(RAF); RAF = 0; SP = []; SKY.width = innerWidth; SKY.height = innerHeight; }
-const motion = () => { document.documentElement.classList.toggle('calm', !!UI.calm); sky(); };
-document.addEventListener('animationiteration', e => {
-  if (e.animationName !== 'strike' || document.hidden || SLOW.matches || UI.calm || S.sheet) return;
-  const b = e.target.closest('.anv').getBoundingClientRect(); if (!b.width || b.bottom <= 0) return;
-  const p = [b.left + b.width * .58, b.top + b.height * .36, b.width / 150], n = $('#shell').classList.contains('working') ? 26 : 16;
-  for (let i = 0; i < n; i++) { const a = -Math.PI * (.06 + .88 * Math.random()), v = (1.6 + Math.random() * 4.2) * p[2]; SP.push({ x: p[0], y: p[1], a: Math.cos(a) * v, b: Math.sin(a) * v * .9, l: 1, f: .016 + Math.random() * .02, g: .11 * p[2] }); }
-  for (let i = 0; i < 5; i++) SP.push({ x: p[0] + (Math.random() - .5) * 60 * p[2], y: p[1] + 10, a: (Math.random() - .5) * .4, b: -.5 - Math.random() * .7, l: 1, f: .007, g: -.002 });
+const motion = () => { const c = document.documentElement.classList; c.toggle('calm', !!UI.calm); c.toggle('compact', UI.size !== 'comfortable'); sky(); embers(); };
+function burst(el, n, force) {
+  const b = el.closest('.anv').getBoundingClientRect(); if (!b.width || b.bottom <= 0) return;
+  const p = [b.left + b.width * .58, b.top + b.height * .335], k = Math.max(.5, b.width / 160);
+  for (let i = 0; i < n; i++) { const a = -Math.PI * (.04 + .92 * Math.random()), v = (1.2 + Math.random() * 4.6) * k * force; SP.push({ x: p[0], y: p[1], a: Math.cos(a) * v, b: Math.sin(a) * v * .85, l: 1, f: .016 + Math.random() * .026, g: .1 * k, w: .6 + Math.random() }); }
   if (!RAF) RAF = requestAnimationFrame(step);
-});
+}
+document.addEventListener('animationiteration', e => { if (e.animationName !== 'strike' || document.hidden || quiet() || S.sheet) return; burst(e.target, $('#shell').classList.contains('working') ? 26 : 18, 1); puff(4); });
+// one big strike: he gave a go, or something was merged since he last looked
+let SMT = 0;
+function smash() { if (quiet() || document.hidden) return; const c = document.documentElement.classList; c.remove('smash'); void SKY.offsetWidth; c.add('smash'); clearTimeout(SMT); SMT = setTimeout(() => c.remove('smash'), 1400); }
+document.addEventListener('animationend', e => { if (e.animationName !== 'smash') return; clearTimeout(SMT); document.documentElement.classList.remove('smash'); if (!quiet() && !document.hidden) { burst(e.target, 90, 1.7); puff(26); } });
+function cheer() {
+  if (document.hidden) return; const m = TASKS.merged.reduce((a, b) => b.mergedAt > a.mergedAt ? b : a, { mergedAt: '' }), was = ls.get('hub-merged', null);
+  if (was !== m.mergedAt) ls.set('hub-merged', m.mergedAt); if (was == null || m.mergedAt <= was) return;
+  if (!document.querySelector('.toast.bad,.toast .b')) toast('Merged: ' + esc(m.title), { strike: 1 });      // never over an Undo or a warning
+  smash();
+}
 function step() {
   const g = INK, H = SKY.height; g.clearRect(0, 0, SKY.width, H); SP = SP.filter(s => (s.l -= s.f) > 0 && s.y < H);
-  for (const s of SP) { const x = s.x, y = s.y; s.x += s.a; s.y += s.b; s.b += s.g; g.globalAlpha = Math.min(1, s.l * 1.3); g.strokeStyle = s.l > .6 ? '#ffe3a0' : s.l > .3 ? '#ffa64d' : '#e8642a'; g.lineWidth = 1.7; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(s.x + s.a * 1.5 + .1, s.y + s.b * 1.5); g.stroke(); }
+  for (const s of SP) { const x = s.x, y = s.y; s.x += s.a; s.y += s.b; s.b += s.g; g.globalAlpha = Math.min(1, s.l * 1.3); g.strokeStyle = s.l > .6 ? '#ffe3a0' : s.l > .3 ? '#ffa64d' : '#e8642a'; g.lineWidth = s.w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(s.x + s.a * 1.5 + .1, s.y + s.b * 1.5); g.stroke(); }
   RAF = SP.length ? requestAnimationFrame(step) : 0;        // nothing in the air = nothing runs until the next strike
 }
-addEventListener('resize', sky);
+addEventListener('resize', () => { sky(); embers(); });
+
+// ---------- embers: they rise from the header's line, sway, flicker and go out. Nothing runs while the header is out of sight ----------
+const EC = $('#emb'), EX = EC.getContext('2d'), GLOW = ['255,214,140', '255,168,74', '240,110,40'].map(c => { const k = document.createElement('canvas'); k.width = k.height = 48; const g = k.getContext('2d'), r = g.createRadialGradient(24, 24, 0, 24, 24, 24); [[0, 1], [.13, .95], [.2, .42], [.5, .12], [1, 0]].forEach(([p, a]) => r.addColorStop(p, 'rgba(' + c + ',' + a + ')')); g.fillStyle = r; g.fillRect(0, 0, 48, 48); return k; });
+let EM = [], ERAF = 0, EAT = 0, EW = 0, EH = 0, EON = true, HEAT = 1;
+function ember(spread) { const z = Math.random(); return { x: EW * (1 - Math.pow(Math.random(), 1.5) * .97), y: spread ? Math.random() * EH : EH + 4, r: 3.6 + z * z * 11, v: 4 + z * 11, s: Math.random() * 6.3, w: .5 + Math.random() * .9, d: 5 + z * 12, f: 1.5 + Math.random() * 3, c: GLOW[z > .72 ? 0 : z > .3 ? 1 : 2], m: .6 + Math.random() * .4 }; }
+function puff(n) { if (ERAF && UI.emb !== 'off') for (let i = 0; i < n; i++) EM.push({ ...ember(), x: Math.random() * EW * (n > 9 ? 1 : .35), v: 9 + Math.random() * 18, once: 1 }); }
+function embers() {
+  cancelAnimationFrame(ERAF); ERAF = 0; const b = EC.parentNode.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); EW = b.width; EH = b.height;
+  EC.width = EW * k; EC.height = EH * k; EC.style.width = EW + 'px'; EC.style.height = EH + 'px'; EX.setTransform(k, 0, 0, k, 0, 0);
+  if (quiet() || UI.emb === 'off' || document.hidden || !EON || !EW) { EM = []; return; }
+  ERAF = requestAnimationFrame(waft);
+}
+function waft(t) {
+  ERAF = requestAnimationFrame(waft); if (t - EAT < 30) return; const dt = Math.min(.06, (t - EAT) / 1000), n = Math.round((EW / (UI.emb === 'more' ? 18 : 34) + 8) * HEAT); EAT = t;
+  const short = n - EM.filter(e => !e.once).length; for (let i = 0; i < short; i++) EM.push(ember(short > 4));      // a first fill is spread out; after that they all rise from the line
+  EM = EM.filter(e => e.y > (e.once ? EH * .12 : -6)); EX.clearRect(0, 0, EW, EH); EX.globalCompositeOperation = 'lighter';
+  for (const e of EM) { e.y -= e.v * dt; e.s += dt * e.w; const k = e.y / EH, a = e.m * Math.min(1, k * 2.4) * Math.max(0, Math.min(1, (1 - k) * 8 + .25)) * (.72 + .28 * Math.sin(t / 1000 * e.f + e.d)); if (a <= 0) continue; EX.globalAlpha = Math.min(1, a); EX.drawImage(e.c, e.x + Math.sin(e.s) * e.d + Math.sin(e.s * 2.3) * 2 - e.r, e.y - e.r, e.r * 2, e.r * 2); }
+  EX.globalAlpha = 1;
+}
+new ResizeObserver(() => { const b = EC.parentNode.getBoundingClientRect(); if (Math.abs(b.width - EW) > 1 || Math.abs(b.height - EH) > 1) embers(); }).observe(EC.parentNode);
+new IntersectionObserver(l => { const on = l[l.length - 1].isIntersecting; if (on !== EON) { EON = on; embers(); } }).observe(EC.parentNode);
+SLOW.addEventListener('change', () => motion());
 
 // #open=<path>&ref=<branch> opens that file straight away (links in the agent's replies).
 function readLink() {
@@ -1012,12 +1079,12 @@ function readLink() {
 }
 addEventListener('hashchange', () => { if (readLink()) { route(1); refresh(); } else route(); });
 const news = () => { if (!cfg.token) return; if (Date.now() - (SNAP.at || 0) > 30000) refresh(); if (Date.now() - ((TASKS && TASKS.at) || 0) > 20000) loadTasks(true); };
-document.addEventListener('visibilitychange', () => { sky(); if (document.visibilityState === 'visible') news(); });
+document.addEventListener('visibilitychange', () => { sky(); embers(); if (document.visibilityState === 'visible') news(); });
 addEventListener('pageshow', e => { if (e.persisted) { S.busy = ''; DOWN = false; draw(); news(); } });
 setInterval(() => { if (document.hidden || !cfg.token) return; if (Date.now() - (SNAP.at || 0) > 290000) refresh(); if (Date.now() - ((TASKS && TASKS.at) || 0) > 55000) loadTasks(true); else draw(); }, 60000);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-$('#anv1').innerHTML = anvil('a'); $('#anv2').innerHTML = anvil('b');
+$('#anv1').innerHTML = anvil('a'); $('#anv2').innerHTML = anvil('b'); $('#cog').innerHTML = svg(I.cog, 1.6) + 'Settings<small>v' + HUB_VER + '</small>';
 migrate(); readLink(); if (!S.branch) S.branch = SNAP.def || '';
 motion(); route(1); refresh(); loadTasks();
 </script>

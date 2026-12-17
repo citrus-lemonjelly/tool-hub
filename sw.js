@@ -3,7 +3,7 @@
 // - Serves the app copies ANVIL downloaded: ./v/<blob sha>/<file name> comes out of the 'hub-files' cache,
 //   so an app opens as a real top-level page (its own viewport, safe areas, reload works, offline too).
 // Everything else (GitHub, CDNs the apps load) goes straight to the network.
-const SHELL = 'hub-shell-v5', FILES = 'hub-files';
+const SHELL = 'hub-shell-v6', FILES = 'hub-files';
 const SHELL_FILES = ['./', 'index.html', 'tasks.mjs', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
