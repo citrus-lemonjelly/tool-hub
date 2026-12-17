@@ -112,6 +112,20 @@ details.p>summary{cursor:pointer;padding:0 16px;font-weight:600;min-height:50px;
 .toast{position:fixed;z-index:25;left:50%;bottom:calc(24px + var(--tabs) + env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(180deg,#33260f,#17110a);border:1px solid var(--gold);border-radius:9px;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 0 40px #edbe5b44;animation:rise .4s ease-out;width:max-content;max-width:calc(100% - 28px)}.toast .anv{width:72px;height:54px;flex:none;margin:8px 4px 0 0}.toast.bad{border-color:var(--bad);background:#24110d;box-shadow:none}@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}
 .sheet h3{border-top:1px solid var(--ln);padding-top:14px}.opt{padding:5px 0;display:flex;align-items:center;gap:8px 12px;min-height:48px;flex-wrap:wrap}.opt>span{flex:1 1 150px}.sheet .seg button{padding:0 14px}.hint .b{margin:8px 0}
 .foot{color:var(--mut);font-size:13.5px;margin-top:26px;text-align:center}
+/* the shop */
+.stiles .tile{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}.stiles .tile:hover{border-color:var(--k)}.tile em{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shop1{margin-bottom:14px}.how{padding-left:18px;color:var(--mut);display:grid;gap:4px;margin-bottom:4px}.how b{color:var(--ink)}.b.off{opacity:.5;pointer-events:none}label.b{cursor:pointer}
+.sbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px;padding:6px 8px 6px 14px;border:1px solid var(--ln);border-radius:9px;background:var(--sf);font-size:14px;color:var(--mut)}.sbar .sf{flex:1 1 300px;overflow-wrap:anywhere}.sbar .sf b{color:var(--ink)}.sbar .sb{display:flex;gap:6px;flex-wrap:wrap}.sbar>p{flex:1 1 100%;margin:0 0 4px}
+.b.sm{min-height:40px;padding:0 12px;font-size:14px}
+.sl .sum{font-size:15.5px;max-width:90ch}.two3.one{grid-template-columns:1fr}.two3{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;margin-top:12px}.two3 h3,.jb h4{font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}.two3 h3 i,.jb h4 i{font-style:normal;color:var(--mut);letter-spacing:0;text-transform:none;font-weight:500;margin-left:6px}
+.ai{list-style:none;padding:0;display:grid;gap:4px}.ai li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.35}.ai li::before{content:'';position:absolute;left:2px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--k)}.ai b{color:var(--ink)}
+.fx{color:var(--mut);font-size:14px}.jd{border-top:1px solid var(--ln)}.jd>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 16px;min-height:48px}.jd>summary::-webkit-details-marker{display:none}
+.jd>summary::before{content:'';width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}.jd[open]>summary::before{transform:rotate(45deg)}.jd>summary:hover{background:#ffffff07}.jd[open]>summary{background:#ffffff05}
+.jn{flex:1 1 220px;font-weight:500}.jn b{color:var(--gold);font-weight:600;margin-right:4px}.jn small{color:var(--mut);font-size:13px}.dd{display:flex;gap:14px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}.dd b{color:var(--ink);font-weight:600}.cn{color:var(--mut);font-size:13.5px;flex-basis:100%;padding-left:21px}
+.jb{padding:2px 16px 14px 37px;display:grid;gap:8px}.jb h4{margin-top:4px}.jd .tag,.jr .tag{min-height:24px;font-size:13px;padding:0 9px}
+.et{border-collapse:collapse;font-size:14px;width:100%}.et th{text-align:left;color:var(--mut);font-weight:600;font-size:13px;padding:4px 10px 4px 0;white-space:nowrap}.et td{padding:5px 10px 5px 0;border-top:1px solid var(--ln)}.et .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tw{overflow-x:auto}
+.jr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:9px 16px 9px 37px;border-top:1px solid var(--ln)}.jr>.fx{flex-basis:100%;color:color-mix(in srgb,var(--k) 55%,var(--mut))}
+@media(max-width:899px){.two3{grid-template-columns:1fr}}@media(max-width:699px){.jb,.jr{padding-left:16px}.cn{padding-left:0}.dd{gap:10px;flex-wrap:wrap}}
 #tabs{display:none}
 @media(min-width:1180px){.g.h1{grid-template-columns:minmax(0,1fr) 372px}.g.h3{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.g.h2{grid-template-columns:minmax(0,1fr) 340px}}
 @media(max-width:1330px){.pj{grid-template-columns:40px minmax(0,1.5fr) 112px minmax(80px,1fr) 58px}.pj .due{grid-column:2/-1;text-align:left}.pj .due:empty{display:none}}
@@ -129,7 +143,7 @@ details.p>summary{cursor:pointer;padding:0 16px;font-weight:600;min-height:50px;
 @container (min-width:640px){.compact .q>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center}.compact .q>div:last-child>*{grid-column:1}.compact .q>div:last-child>.do{grid-column:2;grid-row:1/span 3;margin:0;max-width:400px}}
 @container (min-width:460px) and (max-width:639.98px){.compact .q>div:last-child:not(:has(input)){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}.compact .q>div:last-child:not(:has(input))>*{grid-column:1}.compact .q>div:last-child:not(:has(input))>.do{grid-column:2;grid-row:1/span 3;margin:0}}
 @media(min-width:900px) and (pointer:fine){.compact .b,.compact .chips button,.compact input:not([type=checkbox]),.compact select{min-height:40px}.compact .b{padding:0 13px;font-size:14.5px}.compact .chips button{font-size:14px}.compact .q input{padding:6px 12px}}
-@media(max-width:899px){.compact .tile{min-height:54px;padding:6px 10px;grid-template-columns:24px auto 1fr;gap:0 8px}.compact .tile svg{width:22px;height:22px;grid-row:1}.compact .tile b{font-size:22px;grid-row:1;align-self:center}.compact .tile span{margin:0;font-size:13.5px;line-height:1.2;grid-column:3;grid-row:1;align-self:center}.compact .tiles{gap:8px;margin-bottom:12px}.compact .q{padding-top:10px;padding-bottom:10px}.compact .p>header{min-height:44px}.compact .g,.compact .col{gap:12px}.opt .seg{flex:1 1 100%}.opt .seg button{flex:1;padding:0 6px}}
+@media(max-width:899px){.compact .tile{min-height:54px;padding:6px 10px;grid-template-columns:24px auto 1fr;gap:0 8px}.compact .tile svg{width:22px;height:22px;grid-row:1}.compact .tile b{font-size:22px;grid-row:1;align-self:center}.compact .tile span{margin:0;font-size:13.5px;line-height:1.2;grid-column:3;grid-row:1;align-self:center}.compact .tiles{gap:8px;margin-bottom:12px}.compact .stiles .tile.wd{grid-template-columns:24px 1fr;padding-top:8px;padding-bottom:8px}.compact .stiles .tile.wd b{grid-column:2}.compact .stiles .tile.wd span{grid-column:2;grid-row:2;margin-top:2px}.compact .q{padding-top:10px;padding-bottom:10px}.compact .p>header{min-height:44px}.compact .g,.compact .col{gap:12px}.opt .seg{flex:1 1 100%}.opt .seg button{flex:1;padding:0 6px}}
 /* the cog sits at the foot of the menu; a short window (a phone held sideways) has it at the top right, as a phone does */
 @media(min-width:900px) and (min-height:560px){#acts .me{display:none}}@media(min-width:900px) and (max-height:559px){.rail .cogb{display:none}.rail .brand,.compact .rail .brand{margin:0 0 8px}.rail .anv,.compact .rail .anv{width:96px;height:72px}.rail .brand b{font-size:21px}.rail .seam{margin-top:8px}#nav a,.compact #nav a{min-height:44px}}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}.calm .hm{transform:rotate(24deg)}.calm .hot{fill:#ff9d45}
@@ -157,7 +171,7 @@ details.p>summary{cursor:pointer;padding:0 16px;font-weight:600;min-height:50px;
 // the report from its notebook (tasks.mjs says how each is read). Opening an app serves the downloaded copy through sw.js as ./v/<blob sha>/<file>.
 // Parts: GitHub and the app copies (grown from the Tool Hub, v1.1.1) · tasks and presses · drawing (V = one function a page) · actions · sparks and embers.
 import { sort, state, slug, changes, notebook, notePage, firstLine, cut } from './tasks.mjs';
-const HUB_VER = '2.1.0';
+const HUB_VER = '2.2.0';
 const KEEP = 24;                       // copies kept on the device besides the current ones (least recent go first)
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -260,7 +274,7 @@ async function readmeRows(sha) {
 async function loadView(b, h) {
   const head = { sha: h.sha, msg: h.commit.message.split('\n')[0], at: h.commit.committer.date };
   const old = SNAP.views[b];
-  if (old && old.v === 3 && old.commit === h.sha) { old.head = head; old.at = Date.now(); return; }
+  if (old && old.v === 4 && old.commit === h.sha) { old.head = head; old.at = Date.now(); return; }
   const tree = await gh(R() + '/git/trees/' + h.commit.tree.sha + '?recursive=1');
   const files = {}; for (const t of tree.tree) if (t.type === 'blob') files[t.path] = t;
   if (!files['README.md']) throw new Error('No README.md on ' + b + ', so no app list.');
@@ -274,7 +288,8 @@ async function loadView(b, h) {
     const log = files[(a.dir ? a.dir + '/' : '') + 'CHANGELOG.md'];
     return { ...a, sha: f && f.sha, size: f && f.size, arch, log: log ? log.sha : '' };
   });
-  SNAP.views[b] = { v: 3, cards: files['anvil/apps.json'] ? files['anvil/apps.json'].sha : '', commit: h.sha, head, apps, at: Date.now() };
+  const sha = p => files[p] ? files[p].sha : '';
+  SNAP.views[b] = { v: 4, cards: sha('anvil/apps.json'), shop: sha('anvil/shop.json'), probe: sha('anvil/shop-probe.js'), commit: h.sha, head, apps, at: Date.now() };
 }
 
 function saveSnap() {
@@ -285,7 +300,7 @@ function saveSnap() {
 }
 
 async function refresh() {
-  if (!cfg.repo || !cfg.token) { S.first = true; S.sheet = 'settings'; draw(); return; }
+  if (!cfg.repo || !cfg.token) { if (!WORK) { S.first = true; S.sheet = 'settings'; } draw(); return; }
   if (S.checking) { S.again = true; return; }
   S.checking = true; S.again = false; S.err = ''; draw();
   try {
@@ -324,7 +339,7 @@ async function refresh() {
 
 function afterRefresh() {
   if (/^#app-/.test(location.hash) && S.view !== 'app') route(1);   // opened on an app's page before the list was here
-  loadCards().catch(() => {});
+  loadCards().catch(() => {}); loadShop().catch(() => {});
   if (S.pending) {
     const p = S.pending; S.pending = null;
     const v = SNAP.views[S.branch];
@@ -674,7 +689,7 @@ async function setDue(n, d) { if (await send('due' + n, async () => { await gh(R
 
 // ---------- drawing ----------
 const svg = (p, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w || 1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
-const I = { home: 'M4 11l8-7 8 7M6 9.500V20h5v-6h2v6h5V9.500', projects: 'M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5', apps: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', agent: 'M4 5h16v11H11l-5 4v-4H4z', alert: 'M12 3l10 18H2zM12 10v5M12 18v.5', list: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 1.500-2M4 12l1 1 1.500-2M4 18l1 1 1.500-2', clock: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 2', bulb: 'M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.5.6-.8 1.200-.8 3H9.300c0-1.800-.3-2.400-.8-3z', heart: 'M3 12h4l2-6 4 12 2-6h6', side: 'M5 21V4M5 5h13l-3 4 3 4H5', cog: 'M10.1 5.3L10.5 2.4L13.5 2.4L13.9 5.3L15.4 5.9L17.7 4.2L19.8 6.3L18.1 8.6L18.7 10.1L21.6 10.5L21.6 13.5L18.7 13.9L18.1 15.4L19.8 17.7L17.7 19.8L15.4 18.1L13.9 18.7L13.5 21.6L10.5 21.6L10.1 18.7L8.6 18.1L6.3 19.8L4.2 17.7L5.9 15.4L5.3 13.9L2.4 13.5L2.4 10.5L5.3 10.1L5.9 8.6L4.2 6.3L6.3 4.2L8.6 5.9zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z' };
+const I = { home: 'M4 11l8-7 8 7M6 9.500V20h5v-6h2v6h5V9.500', roadmap: 'M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5', shop: 'M3 20V10l5 3v-3l5 3v-3l5 3V4h3v16zM3 20h18M7 17h2M12 17h2', truck: 'M2 7h12v9H2zM14 10h4l3 3v3h-7M6.500 18.500a1.500 1.500 0 1 0 .01 0M17.500 18.500a1.500 1.500 0 1 0 .01 0', apps: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', agent: 'M4 5h16v11H11l-5 4v-4H4z', alert: 'M12 3l10 18H2zM12 10v5M12 18v.5', list: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 1.500-2M4 12l1 1 1.500-2M4 18l1 1 1.500-2', clock: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 2', bulb: 'M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.5.6-.8 1.200-.8 3H9.300c0-1.800-.3-2.400-.8-3z', heart: 'M3 12h4l2-6 4 12 2-6h6', side: 'M5 21V4M5 5h13l-3 4 3 4H5', cog: 'M10.1 5.3L10.5 2.4L13.5 2.4L13.9 5.3L15.4 5.9L17.7 4.2L19.8 6.3L18.1 8.6L18.7 10.1L21.6 10.5L21.6 13.5L18.7 13.9L18.1 15.4L19.8 17.7L17.7 19.8L15.4 18.1L13.9 18.7L13.5 21.6L10.5 21.6L10.1 18.7L8.6 18.1L6.3 19.8L4.2 17.7L5.9 15.4L5.3 13.9L2.4 13.5L2.4 10.5L5.3 10.1L5.9 8.6L4.2 6.3L6.3 4.2L8.6 5.9zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z' };
 const crest = (n, c) => `<span class="por ${c || ''}" style="--h:${+card(n).hue || 0}" aria-hidden="true">${svg(esc(card(n).crest))}</span>`;
 // the anvil: flat art in layers (glow, iron, steel face, shading, hot bar, hammer); k keeps the colours of two drawings on one page apart
 const anvil = k => `<svg class="anv" viewBox="0 0 160 120" aria-hidden="true"><defs>
@@ -754,12 +769,12 @@ const V = {
   home(d) {
     const open = d.building.length + d.next.length + d.roadmap.length + d.ideas.length, on = d.stages.filter(s => s.state === 'open'), over = on.filter(s => s.due && s.due < day(new Date()) && s.open).length, bad = d.tools.filter(t => t.health.bad).length, soft = d.tools.filter(t => t.health.soft).length, n = needsN(d);
     const tile = (h, k, ic, v, l) => `<a class="tile" href="${h}" style="--k:${k}">${svg(I[ic], 1.6)}<b>${d.has ? v : '–'}</b><span>${l}</span></a>`;
-    return `<div class="tiles">${tile('#needs', n ? 'var(--gold)' : 'var(--ok)', 'alert', n, n === 1 ? 'needs your decision' : 'need your decision')}${tile('#projects', 'var(--blue)', 'list', open, `open ${open === 1 ? 'task' : 'tasks'}, ${d.building.length} being built`)}${on.some(s => s.due) ? tile('#projects', over ? 'var(--bad)' : 'var(--ok)', 'clock', over, over === 1 ? 'project overdue' : 'projects overdue') : tile('#ideas', 'var(--vio)', 'bulb', d.suggest.length, 'ideas from the agent')}${tile('#apps', bad ? 'var(--ember)' : 'var(--ok)', 'heart', bad, `${bad === 1 ? 'app needs' : 'apps need'} attention${soft ? `, ${soft} to watch` : ''}`)}</div>
-<div class="g h1"><div class="col"><div id="needs">${needsPanel(d)}</div>${!shows('projects') ? '' : panel('Projects', d.has ? on.length + ' open' : '', on.slice(0, 6).map(s => pjRow(s, d)).join('') || none('No projects yet.'), '<a href="#projects">All projects ›</a>', '', 1)}
+    return `<div class="tiles">${tile('#needs', n ? 'var(--gold)' : 'var(--ok)', 'alert', n, n === 1 ? 'needs your decision' : 'need your decision')}${tile('#roadmap', 'var(--blue)', 'list', open, `open ${open === 1 ? 'task' : 'tasks'}, ${d.building.length} being built`)}${on.some(s => s.due) ? tile('#roadmap', over ? 'var(--bad)' : 'var(--ok)', 'clock', over, over === 1 ? 'project overdue' : 'projects overdue') : tile('#ideas', 'var(--vio)', 'bulb', d.suggest.length, 'ideas from the agent')}${tile('#apps', bad ? 'var(--ember)' : 'var(--ok)', 'heart', bad, `${bad === 1 ? 'app needs' : 'apps need'} attention${soft ? `, ${soft} to watch` : ''}`)}</div>
+<div class="g h1"><div class="col"><div id="needs">${needsPanel(d)}</div>${!shows('projects') ? '' : panel('Roadmap', d.has ? on.length + ' open' : '', on.slice(0, 6).map(s => pjRow(s, d)).join('') || none('No projects yet.'), '<a href="#roadmap">Roadmap ›</a>', '', 1)}
 ${shows('activity') || shows('status') ? `<div class="g${shows('activity') && shows('status') ? ' h3' : ''}">${shows('activity') ? panel('Recent activity', '', recent(d, 5)) : ''}${!shows('status') ? '' : panel('App status', '', `<div class="st2">${d.tools.map(t => `<a class="mini2" href="#app-${slug(t.name)}" style="--h:${+card(t.name).hue || 0};--k:${t.health.k}">${crest(t.name, 's')}<div><b>${esc(t.name)}</b><div class="l">v${esc(t.v)}</div></div><div class="hl">${t.health.t}</div></a>`).join('')}</div>`, '<a href="#apps">All apps ›</a>')}</div>` : ''}</div>
 <div class="col">${agentPanel(d)}${shows('ideas') && d.suggest.length ? panel('Best ideas', d.suggest.length + ' waiting', best(d).slice(0, 2).map(x => ideaCard(x, 1)).join(''), '<a href="#ideas">All ›</a>', '', 1) : ''}</div></div>`;
   },
-  projects(d) {
+  roadmap(d) {
     const w = works(d);
     const gate = k => { const s = d.stages.find(x => x.k === k), done = !d.cur || k < d.cur.k, now = d.cur && k === d.cur.k; return `<li class="${now ? 'now' : ''}${!d.cur || k <= d.cur.k ? ' lit1' : ''}" style="--k:${done ? 'var(--ok)' : now ? 'var(--gold)' : 'var(--gold2)'}"><a ${s ? `href="#project-${s.n}"` : ''} aria-label="Stage ${k}${s ? ', ' + esc(s.name) : ''}${done ? ', done' : now ? ', now' : ''}"><span class="hx"><span${done || now ? '' : ' style="color:var(--mut)"'}>${done ? '✓' : k}</span></span><em style="font-style:normal">${s ? esc(s.name) : 'Cleared'}</em></a></li>`; };
     return `<div class="col">${d.last ? panel(esc(CARDS.campaign || 'Campaign'), d.cur ? `stage ${d.cur.k} of ${d.last}` : 'every stage cleared', `<ol class="path">${Array.from({ length: d.last }, (_, i) => gate(i + 1)).join('')}</ol>`) : ''}
@@ -780,8 +795,9 @@ ${shows('activity') || shows('status') ? `<div class="g${shows('activity') && sh
   apps(d) {
     const v = curView(), B = S.branch || SNAP.def;
     const bar = `<div class="r2"><label class="bchip"><span class="dot${B === SNAP.def ? '' : ' br'}"></span><span class="bl">${esc(branchLabel(B))}</span><span class="cr">▾</span><select id="br" aria-label="Which copy of the apps">${branchOpts()}</select></label><div class="seg" role="group" aria-label="View"><button data-act="view" data-v="cards" aria-pressed="${UI.view !== 'home'}">Cards</button><button data-act="view" data-v="home" aria-pressed="${UI.view === 'home'}">Icons</button></div></div>`;
-    if (!v) return `${SNAP.branches.length ? bar : ''}<p class="none">${S.checking ? 'Reading the repository…' : 'The app list shows here once the repository is read.'}</p>`;
-    return `${bar}${metaHTML(v)}${!v.apps.length ? '<p class="none">No apps found in the repository’s table.</p>' : UI.view === 'home' ? homeHTML(v.apps) : cardsHTML(v.apps, d)}<div style="margin-top:18px">${recentHTML()}</div>`;
+    const fa = folderApps(); if (WORK && !(cfg.repo && cfg.token)) return fa;
+    if (!v) return `${fa}${SNAP.branches.length ? bar : ''}<p class="none">${S.checking ? 'Reading the repository…' : 'The app list shows here once the repository is read.'}</p>`;
+    return `${fa ? fa + '<div style="height:18px"></div>' : ''}${bar}${metaHTML(v)}${!v.apps.length ? '<p class="none">No apps found in the repository’s table.</p>' : UI.view === 'home' ? homeHTML(v.apps) : cardsHTML(v.apps, d)}<div style="margin-top:18px">${recentHTML()}</div>`;
   },
   app(d) {
     const t = d.tools.find(x => x.name === S.app); if (!t) return '<p class="none">That app is not on the list.</p>';
@@ -865,17 +881,17 @@ function settingsSheet() {
 ${S.first ? '<p class="hint">ANVIL reads your private repository on GitHub. This page holds nothing of yours until you give it a key.</p>' : ''}
 ${lead ? keyHow + conn : ''}${S.first ? '' : `<h3>Look</h3><div class="opt"><span>Size</span>${pickOne('size', [['compact', 'Compact'], ['comfortable', 'Comfortable']])}</div><div class="opt"><span>Embers in the header</span>${pickOne('emb', [['few', 'Few'], ['more', 'More'], ['off', 'Off']])}</div>
 <label class="tog"><input type="checkbox" id="sMotion"${UI.calm ? '' : ' checked'}> Moving anvil, embers and sparks</label>
-<h3>On the dashboard</h3>${[['projects', 'Projects'], ['activity', 'Recent activity'], ['status', 'App status'], ['ideas', 'Best ideas']].map(([k, t]) => `<label class="tog"><input type="checkbox" id="sh-${k}" data-show="${k}"${shows(k) ? ' checked' : ''}> ${t}</label>`).join('')}
+<h3>On the dashboard</h3>${[['projects', 'Roadmap'], ['activity', 'Recent activity'], ['status', 'App status'], ['ideas', 'Best ideas']].map(([k, t]) => `<label class="tog"><input type="checkbox" id="sh-${k}" data-show="${k}"${shows(k) ? ' checked' : ''}> ${t}</label>`).join('')}
 ${lead ? '' : `<h3>Connection</h3>${conn}${keyHow}`}
 <h3>On this device</h3><label class="tog"><input type="checkbox" id="sAuto"${UI.auto ? ' checked' : ''}> Download new app versions by itself</label>
-<p class="hint">${many(copies.length, 'copy', 'copies')} on this device (${kb(size) || '0 KB'}). Apps opened here keep their own data, apart from your real files on SharePoint.</p>
-<div class="stack"><button class="b" data-act="clearcopies">Delete the downloaded copies</button><button class="b" data-act="cleardata">Reset the apps’ data on this device</button><button class="b red" data-act="forget">Forget the key and repository</button></div>`}<p class="hint" style="text-align:center;margin-top:16px">ANVIL v${HUB_VER}</p></div></div>`;
+${WORK ? '<p class="hint">This is the work copy: the tools it opens are the real ones, with their own data. Nothing here resets them.</p>' : `<p class="hint">${many(copies.length, 'copy', 'copies')} on this device (${kb(size) || '0 KB'}). Apps opened here keep their own data, apart from your real files on SharePoint.</p>`}
+<div class="stack">${WORK ? '' : '<button class="b" data-act="clearcopies">Delete the downloaded copies</button><button class="b" data-act="cleardata">Reset the apps’ data on this device</button>'}<button class="b red" data-act="forget">Forget the key and repository</button></div>`}<p class="hint" style="text-align:center;margin-top:16px">ANVIL v${HUB_VER}</p></div></div>`;
 }
 
 /* each part of the page is put in only when it changed, so the hammer keeps its swing and a half-typed line is never lost */
 const LAST = {};
 function put(id, html) { if (LAST[id] === html) return false; LAST[id] = html; $('#' + id).innerHTML = html; return true; }
-const TITLES = { projects: 'Projects', ideas: 'Ideas from the agent', apps: 'Apps', agent: 'The agent' };
+const TITLES = { roadmap: 'Roadmap', shop: 'Shop', ideas: 'Ideas from the agent', apps: 'Apps', agent: 'The agent' };
 let NEEDS = [];                              // the questions on the screen now
 let DOWN = false;                            // a finger or mouse button is down: what it points at must not be swapped out under it
 function draw() {
@@ -886,20 +902,21 @@ function draw() {
   SHOWN = TASKS; const d = D(), n = needsN(d), w = live(d), on = cfg.repo && cfg.token, me = CARDS.owner || '', vw = S.view, answers = d.talk.filter(x => !x.waiting).length;
   HEAT = !d.has ? 1 : n ? Math.min(2.2, 1 + n * .15) : .55;      // more embers as decisions pile up, few when nothing waits
   $('#shell').className = 'shell ' + (w ? 'working' : n ? 'needs' : '');
-  const nav = [['home', 'Dashboard', n], ['projects', 'Projects', 0], ['apps', 'Apps', 0], ['agent', 'Agent', answers]].map(([k, t, b]) => `<a href="#${k}" data-nav="${k}"${vw === k || (k === 'apps' && vw === 'app') || (k === 'projects' && ['project', 'ideas'].includes(vw)) ? ' aria-current="page"' : ''}>${svg(I[k])}${t}${b ? `<b>${b}</b>` : ''}</a>`).join('');
+  const nav = [['home', 'Dashboard', n], ['shop', 'Shop', shopN()], ['apps', 'Apps', 0], ['roadmap', 'Roadmap', 0], ['agent', 'Agent', answers]].map(([k, t, b]) => `<a href="#${k}" data-nav="${k}"${vw === k || (k === 'apps' && vw === 'app') || (k === 'roadmap' && ['project', 'ideas'].includes(vw)) ? ' aria-current="page"' : ''}>${svg(I[k])}${t}${b ? `<b>${b}</b>` : ''}</a>`).join('');
   NEEDS = d.needs; const keep = focusKey();
   put('nav', nav); put('tabs', nav);
   const pj = vw === 'project' && d.stages.find(x => x.n === S.pj), going = d.building.length;
   const sub = !d.has ? (on ? (S.nokey ? 'Your key needs one more permission to show tasks.' : S.terr || S.offline ? '' : 'Reading your tasks…') : '') : [n ? many(n, 'thing needs', 'things need') + ' your decision.' : 'Nothing needs you.', w ? 'The agent is at the forge.' : going ? many(going, 'task is', 'tasks are') + ' being built.' : d.next.length ? many(d.next.length, 'task has', 'tasks have') + ' your go.' : 'Nothing is being built.'].join(' ');
   const ttl = t => `<h1 id="ttl" tabindex="-1">${esc(t)}</h1>`;
-  put('hello', vw === 'home' ? ttl('Welcome back' + (me ? ', ' + me : '') + '.') + `<p${d.has ? ' class="dup"' : ''}>${sub}</p>` : vw === 'app' ? '<a class="bk" href="#apps">‹ All apps</a>' + ttl(S.app) : vw === 'project' ? '<a class="bk" href="#projects">‹ All projects</a>' + ttl(pj ? pj.name : 'Project') : ttl(TITLES[vw]));
+  put('hello', vw === 'home' ? ttl('Welcome back' + (me ? ', ' + me : '') + '.') + `<p${d.has ? ' class="dup"' : ''}>${sub}</p>` : vw === 'app' ? '<a class="bk" href="#apps">‹ All apps</a>' + ttl(S.app) : vw === 'project' ? '<a class="bk" href="#roadmap">‹ Roadmap</a>' + ttl(pj ? pj.name : 'Project') : ttl(TITLES[vw]));
   const at = Math.min((TASKS && TASKS.at) || SNAP.at, SNAP.at || (TASKS && TASKS.at) || 0), busy = S.checking || S.tasking;
-  put('acts', on ? `<button type="button" class="pill${S.offline ? ' off' : ''}${busy ? ' spin' : ''}" data-act="refresh" aria-label="Check for news"><i></i><span>${S.offline ? 'Offline' : busy ? 'Checking…' : at ? 'Checked ' + ago(at) : 'Check'}</span></button><button type="button" class="me" data-act="settings" aria-label="Settings">${svg(I.cog, 1.6)}</button>` : '');
+  put('acts', !on && WORK ? `<button type="button" class="me" data-act="settings" aria-label="Settings">${svg(I.cog, 1.6)}</button>` : on ? `<button type="button" class="pill${S.offline ? ' off' : ''}${busy ? ' spin' : ''}" data-act="refresh" aria-label="Check for news"><i></i><span>${S.offline ? 'Offline' : busy ? 'Checking…' : at ? 'Checked ' + ago(at) : 'Check'}</span></button><button type="button" class="me" data-act="settings" aria-label="Settings">${svg(I.cog, 1.6)}</button>` : '');
   const of = Math.max(1, +(w && w.of) || 5), st = Math.max(1, +(w && w.step) || 1);
   put('cast', w ? `<div class="cast" role="img" aria-label="Working on ${esc(w.title)}, step ${st} of ${of}"><span style="width:${Math.min(100, Math.round(100 * st / of))}%"></span><b>${esc(w.title)}${w.note ? ' · ' + esc(w.note) : ''}</b></div>` : '');
   put('status', S.busy ? `<div class="status" id="busy">${esc(S.busy)}</div>` : S.err || S.terr ? `<div class="status err">${esc(S.err || S.terr)}</div>` : S.offline ? `<div class="status off">Offline. ${at ? `This is the list from ${ago(at)}. ` : ''}Copies on this device still open.</div>` : TASKS && TASKS.total > TASKS.issues.length + 5 ? `<div class="status off">Showing the ${TASKS.issues.length} newest of ${TASKS.total} open tasks.</div>` : S.nokey ? '<div class="status off">Your apps open as before. To show tasks, ANVIL needs a key that can also read and change them.<br><button type="button" class="b g1" data-act="settings">Make the new key</button></div>' : '');
   const open = [...document.querySelectorAll('main details[open]')].map(x => x.id);
-  if (put('main', on ? V[vw](d) + `<p class="foot">ANVIL v${HUB_VER}</p>` : '')) open.forEach(i => { const e = document.getElementById(i); if (e) e.open = true; });
+  const free = vw === 'shop' || (WORK && vw === 'apps');
+  if (put('main', on || free ? V[vw](d) + `<p class="foot">ANVIL v${HUB_VER}${WORK ? ' · work copy' : ''}</p>` : WORK ? keyless() : '')) open.forEach(i => { const e = document.getElementById(i); if (e) e.open = true; });
   const box = $('.sheet'), top = box ? box.scrollTop : 0;
   if (put('sheets', S.sheet === 'settings' ? settingsSheet() : S.sheet === 'vers' ? versSheet() : '') && S.sheet) { if (box && $('.sheet')) $('.sheet').scrollTop = top; if (!box) { const e = $('.sheet .x') || $('.sheet input'); if (e && e.matches('.x')) e.focus({ preventScroll: true }); } }
   refocus(keep);
@@ -920,9 +937,259 @@ function toast(h, { bad, act, fn, strike } = {}) {
   e.innerHTML = `${strike && far() ? anvil('t') : ''}<span>${h}</span>${act ? `<button type="button" class="b" data-act="${act[0]}">${act[1]}</button>` : ''}`; document.body.append(e); setTimeout(() => e.remove(), bad || act ? 9000 : 5000);
 }
 
+// ---------- Shop: the jobs side, read from the shop's own files on this device ----------
+// Nothing about the shop is written in this page. Where its files are, whose engine reads the save file and what is read from it come
+// from the private repository (its shop settings and probe, read with the key), or, in the work copy kept in the shop's folder, from
+// the block that copy carries (#anvil-shop). The save file is opened by its own app's engine in a sandboxed frame: pretend storage
+// holding the file, no file pickers, no dialogs, no way back to this page, its key or its storage. Only the probe's answer comes back,
+// and it stays on this device (hub-shop-last). Nothing is ever written to the shop's files.
+const WORK = (() => { try { const e = document.getElementById('anvil-shop'); return e ? JSON.parse(e.textContent) : null; } catch (x) { return null; } })();
+const FSOK = typeof window.showDirectoryPicker === 'function';
+const SH = { cfg: WORK ? WORK.cfg : ls.get('hub-shop-cfg', null), probe: WORK ? { text: WORK.probe } : ls.get('hub-shop-probe', null), last: ls.get('hub-shop-last', null),
+  found: ls.get('hub-shop-found', {}) || {}, dir: null, perm: 'none', busy: '', err: '', edh: null, miss: 0, looked: 0 };
+if (WORK && WORK.cards && !(CARDS && CARDS.apps)) CARDS = WORK.cards;
+const IDB = {
+  open() { return this.db || (this.db = new Promise((ok, no) => { try { const r = indexedDB.open('hub-shop', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } })); },
+  async get(k) { try { const d = await this.open(); return await new Promise(ok => { const q = d.transaction('h').objectStore('h').get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); } catch (e) { return null; } },
+  async put(k, v) { try { const d = await this.open(); await new Promise(ok => { const t = d.transaction('h', 'readwrite'); if (v == null) t.objectStore('h').delete(k); else t.objectStore('h').put(v, k); t.oncomplete = t.onerror = () => ok(); }); } catch (e) {} },
+};
+// the shop's settings and probe from the repository, read again only when they changed there (not in the work copy: it carries its own)
+async function loadShop() {
+  const v = defView(); if (WORK || !v) return;
+  if (v.shop && (!SH.cfg || SH.cfg.sha !== v.shop)) { try { SH.cfg = { ...JSON.parse(await blobText(v.shop)), sha: v.shop }; ls.set('hub-shop-cfg', SH.cfg); } catch (e) { if (!(e instanceof SyntaxError)) throw e; } }
+  if (v.probe && (!SH.probe || SH.probe.sha !== v.probe)) { SH.probe = { text: await blobText(v.probe), sha: v.probe }; ls.set('hub-shop-probe', SH.probe); }
+  draw();
+}
+// the folder: the files at its top and one folder down, as the old hub looked for them
+async function shopFiles(h) {
+  const out = [];
+  for await (const [name, e] of h.entries()) {
+    if (e.kind === 'file') out.push({ dir: '', name, fh: e, dh: h });
+    else if (!/^[._~]|^Backups$/i.test(name)) { try { for await (const [n2, e2] of e.entries()) if (e2.kind === 'file') out.push({ dir: name, name: n2, fh: e2, dh: e }); } catch (x) {} }
+  }
+  return out;
+}
+const lc = s => String(s || '').toLowerCase();
+function findIn(files, a) {
+  let re = null; try { re = a.re ? new RegExp(a.re, 'i') : null; } catch (e) {}
+  const c = files.filter(f => re ? re.test(f.name) : lc(f.name) === lc(a.file));
+  return c.find(f => lc(f.dir) === lc(a.dir) && lc(f.name) === lc(a.file)) || c.find(f => lc(f.dir) === lc(a.dir)) || c[0] || null;
+}
+async function shopStart() {          // a folder connected before: read it at once if the browser still allows it, else Reconnect waits for a click
+  if (!FSOK || !SH.cfg) return;
+  SH.dir = await IDB.get('top'); if (!SH.dir) return;
+  try { SH.perm = await SH.dir.queryPermission({ mode: 'read' }); } catch (e) { SH.perm = 'prompt'; }
+  if (SH.perm === 'granted') shopDo(() => readFolder()); else draw();
+}
+// while ANVIL is open and on screen: once a minute, a look at the save file's date; a full read only when it was saved since
+const WATCH_MS = 60000;
+async function shopWatch() {
+  const L = SH.last, E = SH.cfg && SH.cfg.engine;
+  if (!E || !FSOK || !SH.dir || SH.perm !== 'granted' || SH.busy || SH.looking || document.visibilityState !== 'visible' || !L || L.from !== 'folder') return;   // a file he opened by hand is left as it is
+  SH.looking = 1; try { await shopLook(L, E); } finally { SH.looking = 0; }
+}
+async function shopLook(L, E) {
+  let at = 0; try { if (!SH.edh) { const ef = findIn(await shopFiles(SH.dir), E); SH.edh = ef && ef.dh; } at = (await (await SH.edh.getFileHandle(E.data)).getFile()).lastModified; } catch (e) { SH.edh = null; return; }
+  SH.looked = Date.now();
+  if (at > (L.file.at || 0)) {
+    SH.busy = 'A new save — reading it…'; if (S.view === 'shop') draw();
+    try { await readFolder(); SH.err = ''; SH.miss = 0; } catch (e) { if (++SH.miss >= 3) SH.err = e.message || String(e); }   // a file caught mid-save is tried again next minute
+    finally { SH.busy = ''; }
+    return draw();      // the Shop tab's count changes wherever he is
+  }
+  if (S.view === 'shop') draw();      // keeps "read … ago" right
+}
+setInterval(shopWatch, WATCH_MS); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') shopWatch(); });
+async function shopDo(fn) {
+  if (SH.busy) return; SH.err = ''; SH.busy = 'Reading…'; draw();
+  try { await fn(); } catch (e) { SH.err = e.message || String(e); } finally { SH.busy = ''; draw(); }
+}
+async function connectFolder(again) {
+  if (!FSOK) { toast('A folder can be connected in Edge or Chrome on a computer. Use Open a file here.'); return; }
+  if (again && SH.dir) {
+    try { SH.perm = await SH.dir.requestPermission({ mode: 'read' }); } catch (e) { SH.perm = 'prompt'; }
+    if (SH.perm === 'granted') return shopDo(() => readFolder());
+  }
+  let h; try { h = await showDirectoryPicker({ id: 'anvil-shop', mode: 'read' }); } catch (e) { if (e && e.name !== 'AbortError') toast('The browser would not open that folder: ' + esc(e.message || e), { bad: 1 }); return; }
+  await shopDo(async () => {
+    const files = await shopFiles(h).catch(() => []);
+    if (!findIn(files, SH.cfg.engine)) throw new Error(`${SH.cfg.engine.file} is not in “${h.name}”. Choose ${SH.cfg.place}, the folder that holds ${SH.cfg.engine.dir}.`);
+    SH.dir = h; SH.perm = 'granted'; await IDB.put('top', h); await readFolder(files);
+  });
+}
+async function forgetFolder() { SH.dir = null; SH.edh = null; SH.perm = 'none'; await IDB.put('top', null); draw(); }
+async function readFolder(files) {
+  const E = SH.cfg.engine; files = files || await shopFiles(SH.dir);
+  SH.found = {}; for (const a of arr(SH.cfg.apps)) { const f = !a.rel && findIn(files, a); if (f) SH.found[a.name] = (f.dir ? f.dir + '/' : '') + f.name; } ls.set('hub-shop-found', SH.found);
+  const ef = findIn(files, E); if (!ef) throw new Error(`${E.file} is no longer in the folder. Connect ${SH.cfg.place} again.`); SH.edh = ef.dh;
+  let df; try { df = await (await ef.dh.getFileHandle(E.data)).getFile(); } catch (e) { throw new Error(`${E.data} is not beside ${E.file} in ${ef.dir || 'the folder'}.`); }
+  await readShop(await (await ef.fh.getFile()).text(), df, 'folder');
+}
+// Open a file (iPad, phone, or a copy someone sent): the engine is the folder's when it is connected, else the repository's (with the key)
+async function openShopFile(file) {
+  await shopDo(async () => {
+    let html = null;
+    if (SH.dir && SH.perm === 'granted') { const ef = findIn(await shopFiles(SH.dir).catch(() => []), SH.cfg.engine); if (ef) html = await (await ef.fh.getFile()).text(); }
+    if (!html) html = await repoEngine();
+    await readShop(html, file, 'file');
+  });
+}
+async function repoEngine() {
+  const E = SH.cfg.engine, v = defView(), a = v && v.apps.find(x => x.path === E.repo);
+  if (!cfg.token || !a || !a.sha) throw new Error(`To read the file here, ANVIL needs ${E.name} itself: connect the folder on the work computer, or add your key in Settings so ${E.name} comes from the repository.`);
+  const c = 'caches' in window ? await caches.open('hub-engine').catch(() => null) : null, k = new URL('engine/' + a.sha, location.href).href;
+  const hit = c && await c.match(k); if (hit) return hit.text();
+  SH.busy = `Downloading ${E.name} ${a.ver || ''}…`; draw();
+  const t = await blobText(a.sha);
+  if (c) { for (const q of await c.keys()) await c.delete(q); await c.put(k, new Response(t)); }
+  return t;
+}
+async function readShop(html, file, from) {
+  const E = SH.cfg.engine, text = await file.text(); let ok = false; try { ok = !!JSON.parse(text); } catch (e) {}
+  if (ok) { try { const d = JSON.parse(text); ok = !!d && (E.schema == null || d.schema === E.schema) && arr(E.lists).every(k => Array.isArray(d[k])); } catch (e) { ok = false; } }      // anything else would open the engine's built-in sample jobs, or stop it
+  if (!ok) throw new Error(`“${file.name}” is not a ${E.name} save file.`);
+  if (!SH.probe || !SH.probe.text) throw new Error('The shop probe has not been read from the repository yet. Check for news and try again.');
+  const v = (html.match(/APP_VER\s*=\s*'([^']+)'/) || [])[1] || '';
+  SH.busy = `Reading ${file.name} with ${E.name}${v ? ' v' + v : ''}…`; draw();
+  const r = await runEngine(html, text, SH.probe.text, E.store);
+  if (r.fail) throw new Error(`${E.name} could not read “${file.name}”: ${r.fail}`);
+  SH.last = { r: { ...r, errs: undefined, warn: arr(r.warn).map(String) }, file: { name: file.name, at: file.lastModified || 0 }, from, read: Date.now() }; ls.set('hub-shop-last', SH.last);
+}
+// the engine in a sandboxed frame; the probe is added at its end and answers once by postMessage
+let RUNS = 0;
+function runEngine(html, data, probe, key) {
+  return new Promise((res, rej) => {
+    const id = 'anvil' + (++RUNS) + '-' + Math.random().toString(36).slice(2), lit = s => JSON.stringify(s).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+    const head = '<script>window.__ANVIL={id:' + JSON.stringify(id) + '};(' + ENGINE_HEAD.toString() + ')(' + lit(data) + ',' + JSON.stringify(key || '') + ',' + Date.now() + ');<\/script>';
+    let doc = html; const h = doc.match(/<head[^>]*>/i); doc = h ? doc.replace(h[0], () => h[0] + head) : head + doc;
+    const tail = '<script>' + probe.replace(/<\/script/gi, '<\\/script') + '<\/script>', b = doc.toLowerCase().lastIndexOf('</body>');
+    doc = b >= 0 ? doc.slice(0, b) + tail + doc.slice(b) : doc + tail;
+    const url = URL.createObjectURL(new Blob([doc], { type: 'text/html' })), f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1280px;height:800px;border:0;visibility:hidden';
+    const done = (fn, v) => { clearTimeout(t); removeEventListener('message', on); f.remove(); URL.revokeObjectURL(url); fn(v); };
+    const on = e => { if (e.source !== f.contentWindow || !e.data || e.data.anvil !== id) return; done(res, e.data); };
+    const t = setTimeout(() => done(rej, new Error('The engine did not answer in 90 seconds.')), 90000);
+    addEventListener('message', on); f.src = url; document.body.appendChild(f);
+  });
+}
+function ENGINE_HEAD(dataStr, key, now) {        // runs inside the frame, before the engine's own scripts
+  const store = () => { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; }, clear: () => { for (const k in m) delete m[k]; }, key: i => Object.keys(m)[i] || null, get length() { return Object.keys(m).length; } }; };
+  const ls = store(); if (key) ls.setItem(key, dataStr);
+  try { Object.defineProperty(window, 'localStorage', { value: ls, configurable: true }); Object.defineProperty(window, 'sessionStorage', { value: store(), configurable: true }); } catch (e) {}
+  for (const k of ['showOpenFilePicker', 'showSaveFilePicker', 'showDirectoryPicker', 'indexedDB']) try { Object.defineProperty(window, k, { value: undefined, configurable: true }); } catch (e) {}
+  window.alert = () => {}; window.confirm = () => false; window.prompt = () => null; window.print = () => {}; window.open = () => null;
+  const RD = Date; function D(...a) { if (!new.target) return new RD(now).toString(); return a.length ? new RD(...a) : new RD(now); }
+  D.prototype = RD.prototype; D.now = () => now; D.parse = RD.parse; D.UTC = RD.UTC; window.Date = D;
+  window.__errs = []; addEventListener('error', e => { window.__errs.push(e.message || 'error'); });
+}
+
+// ---------- the Shop page ----------
+const STC = { LATE: ['var(--bad)', 'Late'], AT_RISK: ['var(--ember)', 'At risk'], WATCH: ['var(--gold)', 'Watch'], ON_TRACK: ['var(--ok)', 'On track'] };
+const risky = j => !j.tent && !j.shipped && (j.status === 'LATE' || j.status === 'AT_RISK');
+const shopN = () => { const r = SH.last && SH.last.r; return r ? arr(r.jobs).filter(risky).length : 0; };
+const isoDay = s => /^\d{4}-\d\d-\d\d$/.test(s || '') ? s : '';
+const dt = s => !isoDay(s) ? '–' : when(s) + (+s.slice(0, 4) !== new Date().getFullYear() ? ' ’' + s.slice(2, 4) : '');
+const stamp = t => t ? new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+// the file strip: which file, when it was saved and read, and a small button to read it again
+function shopBar() {
+  const L = SH.last, E = SH.cfg.engine, r = L && L.r, off = SH.busy ? ' disabled' : '';
+  const fileB = (c, t) => `<label class="b ${c}${SH.busy ? ' off' : ''}">${t}<input type="file" id="shopFile" accept=".json,application/json" hidden${off}></label>`;
+  const said = SH.busy ? `<p id="shopBusy">${esc(SH.busy)}</p>` : SH.err ? `<p class="warn" role="alert">${esc(SH.err)}</p>` : '';
+  if (!r) {
+    const fold = FSOK ? `<button type="button" class="b g1" data-act="${SH.dir ? (SH.perm === 'granted' ? 'sread' : 'sreconnect') : 'sconnect'}"${off}>${SH.dir ? (SH.perm === 'granted' ? '↻ Read the file again' : 'Reconnect the folder') : 'Connect the folder'}</button>` : '';
+    return panel('Read the save file', '', `<ul class="how"><li><b>Work computer:</b> ${FSOK ? `Connect the folder once and choose <b>${esc(SH.cfg.place)}</b>. ANVIL reads ${esc(E.data)} from ${esc(E.dir)} each time it opens, and again within a minute of each save while it is open.` : 'open ANVIL in Edge or Chrome to connect the folder.'}</li><li><b>iPad and phone:</b> Open a file, then ${esc(E.data)} from OneDrive (star it in the OneDrive app and keep it downloaded, so it is two taps away).${cfg.token ? '' : ` This needs your key, so ${esc(E.name)} comes from the repository.`}</li><li>Nothing is written to the shop's files. What is read stays on this device.</li></ul>${said}<div class="do">${fold}${fileB(FSOK ? '' : 'g1', 'Open a file')}</div>`, '', 'shop1');
+  }
+  const folder = FSOK && SH.dir, again = folder ? (SH.perm === 'granted' ? `<button type="button" class="b sm" data-act="sread"${off} title="Read ${esc(E.data)} again from the folder">↻ Read again</button>` : `<button type="button" class="b sm g1" data-act="sreconnect"${off}>Reconnect the folder</button>`) : FSOK ? `<button type="button" class="b sm" data-act="sconnect"${off}>Connect the folder</button>` : '';
+  return `<div class="sbar"><div class="sf"><b>${esc(L.file.name)}</b>${r.savedAt || L.file.at ? ` · saved ${esc(stamp(r.savedAt ? Date.parse(r.savedAt) : L.file.at))}${r.savedBy ? ' by ' + esc(r.savedBy) : ''}` : ''} · read ${esc(ago(L.read))} with ${esc(E.name)}${r.engine ? ' v' + esc(r.engine) : ''}${L.from === 'folder' ? ' from the folder' : ''}${L.from === 'folder' && FSOK && SH.dir && SH.perm === 'granted' ? '<span> · a new save is read within a minute</span>' : ''}</div>${arr(r.warn).length ? `<p class="warn" role="alert">Not worked out from this file, so missing below: ${esc(r.warn.join(', '))}. ${esc(E.name)} may have changed: tell the agent.</p>` : ''}<div class="sb">${again}${fileB('sm', 'Open a file')}${folder ? '<button type="button" class="b sm t" data-act="sforget" title="Forget the connected folder on this computer">Forget folder</button>' : ''}</div>${said}</div>`;
+}
+function shopTiles(r) {
+  const jobs = arr(r.jobs).filter(j => !j.shipped), firm = jobs.filter(j => !j.tent), risk = firm.filter(risky), today = r.today;
+  const next = firm.filter(j => isoDay(j.finish) && j.finish >= today).sort((a, b) => a.finish.localeCompare(b.finish))[0];
+  const owed = jobs.reduce((n, j) => n + arr(j.owed).length, 0), chase = jobs.flatMap(j => arr(j.chase)).filter(c => c.lvl === 'l').length;
+  const W = arr(r.warn), gap = w => W.includes(w), no = 'var(--bad)';
+  const tile = (k, ic, v, l, sub) => `<button type="button" class="tile${String(v).length > 5 ? ' wd' : ''}" data-act="jump" data-v="slines" style="--k:${k}">${svg(I[ic], 1.6)}<b>${v}</b><span>${l}${sub ? `<em>${sub}</em>` : ''}</span></button>`;
+  return `<div class="tiles stiles">${tile(risk.length ? 'var(--ember)' : 'var(--ok)', 'alert', risk.length, `of ${firm.length} firm ${firm.length === 1 ? 'job' : 'jobs'} at risk or late`, risk.slice(0, 3).map(j => esc(j.no)).join(' · '))}${gap('dates to log') ? tile(no, 'clock', '?', 'dates to log', 'not worked out from this file') : tile(owed ? 'var(--gold)' : 'var(--ok)', 'clock', owed, 'dates to log in ' + esc(SH.cfg.engine.name))}${gap('equipment') ? tile(no, 'list', '?', 'equipment lines to chase', 'not worked out from this file') : tile(chase ? 'var(--ember)' : 'var(--ok)', 'list', chase, 'equipment lines to chase')}${tile('var(--steel)', 'truck', next ? esc(dt(next.finish)) : '–', 'next to ship', next ? esc(next.no + ' ' + next.name) : '')}</div>`;
+}
+// one job's action items (what to do) and possible slips (what may move its date), from the engine's own findings
+const SEV = { l: 0, w: 1, m: 2 }, bySev = (a, b) => SEV[a.k] - SEV[b.k], ORDER = { LATE: 0, AT_RISK: 1, WATCH: 2, ON_TRACK: 3 };
+function briefOf(j, today) {
+  const act = [], slip = [];
+  if (j.status === 'LATE') slip.push({ k: 'l', t: `Finishes ${dt(j.finish)}, after the ${j.pkg ? 'requested' : 'due'} date ${dt(j.due)}` });
+  else if (j.status === 'AT_RISK') slip.push({ k: 'w', t: j.float == null ? 'At risk' : `At risk with ${many(j.float, 'day', 'days')} of float` });
+  if (j.ifmLate) slip.push({ k: 'l', t: `IFM ${dt(j.ifm)} is after its target ${dt(j.targetIFM)}${j.engBehind ? `; engineering ${j.engBehind} days behind` : ''}` });
+  else if (j.engBehind > 0) slip.push({ k: 'w', t: `Engineering ${j.engBehind} days behind` });
+  if (j.pace && isoDay(j.pace.forecast) && isoDay(j.due) && j.pace.forecast > j.due) slip.push({ k: 'l', t: `Spool pace says ${dt(j.pace.forecast)}, after the due date (${+j.pace.pct || 0}% done)` });
+  for (const c of arr(j.chase)) (/^lands /.test(c.t) ? slip : act).push({ k: c.lvl, t: c.k + ': ' + c.t });
+  if (isoDay(j.finish) && j.finish < today) act.push({ k: 'w', t: `Planned to ship ${dt(j.finish)}: log Shipped, or move the date` });
+  const o = arr(j.owed); if (o.length) act.push({ k: 'm', t: `Log ${many(o.length, 'date', 'dates')}: ${o.slice(0, 3).map(x => x.what + (x.plan ? ' (' + dt(x.plan) + ')' : '')).join(', ')}${o.length > 3 ? ` and ${o.length - 3} more` : ''}` });
+  return { act: act.sort(bySev), slip: slip.sort(bySev) };
+}
+const chip = j => { const c = STC[j.status] || ['var(--mut)', j.status ? esc(j.status.replace(/_/g, ' ').toLowerCase()) : '–']; return `<span class="tag" style="--k:${c[0]}">${c[1]}</span>`; };
+const dates = j => `<span class="dd"><span>Due <b>${dt(j.due)}</b></span><span>Finish <b>${dt(j.finish)}</b></span><span>Float <b class="${j.float != null && j.float < 0 ? 'warn' : ''}">${j.float == null || !Number.isFinite(+j.float) ? '–' : +j.float + ' d'}</b></span></span>`;
+const items = (l, who) => `<ul class="ai">${l.map(x => `<li style="--k:${ACTK[x.k] || 'var(--mut)'}">${who && x.j ? `<b>${esc(x.j.no)}</b> ` : ''}${esc(x.t)}</li>`).join('')}</ul>`;
+const ACTK = { l: 'var(--bad)', w: 'var(--ember)', m: 'var(--gold)' };
+// a package, or any job late or at risk: its own card, open while it needs him
+function jobCard(j, b) {
+  const eqs = arr(j.eq), open = eqs.filter(e => e.st !== 'done'), cnt = {}; eqs.forEach(e => { cnt[e.stTxt] = (cnt[e.stTxt] || 0) + 1; });
+  const facts = [j.phase ? 'Now in ' + esc(j.phase) : '', j.pkg ? (j.ifm ? 'IFM ' + dt(j.ifm) : isoDay(j.targetIFM) ? 'IFM target ' + dt(j.targetIFM) : '') : '', j.pace ? `Spools ${+j.pace.pct || 0}% done${isoDay(j.pace.forecast) ? ', pace says ' + dt(j.pace.forecast) : ''}` : '', j.tent ? 'Tentative' : ''].filter(Boolean).join(' · ');
+  const eq = eqs.length ? `<h4>Equipment <i>${Object.entries(cnt).map(([k, n]) => n + ' ' + esc(k.toLowerCase())).join(' · ')}</i></h4>${open.length ? `<div class="tw"><table class="et"><thead><tr><th>Item</th><th>Vendor</th><th>PO</th><th>Status</th><th class="num">Lands</th><th class="num">Needed</th></tr></thead><tbody>${open.map(e => `<tr><td>${esc(e.k)}</td><td>${esc(e.vendor) || '–'}</td><td>${esc(e.po) || '–'}</td><td>${esc(e.stTxt)}</td><td class="num${e.late ? ' warn' : ''}">${dt(e.lands)}${+e.late ? ` (+${+e.late} d)` : ''}</td><td class="num">${dt(e.needed)}</td></tr>`).join('')}</tbody></table></div>` : ''}` : '';
+  const hot = risky(j) || b.slip.some(x => x.k === 'l');
+  return `<details class="jd" id="sj-${esc(slug(j.no))}"${hot ? ' open' : ''}><summary><span class="jn"><b>${esc(j.no)}</b> ${esc(j.name)}</span>${chip(j)}${dates(j)}${b.act.length || b.slip.length ? `<span class="cn">${b.act.length ? many(b.act.length, 'action', 'actions') : ''}${b.act.length && b.slip.length ? ' · ' : ''}${b.slip.length ? many(b.slip.length, 'possible slip', 'possible slips') : ''}</span>` : ''}</summary>
+<div class="jb">${facts ? `<p class="fx">${facts}</p>` : ''}${b.slip.length ? `<h4>Possible slips</h4>${items(b.slip)}` : ''}${b.act.length ? `<h4>Action items</h4>${items(b.act)}` : ''}${eq}${arr(j.owed).length > 3 ? `<h4>Dates to log</h4><p class="fx">${j.owed.map(x => esc(x.what) + (x.plan ? ' · ' + dt(x.plan) : '')).join('<br>')}</p>` : ''}</div></details>`;
+}
+// one product line: where it stands as a whole, what to do, what may slip, then each job
+function linePanel(name, jobs, today) {
+  const firm = jobs.filter(j => !j.tent), tent = jobs.length - firm.length, n = s => firm.filter(j => j.status === s).length;
+  const sort = (a, b) => a.tent - b.tent || (ORDER[a.status] ?? 9) - (ORDER[b.status] ?? 9) || (a.due || '9').localeCompare(b.due || '9');
+  jobs = [...jobs].sort(sort); const B = new Map(jobs.map(j => [j, briefOf(j, today)]));
+  const acts = jobs.flatMap(j => B.get(j).act.map(x => ({ ...x, j }))).sort(bySev), slips = jobs.flatMap(j => B.get(j).slip.map(x => ({ ...x, j }))).sort(bySev);
+  const next = firm.filter(j => isoDay(j.finish) && j.finish >= today).sort((a, b) => a.finish.localeCompare(b.finish))[0], tight = firm.filter(j => j.float != null).sort((a, b) => a.float - b.float)[0];
+  const st = [[n('LATE'), 'late'], [n('AT_RISK'), 'at risk'], [n('WATCH'), 'to watch'], [n('ON_TRACK'), 'on track']].filter(x => x[0]).map(x => x[0] + ' ' + x[1]);
+  const sum = [`${many(firm.length, 'firm job', 'firm jobs')}${tent ? ` and ${tent} tentative` : ''}${st.length ? ': ' + st.join(', ') : ''}.`,
+    next ? `Next to ship: ${next.no} ${next.name}, ${dt(next.finish)}${isoDay(next.due) ? ` (due ${dt(next.due)})` : ''}.` : firm.length ? 'Nothing planned to ship from today on.' : '',
+    tight && tight !== next ? `Least float: ${tight.no} ${tight.name}, ${many(tight.float, 'day', 'days')}.` : '',
+    !acts.length && !slips.length ? 'Nothing to act on.' : !slips.length ? 'No possible slips.' : ''].filter(Boolean).map(esc).join(' ');
+  const top = (l, t) => `<div><h3>${t} <i>${l.length}</i></h3>${items(l.slice(0, 6), 1)}${l.length > 6 ? `<p class="fx">and ${l.length - 6} more in the jobs below</p>` : ''}</div>`;
+  const cards = jobs.filter(j => j.pkg || risky(j)), rows = jobs.filter(j => !(j.pkg || risky(j)));
+  const cut = acts.length > 6 || slips.length > 6;      // the lists above hold every line unless they were cut short
+  const row = j => { const b = B.get(j), f = cut ? b.slip[0] || b.act[0] : null; return `<div class="jr"><span class="jn"><b>${esc(j.no)}</b> ${esc(j.name)}${j.tent ? ' <small>tentative</small>' : ''}</span>${chip(j)}${dates(j)}${f ? `<span class="fx" style="--k:${ACTK[f.k]}">${esc(f.t)}${b.slip.length + b.act.length > 1 ? ` · +${b.slip.length + b.act.length - 1}` : ''}</span>` : ''}</div>`; };
+  const worst = firm.find(j => j.status === 'LATE') ? 'LATE' : firm.find(j => j.status === 'AT_RISK') ? 'AT_RISK' : '';
+  return `<section class="p sl" id="sl-${esc(slug(name))}"><header><h2>${esc(name)}</h2><i>${jobs.length}</i>${worst ? chip({ status: worst }) : ''}</header><div class="bd">
+<p class="sum">${sum}</p>${acts.length || slips.length ? `<div class="two3${slips.length && acts.length ? '' : ' one'}">${slips.length ? top(slips, 'Possible slips') : ''}${acts.length ? top(acts, 'Action items') : ''}</div>` : ''}</div>
+${cards.length ? `<div class="jds">${cards.map(j => jobCard(j, B.get(j))).join('')}</div>` : ''}${rows.length ? `<div class="jrs">${rows.map(row).join('')}</div>` : ''}</section>`;
+}
+function shopLines(r) {
+  const open = arr(r.jobs).filter(j => !j.shipped), shipped = arr(r.jobs).length - open.length, by = new Map();
+  [...open].sort((a, b) => (a.ord ?? 99) - (b.ord ?? 99)).forEach(j => { const k = j.lineName || j.line; if (!by.has(k)) by.set(k, []); by.get(k).push(j); });
+  return `<div id="slines" class="col">${[...by].map(([k, l]) => linePanel(k, l, r.today)).join('') || none('No open jobs in this file.')}${shipped ? `<p class="fx" style="text-align:center">${many(shipped, 'shipped job', 'shipped jobs')} not shown.</p>` : ''}</div>`;
+}
+function shopPage() {
+  if (!SH.cfg) return panel('Shop', '', `<p>${cfg.token ? (S.checking ? 'Reading the shop settings…' : 'No shop settings in the repository yet.') : 'The Shop side reads where the shop’s files are from your repository. Add your key in Settings first.'}</p>${cfg.token ? '' : '<div class="do"><button type="button" class="b g1" data-act="settings">Settings</button></div>'}`);
+  const r = SH.last && SH.last.r;
+  return `${shopBar()}${r ? shopTiles(r) + shopLines(r) : ''}`;
+}
+V.shop = () => shopPage();
+// the work copy without a key: the shop side works; the agent side says what it needs
+const keyless = () => `<div class="col">${panel(TITLES[S.view] || 'Dashboard', '', `<p>This page reads the task list from GitHub. Add your key in Settings to see it here too. Shop and Apps work without it.</p><div class="do"><button type="button" class="b g1" data-act="settings">Settings</button><a class="b" href="#shop">Shop</a></div>`)}</div>`;
+// the work copy's Apps: the tools in the shop's folder, opened the way the old hub opened them (each in its own tab, from the folder)
+function folderApps() {
+  if (!WORK || !SH.cfg) return '';
+  const href = a => (a.rel || SH.found[a.name] || (a.dir ? a.dir + '/' + a.file : a.file)).split('/').map(x => x === '..' ? x : encodeURIComponent(x)).join('/');
+  const apps = arr(SH.cfg.apps).filter(a => !a.found || SH.found[a.name]);
+  return panel('In ' + esc(SH.cfg.place), apps.length, `<div class="party">${apps.map(a => { const c = card(a.name), miss = SH.dir && SH.perm === 'granted' && !a.rel && !SH.found[a.name];
+    return `<div class="ap" style="--h:${+c.hue || 0}"><a href="${href(a)}" target="_blank" rel="noopener" title="Opens ${esc((a.rel || SH.found[a.name] || (a.dir ? a.dir + '/' : '') + a.file).replace(/\//g, '\\'))} in a new tab">${crest(a.name)}<div><b class="n">${esc(a.name)}</b><div class="cls">${esc(c.class || '')}</div><div class="l">${esc(a.does || c.does || '')}</div></div>${miss ? '<div class="flags"><span class="flag bad">Not found in the folder</span></div>' : ''}</a></div>`; }).join('')}</div>`, '', '', 0);
+}
+document.addEventListener('change', e => { const t = e.target; if (t.id === 'shopFile' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; openShopFile(f); } });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act;
+  if (a === 'sconnect') connectFolder(); if (a === 'sreconnect') connectFolder(1); if (a === 'sread') shopDo(() => readFolder()); if (a === 'sforget') forgetFolder();
+  if (a === 'jump') { const x = document.getElementById(el.dataset.v); if (x) x.scrollIntoView({ block: 'start', behavior: quiet() ? 'auto' : 'smooth' }); }
+});
+
 // ---------- one page at a time; the address says which ----------
 function route(first) {
-  const h = location.hash.slice(1), v = defView(), a = /^app-(.+)/.exec(h), p = /^project-(\d+)$/.exec(h), t = a && v && v.apps.find(x => slug(x.name) === a[1]), needs = h === 'needs';
+  if (location.hash === '#projects') history.replaceState(null, '', '#roadmap');      // the old name of the Roadmap
+  const h = location.hash.slice(1) || (WORK ? 'shop' : ''), v = defView(), a = /^app-(.+)/.exec(h), p = /^project-(\d+)$/.exec(h), t = a && v && v.apps.find(x => slug(x.name) === a[1]), needs = h === 'needs';
   if (needs) history.replaceState(null, '', '#home');
   S.view = t ? 'app' : p ? 'project' : Object.hasOwn(V, h) && h !== 'app' && h !== 'project' ? h : a ? 'apps' : 'home';
   S.app = t ? t.name : ''; S.pj = p ? +p[1] : 0; if (!S.say) S.tool = null;
@@ -1006,7 +1273,7 @@ document.addEventListener('click', async e => {
     try { await caches.delete('hub-files'); } catch (er) {}
     IDX = {}; ls.set('hub-cache', IDX); draw();
   }
-  if (act === 'cleardata') {
+  if (act === 'cleardata' && !WORK) {
     if (!confirm('Reset what the apps saved on this device (their browser copies, log-ins, settings)? Your key and downloaded copies stay.')) return;
     try { Object.keys(localStorage).filter(k => !k.startsWith('hub-')).forEach(k => localStorage.removeItem(k)); } catch (er) {}
     try { sessionStorage.clear(); } catch (er) {}
@@ -1015,8 +1282,8 @@ document.addEventListener('click', async e => {
   }
   if (act === 'forget') {
     if (!confirm('Forget the key and repository on this device?')) return;
-    cfg = { repo: '', token: '' }; Object.keys(LOST).forEach(k => delete LOST[k]); ['hub-cfg', 'hub-snap', 'hub-branch', 'hub-readme', 'hub-seen', 'hub-draft', 'hub-lost', 'hub-tasks', 'hub-cards', 'hub-logs', 'hub-merged'].forEach(ls.del);
-    SEEN = {}; SNAP = null; TASKS = null; CARDS = {}; LOGS = {}; migrate(); Object.assign(S, { branch: '', first: true, sheet: 'settings', err: '', terr: '', nokey: false, form: null, say: '', tool: null, dr: {}, view: 'home' }); LAST.sheets = null; history.replaceState(null, '', '#home'); draw();
+    cfg = { repo: '', token: '' }; Object.keys(LOST).forEach(k => delete LOST[k]); ['hub-cfg', 'hub-snap', 'hub-branch', 'hub-readme', 'hub-seen', 'hub-draft', 'hub-lost', 'hub-tasks', 'hub-cards', 'hub-logs', 'hub-merged', 'hub-shop-cfg', 'hub-shop-probe', 'hub-shop-last', 'hub-shop-found'].forEach(ls.del);
+    if (!WORK) { SH.cfg = null; SH.probe = null; } SH.last = null; SH.found = {}; SEEN = {}; SNAP = null; TASKS = null; CARDS = {}; LOGS = {}; migrate(); Object.assign(S, { branch: '', first: !WORK, sheet: WORK ? '' : 'settings', err: '', terr: '', nokey: false, form: null, say: '', tool: null, dr: {}, view: 'home' }); LAST.sheets = null; history.replaceState(null, '', '#home'); draw();
   }
 });
 
@@ -1086,7 +1353,7 @@ setInterval(() => { if (document.hidden || !cfg.token) return; if (Date.now() - 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 $('#anv1').innerHTML = anvil('a'); $('#anv2').innerHTML = anvil('b'); $('#cog').innerHTML = svg(I.cog, 1.6) + 'Settings<small>v' + HUB_VER + '</small>';
 migrate(); readLink(); if (!S.branch) S.branch = SNAP.def || '';
-motion(); route(1); refresh(); loadTasks();
+motion(); route(1); refresh(); loadTasks(); shopStart();
 </script>
 </body>
 </html>
